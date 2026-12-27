@@ -1,0 +1,77 @@
+# fuchizel 0.1.0 tasks
+
+対象は、スペックシート11節「直すこと」だけ。完成済みの部分を作る項目は置かない。設計は、同じタイムスタンプのimpleにある。
+
+## Phase 1: 土台（改行、コマンド、CI）
+Phaseの推奨: Sonnet・high以上
+- [ ] T1-1 【エージェント】`.gitattributes`を作り、テキストをLFに固定し、`.ase`をバイナリにする
+  - 推奨: Sonnet・medium以上
+- [ ] T1-2 【エージェント】`package.json`に`packageManager`を足し、スクリプトを`bun`で動かす。`rm`・`cp`に頼る`package`を、`scripts/build_package.ts`に置き換える
+  - 依存: T1-1
+- [ ] T1-3 【エージェント】`roadmap/specs/`の`brand.md`を`docs/brand/fuchizel_brand.md`へ写し、`check:specs`（値と写しの照合）を作る
+  - 依存: T1-2
+- [ ] T1-4 【エージェント】`check:styles`（色の直書き）と`check:contrast`（コントラスト）を作る
+  - 依存: T1-2
+- [ ] T1-5 【エージェント】型検査、配布物の作成、`publint`、Playwrightを含めて、`check`を1つのコマンドにまとめる
+  - 依存: T1-3, T1-4
+- [ ] T1-6 【エージェント】`check.yml`を`ci.yml`に置き換える（WindowsとUbuntu）
+  - 依存: T1-5
+  - `check:specs`が読む`roadmap/specs/`と`docs/brand/`の変更では、CIを省かない
+- [ ] T1-7 【エージェント】`CONTRIBUTING.md`の骨格を作り、READMEの「仕組み」と「開発」を移す
+  - 推奨: Sonnet・medium以上
+  - 依存: T1-5
+
+## Phase 2: 見本ページ（S01、S01a）
+Phaseの推奨: Sonnet・high以上
+- [ ] T2-1 【エージェント】`components.css`に、`.fz-outline`の折り返しと、狭い画面で`Figure`の表題欄を図の下に並べる指定を足し、それぞれを確かめるテストを書く
+  - 依存: T1-5
+  - 画面: S01
+- [ ] T2-2 【エージェント】見本ページのi18nの基盤を作る（モックの辞書の移行、型つきの引く関数、ロケールの判定・保持・フォールバック、`lang`、疑似ロケール）
+  - 推奨: Opus・high以上
+  - 依存: T1-5
+  - 画面: S01, S01a
+- [ ] T2-3 【エージェント】見本ページの文言をすべて辞書から引き、開発時だけ出る疑似ロケールの切り替えボタンを置く
+  - 依存: T2-2
+  - 画面: S01, S01a
+- [ ] T2-4 【エージェント】`check:messages`（未使用のキー、文言の直書き）を作り、`check`に加える
+  - 依存: T2-3
+- [ ] T2-5 【エージェント】疑似ロケールで幅320・1280pxから崩れないことと、ビルドした見本ページに疑似ロケールが残らないことのテストを足す
+  - 依存: T2-1, T2-3
+  - 画面: S01, S01a
+- [ ] T2-6 【エージェント】`docs/design_rules.md`を実装に合わせる（`Header`の`page`と`true`、`dimension-line`を使える面、狭い画面での`Figure`の表題欄）
+  - 推奨: Sonnet・medium以上
+  - 依存: T2-1
+
+## Phase 3: Carbonの確認
+Phaseの推奨: Opus・high以上
+- [ ] T3-1 【エージェント】`tests/carbon/`に確認用のページを作る。Carbonのパッケージを、版を固定して開発用の依存に足す
+  - 推奨: Sonnet・high以上
+  - 依存: T1-5
+  - 見本ページ（S01）と配布物には含めない
+- [ ] T3-2 【エージェント】`carbon_theme.css`を直す。`data-theme`を付けた範囲での明暗の切り替え、`bx--`の世代での効き方、足りない変数を扱う
+  - 依存: T3-1
+- [ ] T3-3 【エージェント】Carbonのテスト（明暗、一部だけのダーク、axe、計算後の色）を書き、`check`に加える
+  - 依存: T3-2
+- [ ] T3-4 【エージェント】`docs/design_rules.md`の「IBM Carbonと一緒に使う」に、読み込む順番、確かめた部品と版、残る制限を書く
+  - 推奨: Sonnet・medium以上
+  - 依存: T3-3
+
+## Phase 4: 配布とリリース準備
+Phaseの推奨: Sonnet・high以上
+- [ ] T4-1 【エージェント】`design/illustrator/fonts.json`と`scripts/build_illustrator_zip.ts`を作り、書体のハッシュを確かめてzipにまとめる
+  - 依存: T1-5
+- [ ] T4-2 【エージェント】`release.yml`を作る（版の一致、`check`、tgzとzip、ドラフト）
+  - 依存: T1-6, T4-1
+- [ ] T4-3 【エージェント】`CHANGELOG.md`を作り、0.1.0の内容を書く
+  - 推奨: Sonnet・medium以上
+  - 依存: T2-6, T3-4, T4-1
+- [ ] T4-4 【エージェント】READMEを使う人向けに書き直し、見本ページのスクリーンショットを`docs/images/`に置く
+  - 依存: T2-3, T3-4, T4-1
+- [ ] T4-5 【エージェント】`CONTRIBUTING.md`に、辞書、Carbonの確認、zip、リリースの手順を足す
+  - 推奨: Sonnet・medium以上
+  - 依存: T4-2, T4-3
+- [ ] T4-6 【エージェント】GitHubのAbout欄の文案（英語の説明文とトピック）を示す
+  - 推奨: Sonnet・medium以上
+  - 依存: T4-4
+- [ ] T4-7 【ユーザー】`Fuchizel`の商標を調べ、この名前で公開してよいかを決める
+  - 名前を変える場合は、仕様変更として扱う

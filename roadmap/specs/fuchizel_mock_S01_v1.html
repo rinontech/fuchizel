@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="ja" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>fuchizel S01</title>
+<!-- 書体はOutfit、IBM Plex Sans JP、JetBrains Monoが入っている環境で正しく見える -->
+<style>
+/* ブランドトークン：fuchizel_tokens.css の写し（独自実装のため、すべての値） */
+:root, [data-theme="light"] {
+  --green-10: #ebfaf0;
+  --green-20: #d5f0dd;
+  --green-30: #b4e1c2;
+  --green-40: #94cea7;
+  --green-50: #70af86;
+  --green-60: #44825c;
+  --green-70: #316846;
+  --green-80: #204d32;
+  --green-90: #153421;
+  --green-100: #102618;
+  --rose-10: #fdf3f1;
+  --rose-20: #f5e3df;
+  --rose-30: #eacdc6;
+  --rose-40: #d8b4ac;
+  --rose-50: #bb948c;
+  --rose-60: #8d6961;
+  --rose-70: #71524b;
+  --rose-80: #543b36;
+  --rose-90: #392824;
+  --rose-100: #2a1d1a;
+  --slate-10: #f3f6f9;
+  --slate-20: #e2e8ec;
+  --slate-30: #cdd6db;
+  --slate-40: #b1bcc4;
+  --slate-50: #909ea6;
+  --slate-60: #697780;
+  --slate-70: #4b5961;
+  --slate-80: #2f3b42;
+  --slate-90: #222c32;
+  --slate-100: #182126;
+  --red-10: #fff0ef;
+  --red-20: #ffdddd;
+  --red-30: #ffc1c2;
+  --red-40: #f5a5a7;
+  --red-50: #d88386;
+  --red-60: #a8585b;
+  --red-70: #884246;
+  --red-80: #662f32;
+  --red-90: #461f21;
+  --red-100: #331718;
+  --yellow-10: #fcf5e6;
+  --yellow-20: #f3e7cc;
+  --yellow-30: #e7d2a5;
+  --yellow-40: #d5bb81;
+  --yellow-50: #b79b5b;
+  --yellow-60: #8a6f2f;
+  --yellow-70: #6f571d;
+  --yellow-80: #523f10;
+  --yellow-90: #382a0a;
+  --yellow-100: #291f09;
+  --blue-10: #ebf8ff;
+  --blue-20: #d5ecfb;
+  --blue-30: #b5daf3;
+  --blue-40: #96c5e4;
+  --blue-50: #72a5c7;
+  --blue-60: #477999;
+  --blue-70: #34607c;
+  --blue-80: #23475d;
+  --blue-90: #17303f;
+  --blue-100: #11232e;
+  --white: #ffffff;
+  --background: var(--slate-20);
+  --layer-01: var(--white);
+  --layer-02: var(--slate-10);
+  --border-strong: var(--slate-90);
+  --border-subtle: var(--slate-40);
+  --text-primary: var(--slate-100);
+  --text-secondary: var(--slate-70);
+  --link-primary: var(--green-70);
+  --button-primary: var(--green-60);
+  --button-primary-hover: var(--green-70);
+  --button-primary-active: var(--green-80);
+  --text-on-color: var(--white);
+  --focus: var(--green-70);
+  --selected: var(--green-30);
+  --on-selected: var(--slate-100);
+  --figure-green: var(--green-30);
+  --figure-rose: var(--rose-30);
+  --figure-slate: var(--slate-30);
+  --figure-object: var(--white);
+  --figure-line: var(--slate-100);
+  --dimension-line: var(--rose-60);
+  --shadow-fill: var(--slate-30);
+  --support-error: var(--red-70);
+  --support-warning: var(--yellow-70);
+  --support-info: var(--blue-70);
+  --support-success: var(--green-70);
+  --code-keyword: var(--green-70);
+  --code-function: var(--blue-70);
+  --code-type: var(--rose-70);
+  --code-string: var(--yellow-70);
+}
+[data-theme="dark"] {
+  --background: var(--slate-100);
+  --layer-01: var(--slate-90);
+  --layer-02: var(--slate-80);
+  --border-strong: var(--slate-50);
+  --border-subtle: var(--slate-60);
+  --text-primary: var(--slate-20);
+  --text-secondary: var(--slate-40);
+  --link-primary: var(--green-40);
+  --button-primary: var(--green-40);
+  --button-primary-hover: var(--green-30);
+  --button-primary-active: var(--green-50);
+  --text-on-color: var(--slate-100);
+  --focus: var(--green-30);
+  --selected: var(--green-40);
+  --on-selected: var(--slate-100);
+  --figure-green: var(--green-40);
+  --figure-rose: var(--rose-40);
+  --figure-slate: var(--slate-40);
+  --figure-object: var(--slate-20);
+  --figure-line: var(--slate-100);
+  --dimension-line: var(--rose-40);
+  --shadow-fill: var(--slate-80);
+  --support-error: var(--red-40);
+  --support-warning: var(--yellow-40);
+  --support-info: var(--blue-40);
+  --support-success: var(--green-40);
+  --code-keyword: var(--green-40);
+  --code-function: var(--blue-40);
+  --code-type: var(--rose-40);
+  --code-string: var(--yellow-40);
+}
+:root {
+  --spacing-01: 2px;
+  --spacing-02: 4px;
+  --spacing-03: 8px;
+  --spacing-04: 12px;
+  --spacing-05: 16px;
+  --spacing-06: 24px;
+  --spacing-07: 32px;
+  --spacing-08: 40px;
+  --spacing-09: 48px;
+  --spacing-10: 64px;
+  --spacing-11: 80px;
+  --spacing-12: 96px;
+  --spacing-13: 160px;
+  --indent: 32px;
+  --indent-compact: 24px;
+  --radius-none: 0px;
+  --line-frame: 2px;
+  --line-divider: 1px;
+  --line-figure: 3px;
+  --line-guide: 1.5px;
+  --font-sans: Outfit, "IBM Plex Sans JP", sans-serif;
+  --font-code: "JetBrains Mono", "IBM Plex Sans JP", monospace;
+}
+</style>
+<style>
+.heading-01 { font-family: var(--font-sans); font-size: 32px; line-height: 40px; font-weight: 700; }
+.heading-02 { font-family: var(--font-sans); font-size: 20px; line-height: 28px; font-weight: 600; }
+.heading-03 { font-family: var(--font-sans); font-size: 16px; line-height: 28px; font-weight: 600; }
+.body { font-family: var(--font-sans); font-size: 16px; line-height: 28px; font-weight: 400; }
+.label { font-family: var(--font-sans); font-size: 16px; line-height: 24px; font-weight: 500; }
+.title-block { font-family: var(--font-sans); font-size: 15px; line-height: 20px; font-weight: 500; }
+.display { font-family: var(--font-sans); font-size: 84px; line-height: 96px; font-weight: 700; letter-spacing: -3px; }
+.code { font-family: var(--font-code); font-size: 16px; line-height: 28px; font-weight: 400; }
+/* ページの土台。既存のサイトへ部品だけ入れるときは読み込まない。 */
+html { background: var(--background); color: var(--text-primary); }
+html[data-theme="light"] { color-scheme: light; }
+html[data-theme="dark"] { color-scheme: dark; }
+body { margin: 0; font: 400 16px/28px var(--font-sans); }
+a { color: var(--link-primary); }
+.fz-frame{position:relative;box-sizing:border-box;background:var(--layer-01);color:var(--text-primary);border:var(--line-frame) solid var(--border-strong);font-family:var(--font-sans)}
+.fz-shadow{box-shadow:var(--spacing-03) var(--spacing-03) 0 calc(-1 * var(--line-divider)) var(--shadow-fill),var(--spacing-03) var(--spacing-03) 0 0 var(--border-strong)}
+.fz-title-block{display:inline-grid;grid-auto-flow:column;border:var(--line-frame) solid var(--border-strong);background:var(--layer-01);color:var(--text-primary);font:500 15px/20px var(--font-sans)}
+.fz-title-block>*{padding:8px 14px;border-left:var(--line-divider) solid var(--border-strong)}
+.fz-title-block>:first-child{border-left:0}
+.fz-frame>.fz-title-block{position:absolute;right:-2px;bottom:-2px}
+.fz-frame>.fz-title-block.is-full{left:-2px;grid-auto-columns:1fr}
+.fz-outline{color:var(--text-primary);font:400 16px/28px var(--font-sans)}
+.fz-outline h1,.fz-outline h2,.fz-outline h3,.fz-outline p{margin:0}
+.fz-outline h1{font:700 32px/40px var(--font-sans)}.fz-outline h2{font:600 20px/28px var(--font-sans)}.fz-outline h3{font:600 16px/28px var(--font-sans)}
+.fz-indent{box-sizing:border-box;margin:var(--spacing-03) 0 0 var(--spacing-03);padding-left:23px;border-left:var(--line-divider) solid var(--border-subtle)}
+.fz-note{color:var(--text-secondary)}
+.fz-button{box-sizing:border-box;min-height:48px;padding:0 64px 0 16px;border:var(--line-frame) solid var(--border-strong);border-radius:0;background:var(--layer-01);color:var(--text-primary);text-align:left;font:500 16px/24px var(--font-sans);cursor:pointer}
+.fz-button:hover{background:var(--layer-02)}
+.fz-button.is-primary{border-color:var(--button-primary);background:var(--button-primary);color:var(--text-on-color);font-weight:600}
+.fz-button.is-primary:hover{border-color:var(--button-primary-hover);background:var(--button-primary-hover)}
+.fz-button.is-primary:active{border-color:var(--button-primary-active);background:var(--button-primary-active)}
+.fz-button:disabled{border-style:dashed;border-color:var(--border-strong);background:var(--layer-01);color:var(--text-secondary);cursor:not-allowed}
+.fz-button:focus-visible,.fz-input:focus-visible,.fz-header a:focus-visible,.fz-tree a:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.fz-header a:focus-visible,.fz-tree a:focus-visible{outline-color:var(--text-primary);outline-offset:-4px}
+.fz-header a.is-current:focus-visible,.fz-tree a.is-current:focus-visible{outline-color:var(--on-selected)}
+.fz-field{display:block;font:500 16px/24px var(--font-sans);color:var(--text-primary)}
+.fz-input{box-sizing:border-box;display:block;width:100%;height:48px;margin-top:8px;padding:0 16px;border:0;border-bottom:var(--line-frame) solid var(--border-strong);border-radius:0;background:var(--layer-02);color:var(--text-primary);font:400 16px/24px var(--font-sans)}
+.fz-input::placeholder{color:var(--text-secondary);opacity:1}
+.fz-input[aria-invalid=true]{outline:2px solid var(--support-error);outline-offset:-2px}
+.fz-field-error{margin:8px 0 0;color:var(--support-error);font:500 16px/24px var(--font-sans)}
+.fz-table{width:100%;border-collapse:collapse;color:var(--text-primary);font:400 16px/24px var(--font-sans);font-variant-numeric:tabular-nums}
+.fz-table th{background:var(--layer-02);font-weight:600;text-align:left}
+.fz-table th,.fz-table td{padding:12px 24px;border-top:var(--line-divider) solid var(--border-strong)}
+.fz-table .is-number{text-align:right}
+.fz-table .is-selected{background:var(--selected);color:var(--on-selected);font-weight:600}
+.fz-header{display:flex;flex-wrap:wrap;border:var(--line-frame) solid var(--border-strong);background:var(--layer-01);font:500 16px/48px var(--font-sans)}
+.fz-header strong{padding:0 48px 0 24px;font-size:20px;font-weight:600;color:var(--text-primary)}
+.fz-header a{padding:0 24px;border-left:var(--line-divider) solid var(--border-strong);color:var(--text-primary);text-decoration:none}
+.fz-header a:last-child{border-right:var(--line-divider) solid var(--border-strong)}
+.fz-header a:hover,.fz-tree a:hover{background:var(--layer-02)}
+.fz-header .is-current,.fz-header .is-current:hover,.fz-tree .is-current,.fz-tree .is-current:hover{background:var(--selected);color:var(--on-selected);font-weight:600}
+.fz-tree,.fz-tree ul{list-style:none;margin:0;padding:0;font:500 16px/40px var(--font-sans)}
+.fz-tree a{display:block;padding:0 16px 0 15px;color:var(--text-primary);text-decoration:none}
+.fz-tree>li>a{font-weight:600}
+.fz-tree ul{margin-left:23px;border-left:var(--line-divider) solid var(--border-subtle)}
+.fz-tree ul ul a{font-weight:400;color:var(--text-secondary)}
+.fz-tree ul ul .is-current{color:var(--on-selected)}
+.fz-code{margin:0;padding:24px;overflow-x:auto;color:var(--text-primary);font:400 16px/28px var(--font-code);font-variant-ligatures:none}
+.fz-code .k{color:var(--code-keyword);font-weight:700}.fz-code .f{color:var(--code-function)}.fz-code .t{color:var(--code-type)}.fz-code .s{color:var(--code-string)}.fz-code .c{color:var(--text-secondary)}
+.fz-notice{display:grid;grid-template-columns:48px 1fr;border:var(--line-frame) solid currentColor;background:var(--layer-01);font:400 16px/24px var(--font-sans);color:var(--support-info)}
+.fz-notice>svg{width:48px;height:48px;align-self:center}.fz-notice>div{padding:12px 16px;border-left:var(--line-divider) solid currentColor;color:var(--text-primary)}
+.fz-notice strong{font-weight:600}
+.fz-notice.is-error{color:var(--support-error)}.fz-notice.is-warning{color:var(--support-warning)}.fz-notice.is-success{color:var(--support-success)}
+.fz-green{fill:var(--figure-green)}.fz-rose{fill:var(--figure-rose)}.fz-slate{fill:var(--figure-slate)}
+.fz-object{fill:var(--figure-object);stroke:var(--figure-line);stroke-width:var(--line-figure)}
+.fz-stroke{fill:none;stroke:var(--figure-line);stroke-width:var(--line-figure)}
+.fz-center{fill:none;stroke:var(--figure-line);stroke-width:var(--line-guide);stroke-dasharray:18 5 4 5}
+.fz-dimension{fill:none;stroke:var(--dimension-line);stroke-width:var(--line-guide)}
+.fz-icon-frame{stroke:var(--border-strong);stroke-width:3px}
+.fz-icon-line{fill:none;stroke:var(--figure-line);stroke-width:7px}.fz-icon-object{fill:var(--figure-object);stroke:var(--figure-line);stroke-width:7px}
+.fz-frame.is-padded{padding:var(--spacing-06) var(--spacing-07)}
+.fz-frame.is-padded:has(>.fz-title-block){padding-bottom:88px}
+.fz-title-block{max-width:calc(100% + 2 * var(--line-frame));box-sizing:border-box}
+.fz-title-block>*{min-width:0;overflow-wrap:anywhere}
+.fz-outline .fz-heading-1{font:700 32px/40px var(--font-sans)}.fz-outline .fz-heading-2{font:600 20px/28px var(--font-sans)}.fz-outline .fz-heading-3{font:600 16px/28px var(--font-sans)}
+a.fz-button{display:inline-flex;align-items:center;text-decoration:none}
+.fz-table thead th{border-top:0}
+.fz-scroll{overflow-x:auto}
+.fz-scroll:focus-visible,.fz-code:focus-visible{outline:2px solid var(--focus);outline-offset:-4px}
+.fz-figure{width:fit-content;max-width:100%}
+.fz-figure>svg{display:block;max-width:100%;height:auto}
+.fz-caption-panel{padding:var(--spacing-07) var(--spacing-07) 88px}
+.fz-app-icon{display:block;max-width:100%;height:auto}
+.fz-outline [class^=fz-heading-]{margin:0}
+.fz-table .is-number{white-space:nowrap}
+@media (max-width:480px){.fz-header strong{flex:1 0 100%;box-sizing:border-box}.fz-header a{flex:1 0 auto;box-shadow:0 calc(-1 * var(--line-divider)) 0 var(--border-strong)}.fz-header strong+a{border-left:0}.fz-header a:last-child{border-right:0}.fz-table th,.fz-table td{padding-inline:12px}}
+.fz-joint{stroke-linejoin:round}
+.fz-outline{overflow-wrap:anywhere}
+@media (max-width:480px){.fz-figure>.fz-title-block{position:static;display:flex;box-sizing:border-box;width:calc(100% + 2 * var(--line-frame));max-width:none;margin:0 calc(-1 * var(--line-frame)) calc(-1 * var(--line-frame))}.fz-figure>.fz-title-block>*{flex:1 1 auto}}
+	[data-screen] { box-sizing: border-box; max-width: 960px; padding: 40px 32px 96px; }
+	[data-screen] section { margin-top: 48px; }
+	h1 { margin: 0; font: 700 32px/40px var(--font-sans); }
+	h2 { margin: 0 0 16px; font: 600 20px/28px var(--font-sans); }
+	.top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 24px; }
+	.row { display: flex; flex-wrap: wrap; gap: 16px; }
+	.stack { display: grid; gap: 24px; }
+	.narrow { max-width: 320px; }
+	@media (max-width: 480px) { [data-screen] { padding-inline: 16px; } }
+
+.mock_bar{display:flex;flex-wrap:wrap;gap:16px;align-items:center;padding:16px 32px;border-bottom:2px solid var(--border-strong);background:var(--layer-02);font:400 16px/24px var(--font-sans)}
+.mock_bar p{margin:0;flex:1 1 320px}
+.mock_state{border-top:2px dashed var(--border-subtle);padding-top:24px}
+</style>
+</head>
+<body>
+<div class="mock_bar"><p>モック：見た目だけで、中身はない。部品のhover、focusは実際に操作すると見える。</p>
+<button class="fz-button" type="button" data-action="theme">ライト／ダーク</button><button class="fz-button" type="button" data-action="locale">日本語／疑似ロケール</button></div>
+<section data-screen="S01" aria-label="S01 部品の見本">
+<div class="top"><h1 data-t="catalog.title"></h1> <button class="fz-button" data-action="theme" data-t="catalog.toggle_theme" type="button"></button></div> <section><h2>Header</h2><nav class="fz-header" data-t-aria-label="sample.nav.label"><strong data-t="sample.app_name"></strong> <a aria-current="true" class="is-current" data-t="sample.nav.works" href="#"></a><a data-t="sample.nav.notes" href="#"></a><a data-t="sample.nav.about" href="#"></a></nav></section> <section><h2>TreeNav</h2> <div class="narrow"><div class="fz-frame" style="padding:16px 0 16px 8px"><nav data-t-aria-label="sample.tree.label"><ul class="fz-tree"><li><a data-t="sample.tree.apps" href="#"></a> <ul><li><a aria-current="page" class="is-current" data-t="sample.app_name" href="#"></a> </li></ul></li><li><a data-t="sample.tree.songs" href="#"></a> <ul><li><a data-t="sample.song.title" href="#"></a> <ul><li><a data-t="sample.tree.story" href="#"></a> </li><li><a data-t="sample.tree.lyrics" href="#"></a> </li></ul></li></ul></li></ul></nav> </div></div></section> <section><h2>Button</h2> <div class="row"><button class="fz-button is-primary" data-t="sample.button.mark_break" type="button"></button><button class="fz-button" data-t="sample.button.rest" type="button"></button><button class="fz-button" data-t="sample.button.export" disabled="" type="button"></button><a class="fz-button" data-t="sample.button.go_to_input" href="#"></a></div></section> <section id="text_input"><h2>TextInput</h2> <div class="fz-frame is-padded"><div class="stack"><div><label class="fz-field"><span data-t="sample.input.task_label"></span><input class="fz-input" data-t-value="sample.input.task_value" type="text"/></label> </div> <div><label class="fz-field"><span data-t="sample.input.minutes_label"></span><input aria-describedby="minutes_error" aria-invalid="true" class="fz-input" data-t-value="sample.input.minutes_value" inputmode="numeric" type="text"/></label> <p class="fz-field-error" data-t="sample.input.minutes_error" id="minutes_error"></p></div></div> </div></section> <section><h2>Notice</h2> <div class="stack"><div class="fz-notice is-error" role="status"><svg aria-hidden="true" viewbox="0 0 48 48"><path d="M14 14l20 20M34 14L14 34" fill="none" stroke="currentColor" stroke-width="3"></path></svg> <div><strong data-t="sample.notice.error_title"></strong><br/><span data-t="sample.notice.error_body"></span></div></div> <div class="fz-notice is-warning" role="status"><svg aria-hidden="true" viewbox="0 0 48 48"><path d="M24 11v17M24 32v4" fill="none" stroke="currentColor" stroke-width="3"></path></svg> <div><strong data-t="sample.notice.warning_title"></strong><br/><span data-t="sample.notice.warning_body"></span></div></div> <div class="fz-notice" role="status"><svg aria-hidden="true" viewbox="0 0 48 48"><path d="M24 20v17M24 11v4" fill="none" stroke="currentColor" stroke-width="3"></path></svg> <div><strong data-t="sample.notice.info_title"></strong><br/><span data-t="sample.notice.info_body"></span></div></div> <div class="fz-notice is-success" role="status"><svg aria-hidden="true" viewbox="0 0 48 48"><path d="M12 25l8 8 16-18" fill="none" stroke="currentColor" stroke-width="3"></path></svg> <div><strong data-t="sample.notice.success_title"></strong><br/><span data-t="sample.notice.success_body"></span></div></div></div></section> <section><h2>DataTable</h2><div class="fz-frame"><div class="fz-scroll" data-t-aria-label="sample.table.label" role="region" tabindex="0"><table class="fz-table"><thead><tr><th data-t="sample.table.start" scope="col"></th><th data-t="sample.table.note" scope="col"></th><th class="is-number" data-t="sample.table.length" scope="col"></th></tr></thead><tbody><tr><td>13:05</td><td data-t="sample.table.row_plot"></td><td class="is-number" data-minutes="50" data-t="sample.table.minutes"></td></tr><tr><td>14:10</td><td data-t="sample.table.row_walk"></td><td class="is-number" data-minutes="25" data-t="sample.table.minutes"></td></tr><tr aria-current="true" class="is-selected"><td>14:40</td><td data-t="sample.table.row_midi"></td><td class="is-number" data-minutes="65" data-t="sample.table.minutes"></td></tr></tbody></table></div> </div></section> <section><h2>CodeBlock</h2><div class="fz-frame"><pre class="fz-code" data-t-aria-label="sample.code.label" role="region" tabindex="0"><code style="font:inherit"><span class="c">// 区切りを1件ずつ残す</span>
+<span class="k">export function</span> <span class="f">addBreak</span>(memo: <span class="t">string</span>) {
+  <span class="k">if</span> (memo !== <span class="s">"休憩"</span>) log.<span class="f">push</span>({ memo });
+}</code></pre></div></section> <section><h2>FrameとTitleBlock</h2> <div class="stack"><div class="fz-frame is-padded"><span data-t="sample.frame.title_block_body"></span> <div class="fz-title-block"><span data-t="sample.document.name"></span><span>4 / 18</span></div></div> <div class="narrow"><div class="fz-frame is-padded fz-shadow"><span data-t="sample.frame.shadow_body"></span> </div></div> <div><div class="fz-title-block"><span data-t="sample.app_name"></span><span>1.0</span><span data-t="sample.document.year"></span></div></div></div></section> <section><h2>Outline</h2> <div class="fz-frame is-padded"><div class="fz-outline"><div><h3 class="fz-heading-1" data-t="sample.outline.level_1"></h3> <div class="fz-indent"><h4 class="fz-heading-2" data-t="sample.outline.level_2"></h4> <p data-t="sample.outline.level_2_body"></p> <div class="fz-indent"><h5 class="fz-heading-3" data-t="sample.outline.level_3"></h5> <p class="fz-note" data-t="sample.outline.level_3_body"></p></div></div></div></div> </div></section> <section><h2>Figure</h2> <div class="fz-frame fz-figure"><svg data-t-aria-label="sample.figure.label" height="312" role="img" viewbox="0 0 720 312" width="720"><rect class="fz-rose" height="312" width="720"></rect><circle class="fz-object" cx="360" cy="156" r="92"></circle><path class="fz-stroke fz-joint" d="M360 92v64l44 28"></path><path class="fz-center" d="M360 44v224M248 156h224"></path></svg> <div class="fz-title-block"><span data-t="sample.figure.name"></span><span data-t="sample.figure.view"></span></div></div></section> <section><h2>AppIcon</h2> <div class="row"><svg class="fz-app-icon" data-t-aria-label="sample.icon.timer" height="160" role="img" viewbox="0 0 160 160" width="160"><rect class="fz-green fz-icon-frame" height="157" width="157" x="1.5" y="1.5"></rect><circle class="fz-icon-object" cx="80" cy="80" r="50"></circle><path class="fz-icon-line fz-joint" d="M80 46V80l22 14"></path></svg> <svg class="fz-app-icon" data-t-aria-label="sample.icon.music" height="160" role="img" viewbox="0 0 160 160" width="160"><rect class="fz-rose fz-icon-frame" height="157" width="157" x="1.5" y="1.5"></rect><path class="fz-icon-line" d="M66 112V42h52v58"></path><circle class="fz-icon-object" cx="51" cy="112" r="16"></circle><circle class="fz-icon-object" cx="103" cy="100" r="16"></circle></svg> <svg class="fz-app-icon" data-t-aria-label="sample.icon.document" height="160" role="img" viewbox="0 0 160 160" width="160"><rect class="fz-slate" height="160" width="160"></rect><path class="fz-icon-object" d="M42 28h50l26 26v78H42z"></path><path class="fz-icon-line" d="M58 72h28M70 92h32M70 112h20"></path></svg></div></section> <section><h2>CaptionPanel</h2> <div class="fz-frame fz-caption-panel" style="max-width:520px"><div class="fz-outline"><div><h3 class="fz-heading-1" data-t="sample.song.title"></h3> <div class="fz-indent"><h4 class="fz-heading-2" data-t="sample.song.subtitle"></h4> <div class="fz-indent"><p data-t="sample.song.body"></p></div></div></div></div> <div class="fz-title-block is-full"><span data-t="sample.document.year"></span><span data-t="sample.song.kind"></span><span data-t="sample.song.length"></span></div></div></section>
+<section class="mock_state" data-state="S01a"><h2>S01a TextInput、エラーを直したあと</h2><div class="fz-frame is-padded"><label class="fz-field"><span data-t="sample.input.minutes_label"></span><input class="fz-input" type="text" inputmode="numeric" value="20"></label></div></section>
+</section>
+<script>
+const messages = {
+  "catalog.title": "Fuchizelの部品",
+  "catalog.toggle_theme": "明暗を切り替える",
+  "sample.app_name": "ひととき",
+  "sample.nav.works": "作品",
+  "sample.nav.notes": "記事",
+  "sample.nav.about": "この人について",
+  "sample.tree.apps": "アプリ",
+  "sample.tree.songs": "曲",
+  "sample.song.title": "始発を待つ",
+  "sample.tree.story": "短編",
+  "sample.tree.lyrics": "歌詞",
+  "sample.button.mark_break": "区切りをつける",
+  "sample.button.rest": "休む",
+  "sample.button.export": "書き出す",
+  "sample.button.go_to_input": "入力欄へ移る",
+  "sample.input.task_label": "いま何をしているか",
+  "sample.input.minutes_label": "長さ（分）",
+  "sample.input.minutes_error": "数字で入力してください。例：20",
+  "sample.notice.error_title": "保存できませんでした",
+  "sample.notice.error_body": "空き容量を増やしてから、もう一度保存してください。",
+  "sample.notice.warning_title": "下書きが古くなっています",
+  "sample.notice.warning_body": "別の端末で新しい版が保存されています。",
+  "sample.notice.info_title": "休憩は合計に入りません",
+  "sample.notice.info_body": "記録には残ります。",
+  "sample.notice.success_title": "書き出しました",
+  "sample.notice.success_body": "書類フォルダに保存しました。",
+  "sample.table.start": "開始",
+  "sample.table.note": "内容",
+  "sample.table.length": "長さ",
+  "sample.table.row_plot": "プロットの見直し",
+  "sample.table.row_walk": "散歩",
+  "sample.table.row_midi": "打ち込み、前奏",
+  "sample.frame.title_block_body": "枠の右下に、表題欄を付けた面。",
+  "sample.frame.shadow_body": "ほかの面に重なる面だけに、影を付ける。",
+  "sample.document.name": "決め方の手引き",
+  "sample.document.year": "2026年",
+  "sample.outline.level_1": "つくり方",
+  "sample.outline.level_2": "画面を先に見る",
+  "sample.outline.level_2_body": "見本を並べて選び、決まったことだけを文章にします。",
+  "sample.outline.level_3": "選ぶときの基準",
+  "sample.outline.level_3_body": "自分が理解しやすいか、しっくりくるか。",
+  "sample.figure.name": "時計",
+  "sample.figure.view": "正面",
+  "sample.song.subtitle": "Waiting for the First Train",
+  "sample.song.body": "終電を逃した二人が、始発までの四時間を過ごす。話し声が減るほど音数が増えるように組んだ。",
+  "sample.song.kind": "短編、楽曲",
+  "sample.song.length": "3分48秒",
+  "sample.nav.label": "見本の案内",
+  "sample.tree.label": "見本の階層",
+  "sample.input.task_value": "二番の情景を決める",
+  "sample.input.minutes_value": "二十",
+  "sample.table.label": "今日の記録",
+  "sample.code.label": "区切りを残す関数",
+  "sample.figure.label": "時計の図",
+  "sample.icon.timer": "タイマー",
+  "sample.icon.music": "音楽",
+  "sample.icon.document": "文書",
+  "sample.table.minutes": "{minutes}分"
+};
+let pseudo = false;
+const stretch = (text) => `［${text}${'〜'.repeat(Math.ceil([...text].length * 0.35))}］`;
+function t(key, values = {}) {
+  const text = messages[key].replace(/\{(\w+)\}/g, (_, name) => values[name]);
+  return pseudo ? stretch(text) : text;
+}
+function render() {
+  document.documentElement.lang = pseudo ? 'ja-x-pseudo' : 'ja';
+  for (const element of document.querySelectorAll('[data-t]')) element.textContent = t(element.dataset.t, element.dataset);
+  for (const name of ['aria-label', 'value']) for (const element of document.querySelectorAll(`[data-t-${name}]`)) element.setAttribute(name, t(element.getAttribute(`data-t-${name}`)));
+}
+document.addEventListener('click', (event) => {
+  const action = event.target.closest('[data-action]')?.dataset.action;
+  const root = document.documentElement;
+  if (action === 'theme') root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+  if (action === 'locale') { pseudo = !pseudo; render(); }
+  if (event.target.closest('a')) event.preventDefault();
+});
+render();
+</script>
+</body>
+</html>
