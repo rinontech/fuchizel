@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160">
+  <title>app_icon_music</title>
+  <rect x="0" y="0" width="160" height="160" fill="#d8b4ac"/>
+  <path d="M66 112V42h52v58" fill="none" stroke="#182126" stroke-width="7"/>
+  <circle cx="51" cy="112" r="16" fill="#e2e8ec" stroke="#182126" stroke-width="7"/>
+  <circle cx="103" cy="100" r="16" fill="#e2e8ec" stroke="#182126" stroke-width="7"/>
+</svg>

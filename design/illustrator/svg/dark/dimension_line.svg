@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="162" height="26" viewBox="0 0 162 26">
+  <title>dimension_line</title>
+  <path d="M1 1v24" fill="none" stroke="#d8b4ac" stroke-width="1.5"/>
+  <path d="M161 1v24" fill="none" stroke="#d8b4ac" stroke-width="1.5"/>
+  <path d="M1 13h160" fill="none" stroke="#d8b4ac" stroke-width="1.5"/>
+</svg>

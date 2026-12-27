@@ -1,0 +1,437 @@
+﻿// Fuchizelのスクリプトが共通で使う処理。FUCHIZEL_DATA を先に読み込む。
+var fuchizel = (function () {
+	var data = FUCHIZEL_DATA;
+	var font_index = null;
+	var font_cache = {};
+	var missing_fonts = [];
+
+	var WEIGHTS = {
+		'400': ['Regular'],
+		'500': ['Medium', 'Medm'],
+		'600': ['SemiBold', 'SmBld'],
+		'700': ['Bold']
+	};
+	var FAMILIES = {
+		latin: { label: 'Outfit', names: ['Outfit'], key: 'outfit' },
+		japanese: { label: 'IBM Plex Sans JP', names: ['IBMPlexSansJP'], key: 'ibmplexsansjp' },
+		code: { label: 'JetBrains Mono', names: ['JetBrainsMono'], key: 'jetbrainsmono' }
+	};
+
+	// ---- 色 ----
+
+	function rgb_color(values) {
+		var color = new RGBColor();
+		color.red = values[0];
+		color.green = values[1];
+		color.blue = values[2];
+		return color;
+	}
+
+	function find_by_name(collection, name) {
+		for (var i = 0; i < collection.length; i++) {
+			if (collection[i].name === name) return collection[i];
+		}
+		return null;
+	}
+
+	function add_global_colors(doc, group_name, entries) {
+		var group = null;
+		for (var i = 0; i < entries.length; i++) {
+			if (find_by_name(doc.spots, entries[i][0])) continue;
+			if (!group) {
+				group = doc.swatchGroups.add();
+				group.name = group_name;
+			}
+			var spot = doc.spots.add();
+			spot.name = entries[i][0];
+			spot.colorType = ColorModel.PROCESS;
+			spot.color = rgb_color([entries[i][1], entries[i][2], entries[i][3]]);
+			group.addSpot(spot);
+		}
+	}
+
+	/** 役割の色をグローバルカラーとして入れる。同じ名前の色があれば、それを使う。 */
+	function install_roles(doc, theme) {
+		if (doc.documentColorSpace !== DocumentColorSpace.RGB) {
+			throw new Error('カラーモードをRGBにしてから使ってください（ファイル > ドキュメントのカラーモード）。');
+		}
+		add_global_colors(doc, 'Fuchizel ' + (theme === 'dark' ? 'ダーク' : 'ライト'), data.roles[theme]);
+	}
+
+	function install_palette(doc) {
+		add_global_colors(doc, 'Fuchizel 段階', data.palette);
+	}
+
+	function role(doc, name) {
+		var spot = find_by_name(doc.spots, name);
+		if (!spot) throw new Error('色 ' + name + ' がありません。');
+		var color = new SpotColor();
+		color.spot = spot;
+		color.tint = 100;
+		return color;
+	}
+
+	/** 新しい書類に最初から入っている色とシンボルを消す。消せないものは残る。 */
+	function clear_presets(doc) {
+		var i;
+		for (i = doc.symbols.length - 1; i >= 0; i--) {
+			try { doc.symbols[i].remove(); } catch (e0) {}
+		}
+		for (i = doc.swatches.length - 1; i >= 0; i--) {
+			try { doc.swatches[i].remove(); } catch (e) {}
+		}
+		for (i = doc.swatchGroups.length - 1; i >= 0; i--) {
+			try { doc.swatchGroups[i].remove(); } catch (e2) {}
+		}
+	}
+
+	// ---- 書体 ----
+
+	function plain(text) {
+		return String(text).toLowerCase().replace(/[^a-z0-9]/g, '');
+	}
+
+	function build_font_index() {
+		font_index = {};
+		for (var i = 0; i < app.textFonts.length; i++) {
+			var font = app.textFonts[i];
+			var family = plain(font.family);
+			for (var kind in FAMILIES) {
+				if (family.indexOf(FAMILIES[kind].key) === 0) font_index[kind + '/' + plain(font.style)] = font;
+			}
+		}
+	}
+
+	function find_font(kind, weight) {
+		var id = kind + '/' + weight;
+		if (font_cache[id] !== undefined) return font_cache[id];
+		var styles = WEIGHTS[weight];
+		var found = null;
+		for (var i = 0; i < styles.length && !found; i++) {
+			try { found = app.textFonts.getByName(FAMILIES[kind].names[0] + '-' + styles[i]); } catch (e) {}
+		}
+		if (!found) {
+			if (!font_index) build_font_index();
+			for (var j = 0; j < styles.length && !found; j++) found = font_index[kind + '/' + plain(styles[j])] || null;
+		}
+		if (!found) missing_fonts.push(FAMILIES[kind].label + ' ' + styles[0]);
+		font_cache[id] = found;
+		return found;
+	}
+
+	// ---- 形 ----
+
+	/** 左上を原点、下向きを正とする座標を、書類の座標に直す。 */
+	function artboard_origin(doc, index) {
+		var rect = doc.artboards[index || 0].artboardRect;
+		return { x: rect[0], y: rect[1], width: rect[2] - rect[0], height: rect[1] - rect[3] };
+	}
+
+	/** paint: { fill, stroke, width, dashes, joint }。色は役割の名前で渡す。 */
+	function paint_path(doc, path, paint) {
+		path.filled = !!paint.fill;
+		if (paint.fill) path.fillColor = role(doc, paint.fill);
+		path.stroked = !!paint.stroke;
+		if (paint.stroke) {
+			path.strokeColor = role(doc, paint.stroke);
+			path.strokeWidth = paint.width;
+			path.strokeCap = StrokeCap.BUTTENDCAP;
+			path.strokeJoin = paint.joint ? StrokeJoin.ROUNDENDJOIN : StrokeJoin.MITERENDJOIN;
+			path.strokeDashes = paint.dashes || [];
+		}
+		return path;
+	}
+
+	function rectangle(doc, container, x, y, width, height, paint) {
+		return paint_path(doc, container.pathItems.rectangle(y, x, width, height), paint);
+	}
+
+	function straight(doc, container, x1, y1, x2, y2, paint) {
+		var path = container.pathItems.add();
+		path.setEntirePath([[x1, y1], [x2, y2]]);
+		return paint_path(doc, path, paint);
+	}
+
+	/** 線を内側にそろえた枠。外寸が width × height になる。 */
+	function frame(doc, container, x, y, width, height, line, fill) {
+		return rectangle(doc, container, x + line / 2, y - line / 2, width - line, height - line, {
+			fill: fill, stroke: 'border-strong', width: line
+		});
+	}
+
+	function scaled(values, scale) {
+		var result = [];
+		for (var i = 0; i < values.length; i++) result.push(values[i] * scale);
+		return result;
+	}
+
+	function element_paint(element, scale) {
+		return {
+			fill: element.fill, stroke: element.stroke, joint: element.joint,
+			width: element.width_of_line * scale,
+			dashes: element.dashes ? scaled(element.dashes, scale) : null
+		};
+	}
+
+	function figure_data(name) {
+		var found = find_by_name(data.figures, name);
+		if (!found) throw new Error('図版 ' + name + ' がありません。');
+		return found;
+	}
+
+	/** 図版を、左上 (x, y) に scale 倍で描く。skip_ground で地の色面を省く。 */
+	function figure(doc, container, name, x, y, scale, skip_ground) {
+		var source = figure_data(name);
+		var group = container.groupItems.add();
+		group.name = name;
+		for (var i = 0; i < source.elements.length; i++) {
+			var element = source.elements[i];
+			if (skip_ground && element.kind === 'icon_ground') continue;
+			var paint = element_paint(element, scale);
+			if (element.path) {
+				var path = group.pathItems.add();
+				for (var j = 0; j < element.path.points.length; j++) {
+					var p = element.path.points[j];
+					var point = path.pathPoints.add();
+					point.anchor = [x + p[0] * scale, y - p[1] * scale];
+					point.leftDirection = [x + p[2] * scale, y - p[3] * scale];
+					point.rightDirection = [x + p[4] * scale, y - p[5] * scale];
+					point.pointType = PointType.CORNER;
+				}
+				path.closed = element.path.closed;
+				paint_path(doc, path, paint);
+			} else if (element.r) {
+				paint_path(doc, group.pathItems.ellipse(
+					y - (element.cy - element.r) * scale, x + (element.cx - element.r) * scale,
+					element.r * 2 * scale, element.r * 2 * scale
+				), paint);
+			} else {
+				rectangle(doc, group, x + element.x * scale, y - element.y * scale, element.width * scale, element.height * scale, paint);
+			}
+		}
+		return group;
+	}
+
+	// ---- 文字 ----
+
+	function text_style(name) {
+		var found = find_by_name(data.text, name);
+		if (!found) throw new Error('文字の型 ' + name + ' がありません。');
+		return found;
+	}
+
+	/** options: { size, leading, weight, tracking, color, code } */
+	function set_type(doc, item, options) {
+		var range = item.textRange;
+		var attributes = range.characterAttributes;
+		var main = find_font(options.code ? 'code' : 'japanese', options.weight);
+		if (main) attributes.textFont = main;
+		attributes.size = options.size;
+		attributes.autoLeading = false;
+		attributes.leading = options.leading;
+		attributes.tracking = options.tracking || 0;
+		attributes.fillColor = role(doc, options.color || 'text-primary');
+		range.paragraphAttributes.justification = Justification.LEFT;
+		// 和文と欧文で書体を分ける
+		var other = find_font(options.code ? 'japanese' : 'latin', options.weight);
+		if (!other) return;
+		var characters = range.characters;
+		for (var i = 0; i < characters.length; i++) {
+			var is_latin = /^[\x20-\x7e]$/.test(characters[i].contents);
+			if (is_latin !== !!options.code) characters[i].characterAttributes.textFont = other;
+		}
+	}
+
+	/** 左上 (x, y) に1行ずつ置く文字。改行は \r。 */
+	function point_text(doc, container, contents, x, y, options) {
+		var baseline = y - (options.leading - options.size) / 2 - options.size * 0.88;
+		var item = container.textFrames.pointText([x, baseline]);
+		item.contents = contents;
+		set_type(doc, item, options);
+		return item;
+	}
+
+	/** 幅で折り返す文字。 */
+	function area_text(doc, container, contents, x, y, width, height, options) {
+		var path = container.pathItems.rectangle(y - (options.leading - options.size) / 2, x, width, height);
+		var item = container.textFrames.areaText(path);
+		item.contents = contents;
+		set_type(doc, item, options);
+		return item;
+	}
+
+	/** 文字の型を、書類の文字スタイルとして入れる。和文用と欧文用に分ける。 */
+	function install_character_styles(doc) {
+		for (var i = 0; i < data.text.length; i++) {
+			var source = data.text[i];
+			var kinds = source.family === 'code' ? [['code', '']] : [['japanese', ' 和文'], ['latin', ' 欧文']];
+			for (var j = 0; j < kinds.length; j++) {
+				var name = 'Fuchizel ' + source.name + kinds[j][1];
+				if (find_by_name(doc.characterStyles, name)) continue;
+				var font = find_font(kinds[j][0], source.weight);
+				// スタイルを変数に持っておかないと、書体の設定に失敗する
+				var style = doc.characterStyles.add(name);
+				var attributes = style.characterAttributes;
+				if (font) attributes.textFont = font;
+				attributes.size = source.size;
+				attributes.autoLeading = false;
+				attributes.leading = source.leading;
+				attributes.tracking = source.tracking;
+			}
+		}
+	}
+
+	// ---- 表題欄 ----
+
+	/**
+	 * 表題欄を描く。options: { size, line, corner, right, left, bottom, full_width }
+	 * corner は right か left。full_width を渡すと、その幅いっぱいに広げる。
+	 */
+	function title_block(doc, container, items, options) {
+		var size = options.size;
+		var unit = size / 15;
+		var line = options.line;
+		var divider = line / 2;
+		var height = 36 * unit + line * 2;
+		var padding = 14 * unit;
+		var group = container.groupItems.add();
+		group.name = 'title_block';
+		var type = { size: size, leading: 20 * unit, weight: 500 };
+		var texts = [];
+		var widths = [];
+		var total = line * 2 + divider * (items.length - 1);
+		var i;
+		for (i = 0; i < items.length; i++) {
+			texts.push(point_text(doc, group, items[i], 0, 0, type));
+			widths.push(texts[i].width + padding * 2);
+			total += widths[i];
+		}
+		if (options.full_width) {
+			var equal = (options.full_width - line * 2 - divider * (items.length - 1)) / items.length;
+			for (i = 0; i < items.length; i++) widths[i] = equal;
+			total = options.full_width;
+		}
+		var left = options.corner === 'left' || options.full_width ? options.left : options.right - total;
+		var top = options.bottom + height;
+		var ground = frame(doc, group, left, top, total, height, line, 'layer-01');
+		ground.zOrder(ZOrderMethod.SENDTOBACK);
+		var x = left + line;
+		for (i = 0; i < items.length; i++) {
+			if (i > 0) {
+				straight(doc, group, x + divider / 2, top - line, x + divider / 2, options.bottom + line, {
+					stroke: 'border-strong', width: divider
+				});
+				x += divider;
+			}
+			texts[i].translate(x + padding, top - line - 8 * unit);
+			x += widths[i];
+		}
+		return group;
+	}
+
+	// ---- 寸法線 ----
+
+	/** 下か右に寸法線を引く。options: { left, top, right, bottom, side, label, scale } */
+	function dimension(doc, container, options) {
+		var s = options.scale;
+		var paint = { stroke: 'dimension-line', width: data.line['line-guide'] * s };
+		var type = { size: 15 * s, leading: 20 * s, weight: 500, color: 'dimension-line' };
+		var group = container.groupItems.add();
+		group.name = 'dimension';
+		var near = 6 * s;
+		var at = 32 * s;
+		var far = 40 * s;
+		var label = point_text(doc, group, options.label, 0, 0, type);
+		if (options.side === 'right') {
+			var x = options.right;
+			straight(doc, group, x + near, options.top, x + far, options.top, paint);
+			straight(doc, group, x + near, options.bottom, x + far, options.bottom, paint);
+			straight(doc, group, x + at, options.top, x + at, options.bottom, paint);
+			label.translate(x + far + 6 * s, (options.top + options.bottom) / 2 + 10 * s);
+		} else {
+			var y = options.bottom;
+			straight(doc, group, options.left, y - near, options.left, y - far, paint);
+			straight(doc, group, options.right, y - near, options.right, y - far, paint);
+			straight(doc, group, options.left, y - at, options.right, y - at, paint);
+			label.translate((options.left + options.right - label.width) / 2, y - far - 2 * s);
+		}
+		return group;
+	}
+
+	// ---- 書類 ----
+
+	/** 単位は後から変えられないので、作るときに決める。 */
+	function new_document(width, height, theme, units) {
+		var settings = new DocumentPreset();
+		settings.colorMode = DocumentColorSpace.RGB;
+		settings.units = units;
+		settings.width = width;
+		settings.height = height;
+		settings.numArtboards = 1;
+		var doc = app.documents.addDocument(app.startupPresetsList[0], settings, false);
+		clear_presets(doc);
+		install_roles(doc, theme);
+		return doc;
+	}
+
+	/** 下にある順の名前で、レイヤーを作る。 */
+	function make_layers(doc, names) {
+		var layers = {};
+		for (var i = 0; i < names.length; i++) {
+			var layer = i === 0 ? doc.layers[0] : doc.layers.add();
+			layer.name = names[i];
+			layers[names[i]] = layer;
+		}
+		return layers;
+	}
+
+	function require_document() {
+		if (app.documents.length === 0) throw new Error('書類を開いてから実行してください。');
+		return app.activeDocument;
+	}
+
+	function require_selection(doc) {
+		var selection = doc.selection;
+		if (!selection || selection.typename === 'TextRange' || !selection.length) {
+			throw new Error('対象を選択ツールで選んでから実行してください。');
+		}
+		return selection;
+	}
+
+	/** 選んだ物全体の外寸 [左, 上, 右, 下]。線の太さを含む。 */
+	function outer_bounds(items) {
+		var result = null;
+		for (var i = 0; i < items.length; i++) {
+			var b = items[i].visibleBounds;
+			if (!result) result = [b[0], b[1], b[2], b[3]];
+			result[0] = Math.min(result[0], b[0]);
+			result[1] = Math.max(result[1], b[1]);
+			result[2] = Math.max(result[2], b[2]);
+			result[3] = Math.min(result[3], b[3]);
+		}
+		return result;
+	}
+
+	/** 処理を実行し、失敗や足りない書体を知らせる。 */
+	function run(task) {
+		try {
+			task();
+			if (missing_fonts.length > 0) {
+				alert('次の書体が見つからないため、別の書体で表示しています。\n\n' + missing_fonts.join('\n') + '\n\n入れてから、もう一度実行してください。', 'Fuchizel');
+			}
+		} catch (error) {
+			alert(error.message + (error.line ? '\n（' + error.line + '行目）' : ''), 'Fuchizel');
+		}
+	}
+
+	return {
+		data: data, role: role, install_roles: install_roles, install_palette: install_palette,
+		install_character_styles: install_character_styles, text_style: text_style,
+		artboard_origin: artboard_origin, rectangle: rectangle, straight: straight, frame: frame,
+		paint_path: paint_path, figure: figure, figure_data: figure_data,
+		point_text: point_text, area_text: area_text, title_block: title_block, dimension: dimension,
+		new_document: new_document, make_layers: make_layers,
+		require_document: require_document, require_selection: require_selection,
+		outer_bounds: outer_bounds, run: run
+	};
+})();

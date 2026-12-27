@@ -1,0 +1,1616 @@
+﻿// scripts/build_illustrator.ts が作るファイル。直接直さない。
+var FUCHIZEL_DATA = {
+ "roles": {
+  "light": [
+   [
+    "background",
+    226,
+    232,
+    236
+   ],
+   [
+    "layer-01",
+    255,
+    255,
+    255
+   ],
+   [
+    "layer-02",
+    243,
+    246,
+    249
+   ],
+   [
+    "border-strong",
+    34,
+    44,
+    50
+   ],
+   [
+    "border-subtle",
+    177,
+    188,
+    196
+   ],
+   [
+    "text-primary",
+    24,
+    33,
+    38
+   ],
+   [
+    "text-secondary",
+    75,
+    89,
+    97
+   ],
+   [
+    "link-primary",
+    49,
+    104,
+    70
+   ],
+   [
+    "button-primary",
+    68,
+    130,
+    92
+   ],
+   [
+    "button-primary-hover",
+    49,
+    104,
+    70
+   ],
+   [
+    "button-primary-active",
+    32,
+    77,
+    50
+   ],
+   [
+    "text-on-color",
+    255,
+    255,
+    255
+   ],
+   [
+    "focus",
+    49,
+    104,
+    70
+   ],
+   [
+    "selected",
+    180,
+    225,
+    194
+   ],
+   [
+    "on-selected",
+    24,
+    33,
+    38
+   ],
+   [
+    "figure-green",
+    180,
+    225,
+    194
+   ],
+   [
+    "figure-rose",
+    234,
+    205,
+    198
+   ],
+   [
+    "figure-slate",
+    205,
+    214,
+    219
+   ],
+   [
+    "figure-object",
+    255,
+    255,
+    255
+   ],
+   [
+    "figure-line",
+    24,
+    33,
+    38
+   ],
+   [
+    "dimension-line",
+    141,
+    105,
+    97
+   ],
+   [
+    "shadow-fill",
+    205,
+    214,
+    219
+   ],
+   [
+    "support-error",
+    136,
+    66,
+    70
+   ],
+   [
+    "support-warning",
+    111,
+    87,
+    29
+   ],
+   [
+    "support-info",
+    52,
+    96,
+    124
+   ],
+   [
+    "support-success",
+    49,
+    104,
+    70
+   ],
+   [
+    "code-keyword",
+    49,
+    104,
+    70
+   ],
+   [
+    "code-function",
+    52,
+    96,
+    124
+   ],
+   [
+    "code-type",
+    113,
+    82,
+    75
+   ],
+   [
+    "code-string",
+    111,
+    87,
+    29
+   ]
+  ],
+  "dark": [
+   [
+    "background",
+    24,
+    33,
+    38
+   ],
+   [
+    "layer-01",
+    34,
+    44,
+    50
+   ],
+   [
+    "layer-02",
+    47,
+    59,
+    66
+   ],
+   [
+    "border-strong",
+    144,
+    158,
+    166
+   ],
+   [
+    "border-subtle",
+    105,
+    119,
+    128
+   ],
+   [
+    "text-primary",
+    226,
+    232,
+    236
+   ],
+   [
+    "text-secondary",
+    177,
+    188,
+    196
+   ],
+   [
+    "link-primary",
+    148,
+    206,
+    167
+   ],
+   [
+    "button-primary",
+    148,
+    206,
+    167
+   ],
+   [
+    "button-primary-hover",
+    180,
+    225,
+    194
+   ],
+   [
+    "button-primary-active",
+    112,
+    175,
+    134
+   ],
+   [
+    "text-on-color",
+    24,
+    33,
+    38
+   ],
+   [
+    "focus",
+    180,
+    225,
+    194
+   ],
+   [
+    "selected",
+    148,
+    206,
+    167
+   ],
+   [
+    "on-selected",
+    24,
+    33,
+    38
+   ],
+   [
+    "figure-green",
+    148,
+    206,
+    167
+   ],
+   [
+    "figure-rose",
+    216,
+    180,
+    172
+   ],
+   [
+    "figure-slate",
+    177,
+    188,
+    196
+   ],
+   [
+    "figure-object",
+    226,
+    232,
+    236
+   ],
+   [
+    "figure-line",
+    24,
+    33,
+    38
+   ],
+   [
+    "dimension-line",
+    216,
+    180,
+    172
+   ],
+   [
+    "shadow-fill",
+    47,
+    59,
+    66
+   ],
+   [
+    "support-error",
+    245,
+    165,
+    167
+   ],
+   [
+    "support-warning",
+    213,
+    187,
+    129
+   ],
+   [
+    "support-info",
+    150,
+    197,
+    228
+   ],
+   [
+    "support-success",
+    148,
+    206,
+    167
+   ],
+   [
+    "code-keyword",
+    148,
+    206,
+    167
+   ],
+   [
+    "code-function",
+    150,
+    197,
+    228
+   ],
+   [
+    "code-type",
+    216,
+    180,
+    172
+   ],
+   [
+    "code-string",
+    213,
+    187,
+    129
+   ]
+  ]
+ },
+ "palette": [
+  [
+   "green-10",
+   235,
+   250,
+   240
+  ],
+  [
+   "green-20",
+   213,
+   240,
+   221
+  ],
+  [
+   "green-30",
+   180,
+   225,
+   194
+  ],
+  [
+   "green-40",
+   148,
+   206,
+   167
+  ],
+  [
+   "green-50",
+   112,
+   175,
+   134
+  ],
+  [
+   "green-60",
+   68,
+   130,
+   92
+  ],
+  [
+   "green-70",
+   49,
+   104,
+   70
+  ],
+  [
+   "green-80",
+   32,
+   77,
+   50
+  ],
+  [
+   "green-90",
+   21,
+   52,
+   33
+  ],
+  [
+   "green-100",
+   16,
+   38,
+   24
+  ],
+  [
+   "rose-10",
+   253,
+   243,
+   241
+  ],
+  [
+   "rose-20",
+   245,
+   227,
+   223
+  ],
+  [
+   "rose-30",
+   234,
+   205,
+   198
+  ],
+  [
+   "rose-40",
+   216,
+   180,
+   172
+  ],
+  [
+   "rose-50",
+   187,
+   148,
+   140
+  ],
+  [
+   "rose-60",
+   141,
+   105,
+   97
+  ],
+  [
+   "rose-70",
+   113,
+   82,
+   75
+  ],
+  [
+   "rose-80",
+   84,
+   59,
+   54
+  ],
+  [
+   "rose-90",
+   57,
+   40,
+   36
+  ],
+  [
+   "rose-100",
+   42,
+   29,
+   26
+  ],
+  [
+   "slate-10",
+   243,
+   246,
+   249
+  ],
+  [
+   "slate-20",
+   226,
+   232,
+   236
+  ],
+  [
+   "slate-30",
+   205,
+   214,
+   219
+  ],
+  [
+   "slate-40",
+   177,
+   188,
+   196
+  ],
+  [
+   "slate-50",
+   144,
+   158,
+   166
+  ],
+  [
+   "slate-60",
+   105,
+   119,
+   128
+  ],
+  [
+   "slate-70",
+   75,
+   89,
+   97
+  ],
+  [
+   "slate-80",
+   47,
+   59,
+   66
+  ],
+  [
+   "slate-90",
+   34,
+   44,
+   50
+  ],
+  [
+   "slate-100",
+   24,
+   33,
+   38
+  ],
+  [
+   "red-10",
+   255,
+   240,
+   239
+  ],
+  [
+   "red-20",
+   255,
+   221,
+   221
+  ],
+  [
+   "red-30",
+   255,
+   193,
+   194
+  ],
+  [
+   "red-40",
+   245,
+   165,
+   167
+  ],
+  [
+   "red-50",
+   216,
+   131,
+   134
+  ],
+  [
+   "red-60",
+   168,
+   88,
+   91
+  ],
+  [
+   "red-70",
+   136,
+   66,
+   70
+  ],
+  [
+   "red-80",
+   102,
+   47,
+   50
+  ],
+  [
+   "red-90",
+   70,
+   31,
+   33
+  ],
+  [
+   "red-100",
+   51,
+   23,
+   24
+  ],
+  [
+   "yellow-10",
+   252,
+   245,
+   230
+  ],
+  [
+   "yellow-20",
+   243,
+   231,
+   204
+  ],
+  [
+   "yellow-30",
+   231,
+   210,
+   165
+  ],
+  [
+   "yellow-40",
+   213,
+   187,
+   129
+  ],
+  [
+   "yellow-50",
+   183,
+   155,
+   91
+  ],
+  [
+   "yellow-60",
+   138,
+   111,
+   47
+  ],
+  [
+   "yellow-70",
+   111,
+   87,
+   29
+  ],
+  [
+   "yellow-80",
+   82,
+   63,
+   16
+  ],
+  [
+   "yellow-90",
+   56,
+   42,
+   10
+  ],
+  [
+   "yellow-100",
+   41,
+   31,
+   9
+  ],
+  [
+   "blue-10",
+   235,
+   248,
+   255
+  ],
+  [
+   "blue-20",
+   213,
+   236,
+   251
+  ],
+  [
+   "blue-30",
+   181,
+   218,
+   243
+  ],
+  [
+   "blue-40",
+   150,
+   197,
+   228
+  ],
+  [
+   "blue-50",
+   114,
+   165,
+   199
+  ],
+  [
+   "blue-60",
+   71,
+   121,
+   153
+  ],
+  [
+   "blue-70",
+   52,
+   96,
+   124
+  ],
+  [
+   "blue-80",
+   35,
+   71,
+   93
+  ],
+  [
+   "blue-90",
+   23,
+   48,
+   63
+  ],
+  [
+   "blue-100",
+   17,
+   35,
+   46
+  ],
+  [
+   "white",
+   255,
+   255,
+   255
+  ]
+ ],
+ "line": {
+  "line-frame": 2,
+  "line-divider": 1,
+  "line-figure": 3,
+  "line-guide": 1.5
+ },
+ "text": [
+  {
+   "name": "heading-01",
+   "family": "sans",
+   "size": 32,
+   "leading": 40,
+   "weight": 700,
+   "tracking": 0
+  },
+  {
+   "name": "heading-02",
+   "family": "sans",
+   "size": 20,
+   "leading": 28,
+   "weight": 600,
+   "tracking": 0
+  },
+  {
+   "name": "heading-03",
+   "family": "sans",
+   "size": 16,
+   "leading": 28,
+   "weight": 600,
+   "tracking": 0
+  },
+  {
+   "name": "body",
+   "family": "sans",
+   "size": 16,
+   "leading": 28,
+   "weight": 400,
+   "tracking": 0
+  },
+  {
+   "name": "label",
+   "family": "sans",
+   "size": 16,
+   "leading": 24,
+   "weight": 500,
+   "tracking": 0
+  },
+  {
+   "name": "title-block",
+   "family": "sans",
+   "size": 15,
+   "leading": 20,
+   "weight": 500,
+   "tracking": 0
+  },
+  {
+   "name": "display",
+   "family": "sans",
+   "size": 84,
+   "leading": 96,
+   "weight": 700,
+   "tracking": -36
+  },
+  {
+   "name": "code",
+   "family": "code",
+   "size": 16,
+   "leading": 28,
+   "weight": 400,
+   "tracking": 0
+  }
+ ],
+ "figures": [
+  {
+   "name": "app_icon_timer",
+   "width": 160,
+   "height": 160,
+   "elements": [
+    {
+     "kind": "icon_ground",
+     "x": 0,
+     "y": 0,
+     "width": 160,
+     "height": 160,
+     "fill": "figure-green"
+    },
+    {
+     "kind": "icon_object",
+     "cx": 80,
+     "cy": 80,
+     "r": 50,
+     "fill": "figure-object",
+     "stroke": "figure-line",
+     "width_of_line": 7
+    },
+    {
+     "kind": "icon_line",
+     "joint": true,
+     "stroke": "figure-line",
+     "width_of_line": 7,
+     "path": {
+      "closed": false,
+      "points": [
+       [
+        80,
+        46,
+        80,
+        46,
+        80,
+        46
+       ],
+       [
+        80,
+        80,
+        80,
+        80,
+        80,
+        80
+       ],
+       [
+        102,
+        94,
+        102,
+        94,
+        102,
+        94
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "app_icon_music",
+   "width": 160,
+   "height": 160,
+   "elements": [
+    {
+     "kind": "icon_ground",
+     "x": 0,
+     "y": 0,
+     "width": 160,
+     "height": 160,
+     "fill": "figure-rose"
+    },
+    {
+     "kind": "icon_line",
+     "stroke": "figure-line",
+     "width_of_line": 7,
+     "path": {
+      "closed": false,
+      "points": [
+       [
+        66,
+        112,
+        66,
+        112,
+        66,
+        112
+       ],
+       [
+        66,
+        42,
+        66,
+        42,
+        66,
+        42
+       ],
+       [
+        118,
+        42,
+        118,
+        42,
+        118,
+        42
+       ],
+       [
+        118,
+        100,
+        118,
+        100,
+        118,
+        100
+       ]
+      ]
+     }
+    },
+    {
+     "kind": "icon_object",
+     "cx": 51,
+     "cy": 112,
+     "r": 16,
+     "fill": "figure-object",
+     "stroke": "figure-line",
+     "width_of_line": 7
+    },
+    {
+     "kind": "icon_object",
+     "cx": 103,
+     "cy": 100,
+     "r": 16,
+     "fill": "figure-object",
+     "stroke": "figure-line",
+     "width_of_line": 7
+    }
+   ]
+  },
+  {
+   "name": "app_icon_document",
+   "width": 160,
+   "height": 160,
+   "elements": [
+    {
+     "kind": "icon_ground",
+     "x": 0,
+     "y": 0,
+     "width": 160,
+     "height": 160,
+     "fill": "figure-slate"
+    },
+    {
+     "kind": "icon_object",
+     "fill": "figure-object",
+     "stroke": "figure-line",
+     "width_of_line": 7,
+     "path": {
+      "closed": true,
+      "points": [
+       [
+        42,
+        28,
+        42,
+        28,
+        42,
+        28
+       ],
+       [
+        92,
+        28,
+        92,
+        28,
+        92,
+        28
+       ],
+       [
+        118,
+        54,
+        118,
+        54,
+        118,
+        54
+       ],
+       [
+        118,
+        132,
+        118,
+        132,
+        118,
+        132
+       ],
+       [
+        42,
+        132,
+        42,
+        132,
+        42,
+        132
+       ]
+      ]
+     }
+    },
+    {
+     "kind": "icon_line",
+     "stroke": "figure-line",
+     "width_of_line": 7,
+     "path": {
+      "closed": false,
+      "points": [
+       [
+        58,
+        72,
+        58,
+        72,
+        58,
+        72
+       ],
+       [
+        86,
+        72,
+        86,
+        72,
+        86,
+        72
+       ]
+      ]
+     }
+    },
+    {
+     "kind": "icon_line",
+     "stroke": "figure-line",
+     "width_of_line": 7,
+     "path": {
+      "closed": false,
+      "points": [
+       [
+        70,
+        92,
+        70,
+        92,
+        70,
+        92
+       ],
+       [
+        102,
+        92,
+        102,
+        92,
+        102,
+        92
+       ]
+      ]
+     }
+    },
+    {
+     "kind": "icon_line",
+     "stroke": "figure-line",
+     "width_of_line": 7,
+     "path": {
+      "closed": false,
+      "points": [
+       [
+        70,
+        112,
+        70,
+        112,
+        70,
+        112
+       ],
+       [
+        90,
+        112,
+        90,
+        112,
+        90,
+        112
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "figure_mug",
+   "width": 260,
+   "height": 214,
+   "elements": [
+    {
+     "kind": "handle_outer",
+     "stroke": "figure-line",
+     "width_of_line": 26,
+     "path": {
+      "closed": false,
+      "points": [
+       [
+        171,
+        63,
+        171,
+        63,
+        171,
+        63
+       ],
+       [
+        197,
+        63,
+        197,
+        63,
+        220.196,
+        63
+       ],
+       [
+        239,
+        105,
+        239,
+        81.804,
+        239,
+        128.196
+       ],
+       [
+        197,
+        147,
+        220.196,
+        147,
+        197,
+        147
+       ],
+       [
+        171,
+        147,
+        171,
+        147,
+        171,
+        147
+       ]
+      ]
+     }
+    },
+    {
+     "kind": "handle_inner",
+     "stroke": "figure-object",
+     "width_of_line": 20,
+     "path": {
+      "closed": false,
+      "points": [
+       [
+        171,
+        63,
+        171,
+        63,
+        171,
+        63
+       ],
+       [
+        197,
+        63,
+        197,
+        63,
+        220.196,
+        63
+       ],
+       [
+        239,
+        105,
+        239,
+        81.804,
+        239,
+        128.196
+       ],
+       [
+        197,
+        147,
+        220.196,
+        147,
+        197,
+        147
+       ],
+       [
+        171,
+        147,
+        171,
+        147,
+        171,
+        147
+       ]
+      ]
+     }
+    },
+    {
+     "kind": "object",
+     "fill": "figure-object",
+     "stroke": "figure-line",
+     "width_of_line": 3,
+     "path": {
+      "closed": true,
+      "points": [
+       [
+        21,
+        21,
+        21,
+        21,
+        21,
+        21
+       ],
+       [
+        171,
+        21,
+        171,
+        21,
+        171,
+        21
+       ],
+       [
+        171,
+        165,
+        171,
+        165,
+        171,
+        180.464
+       ],
+       [
+        143,
+        193,
+        158.464,
+        193,
+        143,
+        193
+       ],
+       [
+        49,
+        193,
+        49,
+        193,
+        33.536,
+        193
+       ],
+       [
+        21,
+        165,
+        21,
+        180.464,
+        21,
+        165
+       ]
+      ]
+     }
+    },
+    {
+     "kind": "stroke",
+     "stroke": "figure-line",
+     "width_of_line": 3,
+     "path": {
+      "closed": false,
+      "points": [
+       [
+        21,
+        49,
+        21,
+        49,
+        21,
+        49
+       ],
+       [
+        171,
+        49,
+        171,
+        49,
+        171,
+        49
+       ]
+      ]
+     }
+    },
+    {
+     "kind": "center",
+     "stroke": "figure-line",
+     "dashes": [
+      18,
+      5,
+      4,
+      5
+     ],
+     "width_of_line": 1.5,
+     "path": {
+      "closed": false,
+      "points": [
+       [
+        96,
+        1,
+        96,
+        1,
+        96,
+        1
+       ],
+       [
+        96,
+        213,
+        96,
+        213,
+        96,
+        213
+       ]
+      ]
+     }
+    },
+    {
+     "kind": "center",
+     "stroke": "figure-line",
+     "dashes": [
+      18,
+      5,
+      4,
+      5
+     ],
+     "width_of_line": 1.5,
+     "path": {
+      "closed": false,
+      "points": [
+       [
+        1,
+        105,
+        1,
+        105,
+        1,
+        105
+       ],
+       [
+        259,
+        105,
+        259,
+        105,
+        259,
+        105
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "figure_clock",
+   "width": 226,
+   "height": 226,
+   "elements": [
+    {
+     "kind": "object",
+     "cx": 113,
+     "cy": 113,
+     "r": 92,
+     "fill": "figure-object",
+     "stroke": "figure-line",
+     "width_of_line": 3
+    },
+    {
+     "kind": "stroke",
+     "joint": true,
+     "stroke": "figure-line",
+     "width_of_line": 3,
+     "path": {
+      "closed": false,
+      "points": [
+       [
+        113,
+        49,
+        113,
+        49,
+        113,
+        49
+       ],
+       [
+        113,
+        113,
+        113,
+        113,
+        113,
+        113
+       ],
+       [
+        157,
+        141,
+        157,
+        141,
+        157,
+        141
+       ]
+      ]
+     }
+    },
+    {
+     "kind": "center",
+     "stroke": "figure-line",
+     "dashes": [
+      18,
+      5,
+      4,
+      5
+     ],
+     "width_of_line": 1.5,
+     "path": {
+      "closed": false,
+      "points": [
+       [
+        113,
+        1,
+        113,
+        1,
+        113,
+        1
+       ],
+       [
+        113,
+        225,
+        113,
+        225,
+        113,
+        225
+       ]
+      ]
+     }
+    },
+    {
+     "kind": "center",
+     "stroke": "figure-line",
+     "dashes": [
+      18,
+      5,
+      4,
+      5
+     ],
+     "width_of_line": 1.5,
+     "path": {
+      "closed": false,
+      "points": [
+       [
+        1,
+        113,
+        1,
+        113,
+        1,
+        113
+       ],
+       [
+        225,
+        113,
+        225,
+        113,
+        225,
+        113
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "center_mark",
+   "width": 98,
+   "height": 98,
+   "elements": [
+    {
+     "kind": "center",
+     "stroke": "figure-line",
+     "dashes": [
+      18,
+      5,
+      4,
+      5
+     ],
+     "width_of_line": 1.5,
+     "path": {
+      "closed": false,
+      "points": [
+       [
+        49,
+        1,
+        49,
+        1,
+        49,
+        1
+       ],
+       [
+        49,
+        97,
+        49,
+        97,
+        49,
+        97
+       ]
+      ]
+     }
+    },
+    {
+     "kind": "center",
+     "stroke": "figure-line",
+     "dashes": [
+      18,
+      5,
+      4,
+      5
+     ],
+     "width_of_line": 1.5,
+     "path": {
+      "closed": false,
+      "points": [
+       [
+        1,
+        49,
+        1,
+        49,
+        1,
+        49
+       ],
+       [
+        97,
+        49,
+        97,
+        49,
+        97,
+        49
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "dimension_line",
+   "width": 162,
+   "height": 26,
+   "elements": [
+    {
+     "kind": "dimension",
+     "stroke": "dimension-line",
+     "width_of_line": 1.5,
+     "path": {
+      "closed": false,
+      "points": [
+       [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+       ],
+       [
+        1,
+        25,
+        1,
+        25,
+        1,
+        25
+       ]
+      ]
+     }
+    },
+    {
+     "kind": "dimension",
+     "stroke": "dimension-line",
+     "width_of_line": 1.5,
+     "path": {
+      "closed": false,
+      "points": [
+       [
+        161,
+        1,
+        161,
+        1,
+        161,
+        1
+       ],
+       [
+        161,
+        25,
+        161,
+        25,
+        161,
+        25
+       ]
+      ]
+     }
+    },
+    {
+     "kind": "dimension",
+     "stroke": "dimension-line",
+     "width_of_line": 1.5,
+     "path": {
+      "closed": false,
+      "points": [
+       [
+        1,
+        13,
+        1,
+        13,
+        1,
+        13
+       ],
+       [
+        161,
+        13,
+        161,
+        13,
+        161,
+        13
+       ]
+      ]
+     }
+    }
+   ]
+  }
+ ]
+};

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="98" height="98" viewBox="0 0 98 98">
+  <title>center_mark</title>
+  <path d="M49 1v96" fill="none" stroke="#182126" stroke-width="1.5" stroke-dasharray="18 5 4 5"/>
+  <path d="M1 49h96" fill="none" stroke="#182126" stroke-width="1.5" stroke-dasharray="18 5 4 5"/>
+</svg>

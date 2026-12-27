@@ -1,0 +1,6 @@
+/* ページの土台。既存のサイトへ部品だけ入れるときは読み込まない。 */
+html { background: var(--background); color: var(--text-primary); }
+html[data-theme="light"] { color-scheme: light; }
+html[data-theme="dark"] { color-scheme: dark; }
+body { margin: 0; font: 400 16px/28px var(--font-sans); }
+a { color: var(--link-primary); }

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160">
+  <title>app_icon_document</title>
+  <rect x="0" y="0" width="160" height="160" fill="#cdd6db"/>
+  <path d="M42 28h50l26 26v78H42z" fill="#ffffff" stroke="#182126" stroke-width="7"/>
+  <path d="M58 72h28" fill="none" stroke="#182126" stroke-width="7"/>
+  <path d="M70 92h32" fill="none" stroke="#182126" stroke-width="7"/>
+  <path d="M70 112h20" fill="none" stroke="#182126" stroke-width="7"/>
+</svg>

@@ -1,0 +1,38 @@
+/* IBM Carbon v11 のCSS変数を Fuchizel の値で上書きする。
+   読み込み順: Carbonのスタイル、tokens.css、このファイル。
+   Carbonのテーマのクラス（cds--white、cds--g10、cds--g90、cds--g100）を付けた要素と、その中にも効く。 */
+:root, .cds--white, .cds--g10, .cds--g90, .cds--g100 {
+  --cds-background: var(--background);
+  --cds-layer-01: var(--layer-01);
+  --cds-layer-02: var(--layer-02);
+  --cds-layer-hover-01: var(--layer-02);
+  --cds-layer-selected-01: var(--selected);
+  --cds-layer-accent-01: var(--layer-02);
+  --cds-field-01: var(--layer-02);
+  --cds-field-02: var(--layer-01);
+  --cds-border-subtle-01: var(--border-strong);
+  --cds-border-strong-01: var(--border-strong);
+  --cds-border-interactive: var(--border-strong);
+  --cds-text-primary: var(--text-primary);
+  --cds-text-secondary: var(--text-secondary);
+  --cds-text-placeholder: var(--text-secondary);
+  --cds-text-on-color: var(--text-on-color);
+  --cds-text-inverse: var(--background);
+  --cds-link-primary: var(--link-primary);
+  --cds-link-primary-hover: var(--text-primary);
+  --cds-icon-primary: var(--text-primary);
+  --cds-icon-secondary: var(--text-secondary);
+  --cds-icon-on-color: var(--text-on-color);
+  --cds-interactive: var(--button-primary);
+  --cds-focus: var(--focus);
+  --cds-focus-inset: var(--background);
+  --cds-highlight: var(--selected);
+  --cds-shadow: transparent; /* Carbonのぼかした影を消す。影はfz-shadowで付ける。 */
+  --cds-support-error: var(--support-error);
+  --cds-support-success: var(--support-success);
+  --cds-support-warning: var(--support-warning);
+  --cds-support-info: var(--support-info);
+  --cds-button-primary: var(--button-primary);
+  --cds-button-primary-hover: var(--button-primary-hover);
+  --cds-button-primary-active: var(--button-primary-active);
+}

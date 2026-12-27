@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="226" height="226" viewBox="0 0 226 226">
+  <title>figure_clock</title>
+  <circle cx="113" cy="113" r="92" fill="#ffffff" stroke="#182126" stroke-width="3"/>
+  <path d="M113 49v64l44 28" fill="none" stroke="#182126" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M113 1v224" fill="none" stroke="#182126" stroke-width="1.5" stroke-dasharray="18 5 4 5"/>
+  <path d="M1 113h224" fill="none" stroke="#182126" stroke-width="1.5" stroke-dasharray="18 5 4 5"/>
+</svg>

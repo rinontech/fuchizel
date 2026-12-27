@@ -1,0 +1,61 @@
+{
+  "name": "@rinontech/fuchizel",
+  "version": "0.1.0",
+  "description": "Fuchizel: an angular, drafting-inspired design system. Tokens, CSS and Svelte components.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "files": [
+    "dist",
+    "NOTICE"
+  ],
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "scripts": {
+    "dev": "vite dev",
+    "check": "node scripts/build_tokens.ts --check && node scripts/build_illustrator.ts --check && svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --fail-on-warnings",
+    "build": "vite build",
+    "package": "rm -rf dist && mkdir dist && cp -r src/css dist/css && svelte-package -i src/svelte -o dist/svelte && publint --strict",
+    "test": "playwright test",
+    "tokens": "node scripts/build_tokens.ts",
+    "illustrator": "node scripts/build_illustrator.ts"
+  },
+  "exports": {
+    "./svelte": {
+      "types": "./dist/svelte/types/index.d.ts",
+      "svelte": "./dist/svelte/src/index.js"
+    },
+    "./css/*": "./dist/css/*"
+  },
+  "peerDependencies": {
+    "svelte": "^5.40.0"
+  },
+  "peerDependenciesMeta": {
+    "svelte": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@fontsource/ibm-plex-sans-jp": "6.0.0",
+    "@fontsource/jetbrains-mono": "6.0.0",
+    "@fontsource/outfit": "6.0.0",
+    "@playwright/test": "1.66.1",
+    "@sveltejs/adapter-static": "4.0.2",
+    "@sveltejs/kit": "3.7.0",
+    "@sveltejs/package": "4.0.1",
+    "@sveltejs/ts-content-mapper": "^0.2.2",
+    "@sveltejs/vite-plugin-svelte": "7.4.0",
+    "@types/node": "^26.6.12",
+    "publint": "0.3.25",
+    "svelte": "5.63.0",
+    "svelte-check": "4.8.2",
+    "svgpath": "^2.8.0",
+    "typescript": "7.1.2",
+    "vite": "8.4.6"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rinontech/fuchizel.git"
+  }
+}

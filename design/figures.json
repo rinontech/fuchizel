@@ -1,0 +1,43 @@
+[
+  { "name": "app_icon_timer", "width": 160, "height": 160, "elements": [
+    { "class": "icon_ground", "color": "figure-green", "x": 0, "y": 0, "width": 160, "height": 160 },
+    { "class": "icon_object", "cx": 80, "cy": 80, "r": 50 },
+    { "class": "icon_line", "joint": true, "d": "M80 46V80l22 14" }
+  ] },
+  { "name": "app_icon_music", "width": 160, "height": 160, "elements": [
+    { "class": "icon_ground", "color": "figure-rose", "x": 0, "y": 0, "width": 160, "height": 160 },
+    { "class": "icon_line", "d": "M66 112V42h52v58" },
+    { "class": "icon_object", "cx": 51, "cy": 112, "r": 16 },
+    { "class": "icon_object", "cx": 103, "cy": 100, "r": 16 }
+  ] },
+  { "name": "app_icon_document", "width": 160, "height": 160, "elements": [
+    { "class": "icon_ground", "color": "figure-slate", "x": 0, "y": 0, "width": 160, "height": 160 },
+    { "class": "icon_object", "d": "M42 28h50l26 26v78H42z" },
+    { "class": "icon_line", "d": "M58 72h28" },
+    { "class": "icon_line", "d": "M70 92h32" },
+    { "class": "icon_line", "d": "M70 112h20" }
+  ] },
+  { "name": "figure_mug", "width": 260, "height": 214, "elements": [
+    { "class": "handle_outer", "d": "M171 63h26a42 42 0 0 1 0 84h-26" },
+    { "class": "handle_inner", "d": "M171 63h26a42 42 0 0 1 0 84h-26" },
+    { "class": "object", "d": "M21 21h150v144a28 28 0 0 1-28 28H49a28 28 0 0 1-28-28z" },
+    { "class": "stroke", "d": "M21 49h150" },
+    { "class": "center", "d": "M96 1v212" },
+    { "class": "center", "d": "M1 105h258" }
+  ] },
+  { "name": "figure_clock", "width": 226, "height": 226, "elements": [
+    { "class": "object", "cx": 113, "cy": 113, "r": 92 },
+    { "class": "stroke", "joint": true, "d": "M113 49v64l44 28" },
+    { "class": "center", "d": "M113 1v224" },
+    { "class": "center", "d": "M1 113h224" }
+  ] },
+  { "name": "center_mark", "width": 98, "height": 98, "elements": [
+    { "class": "center", "d": "M49 1v96" },
+    { "class": "center", "d": "M1 49h96" }
+  ] },
+  { "name": "dimension_line", "width": 162, "height": 26, "elements": [
+    { "class": "dimension", "d": "M1 1v24" },
+    { "class": "dimension", "d": "M161 1v24" },
+    { "class": "dimension", "d": "M1 13h160" }
+  ] }
+]
