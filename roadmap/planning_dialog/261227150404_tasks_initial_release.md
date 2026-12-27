@@ -4,22 +4,30 @@
 
 ## Phase 1: 土台（改行、コマンド、CI）
 Phaseの推奨: Sonnet・high以上
-- [ ] T1-1 【エージェント】`.gitattributes`を作り、テキストをLFに固定し、`.ase`をバイナリにする
+引き継ぎ: T1-1〜T1-7は実装済み。次はW1-1〜W1-3（W1-4はpush後にユーザーが確認）。手元はPlaywrightのブラウザーがないので、`PLAYWRIGHT_CHANNEL=msedge`で`bun run check`を実行する。
+- [x] T1-1 【エージェント】`.gitattributes`を作り、テキストをLFに固定し、`.ase`をバイナリにする
   - 推奨: Sonnet・medium以上
-- [ ] T1-2 【エージェント】`package.json`に`packageManager`を足し、スクリプトを`bun`で動かす。`rm`・`cp`に頼る`package`を、`scripts/build_package.ts`に置き換える
+  - 実施: Sonnet・high
+- [x] T1-2 【エージェント】`package.json`に`packageManager`を足し、スクリプトを`bun`で動かす。`rm`・`cp`に頼る`package`を、`scripts/build_package.ts`に置き換える
   - 依存: T1-1
-- [ ] T1-3 【エージェント】`roadmap/specs/`の`brand.md`を`docs/brand/fuchizel_brand.md`へ写し、`check:specs`（値と写しの照合）を作る
+  - 実施: Sonnet・high
+- [x] T1-3 【エージェント】`roadmap/specs/`の`brand.md`を`docs/brand/fuchizel_brand.md`へ写し、`check:specs`（値と写しの照合）を作る
   - 依存: T1-2
-- [ ] T1-4 【エージェント】`check:styles`（色の直書き）と`check:contrast`（コントラスト）を作る
+  - 実施: Sonnet・high
+- [x] T1-4 【エージェント】`check:styles`（色の直書き）と`check:contrast`（コントラスト）を作る
   - 依存: T1-2
-- [ ] T1-5 【エージェント】型検査、配布物の作成、`publint`、Playwrightを含めて、`check`を1つのコマンドにまとめる
+  - 実施: Sonnet・high
+- [x] T1-5 【エージェント】型検査、配布物の作成、`publint`、Playwrightを含めて、`check`を1つのコマンドにまとめる
   - 依存: T1-3, T1-4
-- [ ] T1-6 【エージェント】`check.yml`を`ci.yml`に置き換える（WindowsとUbuntu）
+  - 実施: Sonnet・high
+- [x] T1-6 【エージェント】`check.yml`を`ci.yml`に置き換える（WindowsとUbuntu）
   - 依存: T1-5
   - `check:specs`が読む`roadmap/specs/`と`docs/brand/`の変更では、CIを省かない
-- [ ] T1-7 【エージェント】`CONTRIBUTING.md`の骨格を作り、READMEの「仕組み」と「開発」を移す
+  - 実施: Sonnet・high
+- [x] T1-7 【エージェント】`CONTRIBUTING.md`の骨格を作り、READMEの「仕組み」と「開発」を移す
   - 推奨: Sonnet・medium以上
   - 依存: T1-5
+  - 実施: Sonnet・high
 
 ## Phase 2: 見本ページ（S01、S01a）
 Phaseの推奨: Sonnet・high以上

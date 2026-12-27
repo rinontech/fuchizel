@@ -69,27 +69,12 @@ HTMLの属性は、`DataTable`、`CodeBlock`、`Figure`、`AppIcon`を除き、�
 
 色、文字、線、言葉の使い方は[`docs/design_rules.md`](docs/design_rules.md)にあります。
 
-## 仕組み
+## Illustrator用の素材
 
-- 見た目の正本は`src/css`です。Svelteの部品は`fz-`のクラスとHTMLを出すだけで、独自の見た目を持ちません。別のフレームワークへ広げるときも、CSSには手を入れず、`src/`の下に包みを足します。
-- 値を変えるときは`src/css/tokens.json`を直し、`bun run tokens`でCSSを、`bun run illustrator`でIllustrator用の素材を作り直します。
-- Illustrator用の素材と使い方は[`design/illustrator`](design/illustrator/README.md)にあります。npmのパッケージには含めません。
-
-## 開発
-
-Node.js 24.22以上とBunが要ります。
-
-```sh
-bun install
-bun run dev      # 見本ページ
-bun run check    # 生成物のずれと型の検査
-bun run test     # 明暗、画面幅、アクセシビリティの検査
-bun run package  # dist/ に配布物を作る
-bun pm pack      # .tgz にまとめる
-```
-
-`bun run test`を初めて使うときは、先に`bunx playwright install chromium`を実行します。
+Illustrator用の素材と使い方は[`design/illustrator`](design/illustrator/README.md)にあります。npmのパッケージには含めません。
 
 ## ライセンス
 
 [Apache License 2.0](LICENSE)。`RinonTECH`の名前、ロゴ、キャラクターは対象外です。余白の段階と部品の作りは[IBM Carbon](https://github.com/carbon-design-system/carbon)を参考にしました。Carbonのコードは含みません。
+
+開発に参加する方は[CONTRIBUTING.md](CONTRIBUTING.md)を読んでください。

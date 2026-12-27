@@ -1,0 +1,6 @@
+# 生成物の照合がバイト単位なので、改行をautocrlfに任せずLFに固定する
+* text=auto eol=lf
+
+*.ase binary
+*.png binary
+*.woff2 binary
