@@ -81,7 +81,7 @@ Phaseの推奨: Opus・high以上
 
 ## Phase 4: 配布とリリース準備
 Phaseの推奨: Sonnet・high以上
-引き継ぎ: T4-1〜T4-6は完了。次はT4-7（ユーザー）と、W4-1（推奨はSonnet・low以上）からの検証。手元の検査は`PLAYWRIGHT_CHANNEL=msedge`を指定し、4173〜4175番を空けて実行する。
+引き継ぎ: T4-1〜T4-7は完了。次はW4-1（推奨はSonnet・low以上）からの検証。手元の検査は`PLAYWRIGHT_CHANNEL=msedge`を指定し、4173〜4175番を空けて実行する。
 - [x] T4-1 【エージェント】`design/illustrator/fonts.json`と`scripts/build_illustrator_zip.ts`を作り、書体のハッシュを確かめてzipにまとめる
   - 依存: T1-5
   - 実施: Sonnet・high
@@ -108,5 +108,6 @@ Phaseの推奨: Sonnet・high以上
   - 実施: Sonnet・high
   - 説明文：`Angular, drafting-inspired design system: design tokens, CSS, Svelte 5 components, an IBM Carbon theme and Illustrator scripts.`
   - トピック：`design-system` `design-tokens` `css` `svelte` `svelte5` `component-library` `carbon-design-system` `dark-mode` `adobe-illustrator` `extendscript`。Webサイトは空欄
-- [ ] T4-7 【ユーザー】`Fuchizel`の商標を調べ、この名前で公開してよいかを決める
+- [x] T4-7 【ユーザー】`Fuchizel`の商標を調べ、この名前で公開してよいかを決める
   - 名前を変える場合は、仕様変更として扱う
+  - この名前で公開する（ユーザーの調査：同名の登録商標、GitHubのリポジトリ、npmのパッケージは見当たらない）。npmへの公開と商標登録は未定
