@@ -31,7 +31,7 @@ Phaseの推奨: Sonnet・high以上
 
 ## Phase 2: 見本ページ（S01、S01a）
 Phaseの推奨: Sonnet・high以上
-引き継ぎ: W2-1とW2-2は通過。残りはW2-3（ユーザーの目視確認）で、通過したらPhase 3へ。手元の検査は`PLAYWRIGHT_CHANNEL=msedge`を指定し、4173番と4174番を空けて実行する。
+引き継ぎ: Phase 2は実装と検証（W2-1〜W2-3）がすべて通過。次はPhase 3のT3-1（推奨はOpus・high以上）。手元の検査は`PLAYWRIGHT_CHANNEL=msedge`を指定し、4173番と4174番を空けて実行する。
 - [x] T2-1 【エージェント】`components.css`に、`.fz-outline`の折り返しと、狭い画面で`Figure`の表題欄を図の下に並べる指定を足し、それぞれを確かめるテストを書く
   - 依存: T1-5
   - 画面: S01
