@@ -31,7 +31,7 @@ Phaseの推奨: Sonnet・high以上
 
 ## Phase 2: 見本ページ（S01、S01a）
 Phaseの推奨: Sonnet・high以上
-引き継ぎ: T2-1〜T2-6は実装済みで、`check`の各検査も通過。次はW2-1。Playwrightは4173（ビルド）と4174（開発サーバー）を使うので、4174番で`bun run dev`を動かしたまま検査しない。手元では`PLAYWRIGHT_CHANNEL=msedge`を指定する。
+引き継ぎ: W2-1とW2-2は通過。残りはW2-3（ユーザーの目視確認）で、通過したらPhase 3へ。手元の検査は`PLAYWRIGHT_CHANNEL=msedge`を指定し、4173番と4174番を空けて実行する。
 - [x] T2-1 【エージェント】`components.css`に、`.fz-outline`の折り返しと、狭い画面で`Figure`の表題欄を図の下に並べる指定を足し、それぞれを確かめるテストを書く
   - 依存: T1-5
   - 画面: S01
