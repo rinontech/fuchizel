@@ -4,4 +4,5 @@ build
 dist
 test-results
 *.tgz
+*.zip
 roadmap/archived/

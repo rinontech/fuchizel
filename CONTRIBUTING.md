@@ -40,15 +40,54 @@ bunx playwright install chromium
 | `bun run check:test` | 明暗、画面幅、アクセシビリティ、疑似ロケール、Carbonの部品に当てた色の検査（Playwright） |
 | `bun run tokens` | `tokens.json`から`tokens.css`を作る |
 | `bun run illustrator` | 元データからIllustrator用の素材を作る |
+| `bun run package:illustrator` | 書体を取得して、Illustrator用のzipを作る |
 | `bun pm pack` | `.tgz`にまとめる（先に`bun run package`） |
 
 ## 仕組み
 
 - 見た目の正本は`src/css`です。Svelteの部品は`fz-`のクラスとHTMLを出すだけで、独自の見た目を持ちません。別のフレームワークへ広げるときも、CSSには手を入れず、`src/`の下に包みを足します。
 - 色と線の太さは、必ずトークンを参照します。色を直接書くと`check:styles`が失敗します。
-- 部品は文言を持たず、propsかスロットで受け取ります。見本ページの文言は`src/routes/messages/ja.ts`に置き、`t()`で引きます。`bun run dev`のときだけ出るボタンで疑似ロケールに切り替えると、直書きの取りこぼしと、長い文言での崩れを確かめられます。
+- 部品は文言を持たず、propsかスロットで受け取ります。
 - 値を変えるときは`src/css/tokens.json`を直し、`bun run tokens`でCSSを、`bun run illustrator`でIllustrator用の素材を作り直します。値は確定事項なので、`roadmap/specs/`のトークンの版も合わせて改めます。
 - 規則は[`docs/design_rules.md`](docs/design_rules.md)にあります。
+
+## 見本ページの辞書
+
+辞書を持つのは見本ページだけです。原文は日本語で、`src/routes/messages/ja.ts`が文言の正本です。
+
+- 文言を足すときは、辞書にキーを足して`t('キー')`で引きます。キーは階層をピリオドで区切り、各階層はスネークケースにします。`catalog.*`はページ自体の文言、`sample.*`は見本のデータです。
+- 変わる部分は`{name}`の形で書き、`t('キー', { name: 値 })`で渡します。文字列を連結して文を作りません。存在しないキーや、置き換えの名前の誤りは、型の検査が見つけます。
+- 開発のときだけ使う文言は`ja_development`に置き、`import.meta.env.DEV`で囲んだ所だけで引きます。
+- `bun run dev`で出るボタンで疑似ロケールに切り替えると、直書きの取りこぼしと、長い文言での崩れを確かめられます。
+- 言語を足すのは仕様変更です。足すときは、`src/routes/i18n.ts`の`translations`と`locales`に加えます。
+
+## Carbonの確認
+
+`src/css/carbon_theme.css`は、`tests/carbon/`のページで、実物のCarbonの部品に当てて確かめます。`bun run dev:carbon`で開くと、`/`が`carbon-components-svelte`（`bx--`の世代）、`/web_components.html`が`@carbon/web-components`（`cds--`の世代）です。
+
+- 自動検査は`tests/carbon.spec.ts`です。明暗、ページの一部だけのダーク、axe、部品の色を確かめます。
+- Carbonの版を上げるときは、`package.json`の版を固定して直し、`bun run check`を通してから、ページを目で確かめます。確かめた版と残る制限は、[`docs/design_rules.md`](docs/design_rules.md)の「IBM Carbonと一緒に使う」を合わせて直します。
+
+## Illustrator用のzip
+
+`bun run package:illustrator`で、`fuchizel_illustrator_{版}.zip`をリポジトリの直下に作ります。中身は`design/illustrator/`（`fonts.json`を除く）、`LICENSE`、`NOTICE`と、`fonts/`の書体と各OFLの文面です。
+
+書体はリポジトリに入れず、`design/illustrator/fonts.json`に書いた版の固定されたURLから取得し、SHA-256が合わなければ失敗します。書体の版を変えるときは、`url`と`sha256`を一緒に直し、Illustratorでスクリプトを実行して、書体の不足が出ないことを確かめてください。
+
+## リリース
+
+1. `package.json`の`version`を上げ、`CHANGELOG.md`に`## [版] - 日付`の節を足します（この節がリリースの説明文になります）。
+2. READMEの説明、ファイル名の版、スクリーンショット（`docs/images/`。見本ページの上部を明暗で撮ります）が、今回の内容と合うことを確かめます。
+3. `bun run check`と`bun run package:illustrator`が通ることを確かめ、`roadmap/timeline.md`にリリース準備の行を足してコミットします。
+4. タグを作ってpushします。
+
+   ```sh
+   git tag v0.1.0
+   git push origin v0.1.0
+   ```
+
+5. `.github/workflows/release.yml`が、タグと版の一致と`bun run check`を確かめ、`.tgz`と`.zip`を付けたドラフトを作ります。
+6. GitHub Releasesで2つのファイルを確かめてから、ドラフトを公開します。
 
 ## 構成
 
@@ -59,6 +98,8 @@ bunx playwright install chromium
 | `src/routes/` | 見本ページ。配布物には含めない |
 | `design/` | 図版の元データと、Illustrator用の素材。npmのパッケージには含めない |
 | `scripts/` | 生成と検査のスクリプト |
+| `.github/workflows/` | `ci.yml`（検査）、`release.yml`（ドラフトリリース） |
 | `tests/` | Playwrightの検査。`tests/carbon/`は、`src/css/carbon_theme.css`をCarbonの部品で確かめるページ |
 | `docs/brand/` | ブランド方針（`roadmap/specs/`の写し） |
+| `docs/images/` | READMEのスクリーンショット |
 | `roadmap/` | 仕様と計画の記録。`specs/`が仕様の最新版 |

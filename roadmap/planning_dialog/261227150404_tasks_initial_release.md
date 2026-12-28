@@ -81,20 +81,32 @@ Phaseの推奨: Opus・high以上
 
 ## Phase 4: 配布とリリース準備
 Phaseの推奨: Sonnet・high以上
-- [ ] T4-1 【エージェント】`design/illustrator/fonts.json`と`scripts/build_illustrator_zip.ts`を作り、書体のハッシュを確かめてzipにまとめる
+引き継ぎ: T4-1〜T4-6は完了。次はT4-7（ユーザー）と、W4-1（推奨はSonnet・low以上）からの検証。手元の検査は`PLAYWRIGHT_CHANNEL=msedge`を指定し、4173〜4175番を空けて実行する。
+- [x] T4-1 【エージェント】`design/illustrator/fonts.json`と`scripts/build_illustrator_zip.ts`を作り、書体のハッシュを確かめてzipにまとめる
   - 依存: T1-5
-- [ ] T4-2 【エージェント】`release.yml`を作る（版の一致、`check`、tgzとzip、ドラフト）
+  - 実施: Sonnet・high
+  - `bun run package:illustrator`で作る。Bun 1.4.5はzipを書けないので`fflate` 0.8.4を足した。IBM Plex Sans JPは`ttf/hinted`
+- [x] T4-2 【エージェント】`release.yml`を作る（版の一致、`check`、tgzとzip、ドラフト）
   - 依存: T1-6, T4-1
-- [ ] T4-3 【エージェント】`CHANGELOG.md`を作り、0.1.0の内容を書く
+  - 実施: Sonnet・high
+  - 説明文は`CHANGELOG.md`の該当する版の節から取る
+- [x] T4-3 【エージェント】`CHANGELOG.md`を作り、0.1.0の内容を書く
   - 推奨: Sonnet・medium以上
   - 依存: T2-6, T3-4, T4-1
-- [ ] T4-4 【エージェント】READMEを使う人向けに書き直し、見本ページのスクリーンショットを`docs/images/`に置く
+  - 実施: Sonnet・high
+  - 日付は2026-12-28。W4-7で公開の時期に合わせて確かめる
+- [x] T4-4 【エージェント】READMEを使う人向けに書き直し、見本ページのスクリーンショットを`docs/images/`に置く
   - 依存: T2-3, T3-4, T4-1
-- [ ] T4-5 【エージェント】`CONTRIBUTING.md`に、辞書、Carbonの確認、zip、リリースの手順を足す
+  - 実施: Sonnet・high
+- [x] T4-5 【エージェント】`CONTRIBUTING.md`に、辞書、Carbonの確認、zip、リリースの手順を足す
   - 推奨: Sonnet・medium以上
   - 依存: T4-2, T4-3
-- [ ] T4-6 【エージェント】GitHubのAbout欄の文案（英語の説明文とトピック）を示す
+  - 実施: Sonnet・high
+- [x] T4-6 【エージェント】GitHubのAbout欄の文案（英語の説明文とトピック）を示す
   - 推奨: Sonnet・medium以上
   - 依存: T4-4
+  - 実施: Sonnet・high
+  - 説明文：`Angular, drafting-inspired design system: design tokens, CSS, Svelte 5 components, an IBM Carbon theme and Illustrator scripts.`
+  - トピック：`design-system` `design-tokens` `css` `svelte` `svelte5` `component-library` `carbon-design-system` `dark-mode` `adobe-illustrator` `extendscript`。Webサイトは空欄
 - [ ] T4-7 【ユーザー】`Fuchizel`の商標を調べ、この名前で公開してよいかを決める
   - 名前を変える場合は、仕様変更として扱う

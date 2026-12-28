@@ -1,0 +1,64 @@
+{
+	"files": [
+		{
+			"path": "Outfit/Outfit-Regular.ttf",
+			"url": "https://raw.githubusercontent.com/Outfitio/Outfit-Fonts/902773808eb372f70fb34e8946dd1ffe604efc79/fonts/ttf/Outfit-Regular.ttf",
+			"sha256": "3b64ac4f6ab6a8eebddd4b0bc03c811c43602e11e176382ab0ee6be615ab861b"
+		},
+		{
+			"path": "Outfit/Outfit-Medium.ttf",
+			"url": "https://raw.githubusercontent.com/Outfitio/Outfit-Fonts/902773808eb372f70fb34e8946dd1ffe604efc79/fonts/ttf/Outfit-Medium.ttf",
+			"sha256": "dc8d9212fc57556a55d01e863071f727cd6264b748e28885d853807aeb186142"
+		},
+		{
+			"path": "Outfit/Outfit-SemiBold.ttf",
+			"url": "https://raw.githubusercontent.com/Outfitio/Outfit-Fonts/902773808eb372f70fb34e8946dd1ffe604efc79/fonts/ttf/Outfit-SemiBold.ttf",
+			"sha256": "bf2e1d2a6ec2a67952e8b36edd2b2bb9f340c0cdd10b0ad5145b4dbbc1339608"
+		},
+		{
+			"path": "Outfit/Outfit-Bold.ttf",
+			"url": "https://raw.githubusercontent.com/Outfitio/Outfit-Fonts/902773808eb372f70fb34e8946dd1ffe604efc79/fonts/ttf/Outfit-Bold.ttf",
+			"sha256": "f620b69582e06d7e1b3bbde74ed8c5876eadabb038390780db2a3414a1490197"
+		},
+		{
+			"path": "Outfit/OFL.txt",
+			"url": "https://raw.githubusercontent.com/Outfitio/Outfit-Fonts/902773808eb372f70fb34e8946dd1ffe604efc79/OFL.txt",
+			"sha256": "c676351bf8576b9aba743cd5eaa8c0e7ee0d51f805d720447b4df4ddb6a2e416"
+		},
+		{
+			"path": "IBMPlexSansJP/IBMPlexSansJP-Regular.ttf",
+			"url": "https://raw.githubusercontent.com/IBM/plex/refs/tags/%40ibm/plex-sans-jp%403.0.0/packages/plex-sans-jp/fonts/complete/ttf/hinted/IBMPlexSansJP-Regular.ttf",
+			"sha256": "e5e9ee949e05ca25bf75be44d6412c7071fcdeb8ca6c4361a8d6aeb81f96289a"
+		},
+		{
+			"path": "IBMPlexSansJP/IBMPlexSansJP-Medium.ttf",
+			"url": "https://raw.githubusercontent.com/IBM/plex/refs/tags/%40ibm/plex-sans-jp%403.0.0/packages/plex-sans-jp/fonts/complete/ttf/hinted/IBMPlexSansJP-Medium.ttf",
+			"sha256": "6a30a2820c06f56df5023d730517c2e52dbe83e11687426d9eca9e5b013254a1"
+		},
+		{
+			"path": "IBMPlexSansJP/IBMPlexSansJP-SemiBold.ttf",
+			"url": "https://raw.githubusercontent.com/IBM/plex/refs/tags/%40ibm/plex-sans-jp%403.0.0/packages/plex-sans-jp/fonts/complete/ttf/hinted/IBMPlexSansJP-SemiBold.ttf",
+			"sha256": "86b084fe5d11172153f81c5dd5f1bef8515d2b4ab6df63463801c218d97c0291"
+		},
+		{
+			"path": "IBMPlexSansJP/IBMPlexSansJP-Bold.ttf",
+			"url": "https://raw.githubusercontent.com/IBM/plex/refs/tags/%40ibm/plex-sans-jp%403.0.0/packages/plex-sans-jp/fonts/complete/ttf/hinted/IBMPlexSansJP-Bold.ttf",
+			"sha256": "1bc9fabb696915df66f59f99fe450b21fa1d6e48749213d182b173367832a118"
+		},
+		{
+			"path": "IBMPlexSansJP/OFL.txt",
+			"url": "https://raw.githubusercontent.com/IBM/plex/refs/tags/%40ibm/plex-sans-jp%403.0.0/packages/plex-sans-jp/LICENSE.txt",
+			"sha256": "7e6b2818edbd8f6a01ae80641cc8f16a51080d08fb4e532be3a0b6f74adb07da"
+		},
+		{
+			"path": "JetBrainsMono/JetBrainsMono-Regular.ttf",
+			"url": "https://raw.githubusercontent.com/JetBrains/JetBrainsMono/refs/tags/v2.304/fonts/ttf/JetBrainsMono-Regular.ttf",
+			"sha256": "a0bf60ef0f83c5ed4d7a75d45838548b1f6873372dfac88f71804491898d138f"
+		},
+		{
+			"path": "JetBrainsMono/OFL.txt",
+			"url": "https://raw.githubusercontent.com/JetBrains/JetBrainsMono/refs/tags/v2.304/OFL.txt",
+			"sha256": "30f0c136e3c88e422d0791acd97238870f9054a9729bc34cf2ff0d4ed8cac4ad"
+		}
+	]
+}

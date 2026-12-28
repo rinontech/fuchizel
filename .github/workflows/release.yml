@@ -1,0 +1,69 @@
+# リリース。`v*` のタグを push すると、自動検査（bun run check）を通したうえで、
+# npmパッケージの .tgz と Illustrator用の .zip を付けた GitHub Releases のドラフトを作る。
+# 説明文には CHANGELOG.md の該当する版の節を使う。ドラフトの公開は手動で行う
+name: release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+# リリースの作成とファイルの添付に書き込み権限が要る
+permissions:
+  contents: write
+
+# 同じタグの実行が重なったら、あとのものを待たせる
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .node-version
+
+      # タグ（v0.1.0）と package.json の version（0.1.0）が食い違ったまま出さない
+      - name: タグと版の一致を確かめる
+        run: |
+          version=$(node -p "require('./package.json').version")
+          if [ "$GITHUB_REF_NAME" != "v$version" ]; then
+            echo "::error::タグ $GITHUB_REF_NAME と package.json の版 $version が一致しません"
+            exit 1
+          fi
+          awk -v heading="## [$version]" '
+            index($0, heading) == 1 { found = 1; next }
+            found && (/^## / || /^\[[^]]+\]: /) { exit }
+            found
+          ' CHANGELOG.md > "$RUNNER_TEMP/notes.md"
+          if ! grep -q '[^[:space:]]' "$RUNNER_TEMP/notes.md"; then
+            echo "::error::CHANGELOG.md に $version の節がありません"
+            exit 1
+          fi
+
+      # Bunの版は package.json の packageManager から読む
+      - uses: oven-sh/setup-bun@v2
+      - run: bun install --frozen-lockfile
+      - run: bunx playwright install --with-deps chromium
+
+      # ci.yml と同じ検査。通らなければ、配布物とドラフトの作成に進まない
+      - run: bun run check
+
+      # dist/ は check の check:package で作られている
+      - name: 配布物を作る
+        run: |
+          bun pm pack
+          bun run package:illustrator
+
+      - name: ドラフトリリースの作成
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" \
+            --draft --verify-tag \
+            --title "Fuchizel ${GITHUB_REF_NAME#v}" \
+            --notes-file "$RUNNER_TEMP/notes.md" \
+            ./*.tgz ./fuchizel_illustrator_*.zip
