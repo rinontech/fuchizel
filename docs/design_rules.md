@@ -112,9 +112,10 @@ import '@rinontech/fuchizel/css/carbon_theme.css';
 
 ### 残る制限
 
-- **Carbonの色のままの部品**：`Tag`、状態の印（`ShapeIndicator`などの`status`の色）、`Chat`、AI用の飾りは、部品専用の色を持つので差し替えていない。青や紫も残る。Fuchizelの画面では使わない。
+- **Carbonの色のままの部品**：`Tag`、状態の印（`ShapeIndicator`、`IconIndicator`、`UserAvatar`）、`Chat`、AI用の飾りは、部品専用の色を持つので差し替えていない。`@carbon/web-components`の`cds-multi-select`などに出る札も`Tag`の色になる。`GridOverlay`は青を直接書いている。青や紫も残るので、Fuchizelの画面では使わない。
 - **一部だけ明暗を変えた範囲の一覧とカレンダー**：`Modal`の中や、はみ出した中身を隠す箱の中では、`Dropdown`と`DatePicker`が一覧を`body`の直下に移すため、ページ全体の明暗になる。部品に`portalMenu={false}`を渡すと、その場に残る。
-- **`Modal`の後ろを覆う面**：Carbonの半透明の黒のまま。
+- **後ろを覆う面**：`Modal`、`Dialog`、`SidePanel`、`SideNav`、全体を覆う`Loading`では、Carbonの半透明の黒のまま。
+- **ぼかした影**：`ToastNotification`、`Popover`、`Toggletip`、`SearchMenu`、`Header`の中のメニューは、影の色を直接書いているので、ぼかした影が残る。
 - **注意の記号**：三角の中の線は、Carbonが黒を直接書いている。ライトでの比は約3:1なので、言葉を必ず添える。
 - **`danger`のボタン**：指したときと押したときも、色が変わらない。
 - **反転した面の記号**（濃い通知など）：エラーや完了も1色になる。形と言葉で見分ける。
