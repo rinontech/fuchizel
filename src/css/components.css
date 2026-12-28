@@ -71,3 +71,5 @@ a.fz-button{display:inline-flex;align-items:center;text-decoration:none}
 .fz-table .is-number{white-space:nowrap}
 @media (max-width:480px){.fz-header strong{flex:1 0 100%;box-sizing:border-box}.fz-header a{flex:1 0 auto;box-shadow:0 calc(-1 * var(--line-divider)) 0 var(--border-strong)}.fz-header strong+a{border-left:0}.fz-header a:last-child{border-right:0}.fz-table th,.fz-table td{padding-inline:12px}}
 .fz-joint{stroke-linejoin:round}
+.fz-outline{overflow-wrap:anywhere}
+@media (max-width:480px){.fz-figure>.fz-title-block{position:static;display:flex;box-sizing:border-box;width:calc(100% + 2 * var(--line-frame));max-width:none;margin:0 calc(-1 * var(--line-frame)) calc(-1 * var(--line-frame))}.fz-figure>.fz-title-block>*{flex:1 1 auto}}

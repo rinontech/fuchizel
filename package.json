@@ -19,11 +19,12 @@
     "test": "playwright test",
     "tokens": "bun scripts/build_tokens.ts",
     "illustrator": "bun scripts/build_illustrator.ts",
-    "check": "bun run check:generated && bun run check:specs && bun run check:styles && bun run check:contrast && bun run check:types && bun run check:package && bun run check:test",
+    "check": "bun run check:generated && bun run check:specs && bun run check:styles && bun run check:contrast && bun run check:messages && bun run check:types && bun run check:package && bun run check:test",
     "check:generated": "bun scripts/build_tokens.ts --check && bun scripts/build_illustrator.ts --check",
     "check:specs": "bun scripts/check_specs.ts",
     "check:styles": "bun scripts/check_styles.ts",
     "check:contrast": "bun scripts/check_contrast.ts",
+    "check:messages": "bun scripts/check_messages.ts",
     "check:types": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --fail-on-warnings",
     "check:package": "bun run package",
     "check:test": "playwright test"

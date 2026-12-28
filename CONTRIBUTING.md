@@ -33,9 +33,10 @@ bunx playwright install chromium
 | `bun run check:specs` | `src/css/tokens.css`と`docs/brand/fuchizel_brand.md`が、`roadmap/specs/`の最新版と一致する |
 | `bun run check:styles` | 色の直書きがない |
 | `bun run check:contrast` | 文字は4.5:1、枠・フォーカス・寸法線は3:1以上を、明暗とも満たす |
+| `bun run check:messages` | 見本ページの辞書に、使っていないキーがない。文言の直書きがない |
 | `bun run check:types` | 型の検査（`svelte-check`。警告も失敗にする） |
 | `bun run check:package` | `dist/`を作り、`publint --strict`を通す |
-| `bun run check:test` | 明暗、画面幅、アクセシビリティの検査（Playwright） |
+| `bun run check:test` | 明暗、画面幅、アクセシビリティ、疑似ロケールの検査（Playwright） |
 | `bun run tokens` | `tokens.json`から`tokens.css`を作る |
 | `bun run illustrator` | 元データからIllustrator用の素材を作る |
 | `bun pm pack` | `.tgz`にまとめる（先に`bun run package`） |
@@ -44,6 +45,7 @@ bunx playwright install chromium
 
 - 見た目の正本は`src/css`です。Svelteの部品は`fz-`のクラスとHTMLを出すだけで、独自の見た目を持ちません。別のフレームワークへ広げるときも、CSSには手を入れず、`src/`の下に包みを足します。
 - 色と線の太さは、必ずトークンを参照します。色を直接書くと`check:styles`が失敗します。
+- 部品は文言を持たず、propsかスロットで受け取ります。見本ページの文言は`src/routes/messages/ja.ts`に置き、`t()`で引きます。`bun run dev`のときだけ出るボタンで疑似ロケールに切り替えると、直書きの取りこぼしと、長い文言での崩れを確かめられます。
 - 値を変えるときは`src/css/tokens.json`を直し、`bun run tokens`でCSSを、`bun run illustrator`でIllustrator用の素材を作り直します。値は確定事項なので、`roadmap/specs/`のトークンの版も合わせて改めます。
 - 規則は[`docs/design_rules.md`](docs/design_rules.md)にあります。
 
