@@ -14,7 +14,7 @@
   - 推奨: Sonnet・medium以上
   - 依存: T1-3, T1-4, W1-1
   - 実施: Sonnet・medium
-- [ ] W1-4 【ユーザー】pushして、WindowsとUbuntuのCIが両方とも通ることを確認する
+- [x] W1-4 【ユーザー】pushして、WindowsとUbuntuのCIが両方とも通ることを確認する
   - 依存: T1-6
 
 ## Phase 2: 見本ページ（S01、S01a）
