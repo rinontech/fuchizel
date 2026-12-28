@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ja" data-theme="light">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>Carbonの確認（@carbon/web-components）</title>
+		<style>
+			main { display: grid; gap: var(--spacing-06); max-width: 1200px; margin: 0 auto; padding: var(--spacing-06) var(--spacing-05); justify-items: start; }
+			section { display: grid; gap: var(--spacing-06); box-sizing: border-box; width: 100%; padding: var(--spacing-06); border: var(--line-frame) solid var(--border-strong); background: var(--background); color: var(--text-primary); }
+			.row { display: flex; flex-wrap: wrap; gap: var(--spacing-05); }
+		</style>
+	</head>
+	<body>
+		<main>
+			<h1 class="heading-01">Carbonの確認（@carbon/web-components）</h1>
+			<p class="body">下の枠の中は、ページと逆の明暗にしている。</p>
+			<button class="fz-button" type="button" id="toggle">明暗を切り替える</button>
+			<section data-testid="page" aria-label="ページの明暗"></section>
+			<section data-testid="partial" aria-label="一部だけ逆の明暗"></section>
+		</main>
+		<template id="samples">
+			<div class="row">
+				<button class="fz-button is-primary" type="button">保存する</button>
+				<button class="fz-button" type="button">休憩する</button>
+			</div>
+			<div class="row" data-testid="buttons">
+				<cds-button kind="primary">保存する</cds-button>
+				<cds-button kind="secondary">休憩する</cds-button>
+				<cds-button kind="tertiary">書き出す</cds-button>
+				<cds-button kind="ghost">取り消す</cds-button>
+				<cds-button kind="danger">削除する</cds-button>
+				<cds-button disabled>使えない</cds-button>
+			</div>
+			<div class="fz-frame is-padded">
+				<cds-date-picker value="2026-12-15">
+					<cds-date-picker-input kind="single" label-text="締め切り" placeholder="年/月/日"></cds-date-picker-input>
+				</cds-date-picker>
+			</div>
+		</template>
+		<script type="module" src="./web_components.ts"></script>
+	</body>
+</html>

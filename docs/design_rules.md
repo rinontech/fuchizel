@@ -76,6 +76,51 @@ Fuchizel（フチゼル）は、RinonTECHが作るデザインシステム。作
 - Carbonにない部品（`TitleBlock`、`Outline`、`Figure`、`AppIcon`、`CaptionPanel`、`Slide`、`Banner`）は、`src/css/components.css`の`fz-`で始まるクラスを使う。
 - Carbonを使わない小さなページでは、`src/css/tokens.css`と`src/css/components.css`だけで組む。
 
+### 読み込む順番
+
+Carbon、Fuchizel、差し替えの順に読み込む。
+
+```js
+import 'carbon-components-svelte/css/all.css';
+import '@rinontech/fuchizel/css/index.css';
+import '@rinontech/fuchizel/css/base.css'; // ページ全体をFuchizelにするとき
+import '@rinontech/fuchizel/css/carbon_theme.css';
+```
+
+- `carbon-components-svelte`では、必ず`css/all.css`を使う。`white.css`や`g100.css`などの1テーマだけのCSSは、部品の色を直接書いているので、差し替えが効かない。
+- `@carbon/web-components`は、部品が自分のCSSを持つので、1行目は要らない。
+- ビルドでCSSが分かれて順番が入れ替わっても、色の差し替えは効く。本文の書体（`base.css`）は順番に従う。
+- 明暗は、Fuchizelと同じく`data-theme`で切り替える。ページの一部に付けてもよい。Carbonの`theme`属性、`Theme`、`ThemeZone`では切り替わらない。
+
+### 色の当て方
+
+- 主な操作は`primary`。`secondary`は`text-secondary`の面、`tertiary`は`text-primary`の枠、`danger`は`support-error`の面になる。
+- `DataTable`の選択中の行、`Dropdown`の選択中の項目、`DatePicker`の期間は、`selected`の面に`on-selected`の文字を載せる。期間の両端は、面と文字の色を入れ替える。
+- ほかの部品の選択中の面は、どの文字も読めるように`shadow-fill`にしている。
+- 重なる面（一覧、カレンダー）には、ぼかした影の代わりに、`fz-shadow`と同じ実線で囲んだ影が付く。
+
+### 確かめた部品と版
+
+明暗のそれぞれで、ページ全体と、`data-theme`を付けた一部の両方を確かめた。
+
+| パッケージ | 版 | 部品 |
+|---|---|---|
+| `carbon-components-svelte` | 0.114.15 | `Button`、`TextInput`、`DataTable`、`Dropdown`、`DatePicker`、`Modal` |
+| `@carbon/web-components` | 2.70.0 | `cds-button`、`cds-date-picker` |
+
+ほかの部品にも共通の色は当たるが、表示は確かめていない。`@carbon/react`などの`cds--`のクラスにも同じ指定を書いてあるが、実物では確かめていない。
+
+### 残る制限
+
+- **Carbonの色のままの部品**：`Tag`、状態の印（`ShapeIndicator`などの`status`の色）、`Chat`、AI用の飾りは、部品専用の色を持つので差し替えていない。青や紫も残る。Fuchizelの画面では使わない。
+- **一部だけ明暗を変えた範囲の一覧とカレンダー**：`Modal`の中や、はみ出した中身を隠す箱の中では、`Dropdown`と`DatePicker`が一覧を`body`の直下に移すため、ページ全体の明暗になる。部品に`portalMenu={false}`を渡すと、その場に残る。
+- **`Modal`の後ろを覆う面**：Carbonの半透明の黒のまま。
+- **注意の記号**：三角の中の線は、Carbonが黒を直接書いている。ライトでの比は約3:1なので、言葉を必ず添える。
+- **`danger`のボタン**：指したときと押したときも、色が変わらない。
+- **反転した面の記号**（濃い通知など）：エラーや完了も1色になる。形と言葉で見分ける。
+- **期間（`@carbon/web-components`）**：部品の中に選択の指定が届かないので、間の日は`selected`ではなく`shadow-fill`になる。
+- **文字**：差し替えるのは色だけで、大きさと太さはCarbonのまま（多くは14pxと12px）。`DatePicker`の日付の欄は、IBM Plex Monoの指定が残る。
+
 ## 変えてよいところ、変えないところ
 
 - 作品に合わせて変えてよい：色面の配分、図版に描く物、`display`の大きさ、余白の広さ。

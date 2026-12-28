@@ -1,38 +1,207 @@
 /* IBM Carbon v11 のCSS変数を Fuchizel の値で上書きする。
    読み込み順: Carbonのスタイル、tokens.css、このファイル。
-   Carbonのテーマのクラス（cds--white、cds--g10、cds--g90、cds--g100）を付けた要素と、その中にも効く。 */
-:root, .cds--white, .cds--g10, .cds--g90, .cds--g100 {
+   carbon-components-svelte は css/all.css と組み合わせる。white.css などの1テーマだけのCSSは色を直接書いているため、効かない。
+   明暗は data-theme に従う。変数の値は書いた要素で決まるので、data-theme を付けた要素ごとに決め直す。
+   Carbonのテーマのクラスと属性は、Carbonの色へ戻してしまうため、同じ値で上書きする。
+   セレクターを重ねて書くのは、ビルドでCSSが分かれて読み込み順が入れ替わっても、Carbonの指定に勝つため。 */
+:root:root, :root[theme][theme], [data-theme][data-theme],
+.bx--white.bx--white, .bx--g10.bx--g10, .bx--g80.bx--g80, .bx--g90.bx--g90, .bx--g100.bx--g100, .bx--system.bx--system,
+.bx--header--ui-shell-classic.bx--header--ui-shell-classic, .bx--side-nav--ui-shell-classic.bx--side-nav--ui-shell-classic,
+.cds--white.cds--white, .cds--g10.cds--g10, .cds--g90.cds--g90, .cds--g100.cds--g100 {
+  /* 面。番号は重なりの段で、番号のない名前は1段目を指す。layer-01 と layer-02 を交互に重ねる。 */
   --cds-background: var(--background);
+  --cds-background-hover: var(--layer-02);
+  --cds-background-active: var(--shadow-fill);
+  --cds-background-selected: var(--layer-02);
+  --cds-background-selected-hover: var(--shadow-fill);
+  --cds-background-brand: var(--button-primary);
+  --cds-layer: var(--layer-01);
   --cds-layer-01: var(--layer-01);
   --cds-layer-02: var(--layer-02);
+  --cds-layer-03: var(--layer-01);
+  --cds-layer-background: var(--background);
+  --cds-layer-background-01: var(--background);
+  --cds-layer-background-02: var(--layer-01);
+  --cds-layer-background-03: var(--layer-02);
+  --cds-layer-hover: var(--layer-02);
   --cds-layer-hover-01: var(--layer-02);
-  --cds-layer-selected-01: var(--selected);
+  --cds-layer-hover-02: var(--layer-01);
+  --cds-layer-hover-03: var(--layer-02);
+  --cds-layer-active: var(--shadow-fill);
+  --cds-layer-active-01: var(--shadow-fill);
+  --cds-layer-active-02: var(--shadow-fill);
+  --cds-layer-active-03: var(--shadow-fill);
+  /* 選択中の面には text-primary の文字が載る。ダークの selected の上では読めないので、ここでは控えめな面にし、
+     selected と on-selected の組は、下で選択中の要素に当てる。 */
+  --cds-layer-selected: var(--shadow-fill);
+  --cds-layer-selected-01: var(--shadow-fill);
+  --cds-layer-selected-02: var(--shadow-fill);
+  --cds-layer-selected-03: var(--shadow-fill);
+  --cds-layer-selected-hover: var(--shadow-fill);
+  --cds-layer-selected-hover-01: var(--shadow-fill);
+  --cds-layer-selected-hover-02: var(--shadow-fill);
+  --cds-layer-selected-hover-03: var(--shadow-fill);
+  --cds-layer-selected-disabled: var(--border-subtle);
+  --cds-layer-selected-inverse: var(--text-primary);
+  --cds-highlight: var(--shadow-fill);
+  --cds-layer-accent: var(--layer-02);
   --cds-layer-accent-01: var(--layer-02);
+  --cds-layer-accent-02: var(--layer-01);
+  --cds-layer-accent-03: var(--layer-02);
+  --cds-layer-accent-hover: var(--shadow-fill);
+  --cds-layer-accent-hover-01: var(--shadow-fill);
+  --cds-layer-accent-hover-02: var(--shadow-fill);
+  --cds-layer-accent-hover-03: var(--shadow-fill);
+  --cds-layer-accent-active: var(--shadow-fill);
+  --cds-layer-accent-active-01: var(--shadow-fill);
+  --cds-layer-accent-active-02: var(--shadow-fill);
+  --cds-layer-accent-active-03: var(--shadow-fill);
+  --cds-field: var(--layer-02);
   --cds-field-01: var(--layer-02);
   --cds-field-02: var(--layer-01);
+  --cds-field-03: var(--layer-02);
+  --cds-field-hover: var(--layer-01);
+  --cds-field-hover-01: var(--layer-01);
+  --cds-field-hover-02: var(--layer-02);
+  --cds-field-hover-03: var(--layer-01);
+
+  /* 線。仕切りも border-strong で見せる。 */
+  --cds-border-subtle: var(--border-strong);
+  --cds-border-subtle-00: var(--border-strong);
   --cds-border-subtle-01: var(--border-strong);
+  --cds-border-subtle-02: var(--border-strong);
+  --cds-border-subtle-03: var(--border-strong);
+  --cds-border-subtle-selected: var(--border-strong);
+  --cds-border-subtle-selected-01: var(--border-strong);
+  --cds-border-subtle-selected-02: var(--border-strong);
+  --cds-border-subtle-selected-03: var(--border-strong);
+  --cds-border-strong: var(--border-strong);
   --cds-border-strong-01: var(--border-strong);
+  --cds-border-strong-02: var(--border-strong);
+  --cds-border-strong-03: var(--border-strong);
+  --cds-border-tile: var(--border-strong);
+  --cds-border-tile-01: var(--border-strong);
+  --cds-border-tile-02: var(--border-strong);
+  --cds-border-tile-03: var(--border-strong);
   --cds-border-interactive: var(--border-strong);
+  --cds-border-inverse: var(--text-primary);
+  --cds-border-disabled: var(--border-subtle);
+
+  /* 文字、リンク、記号 */
   --cds-text-primary: var(--text-primary);
   --cds-text-secondary: var(--text-secondary);
   --cds-text-placeholder: var(--text-secondary);
+  --cds-text-helper: var(--text-secondary);
+  --cds-text-error: var(--support-error);
   --cds-text-on-color: var(--text-on-color);
   --cds-text-inverse: var(--background);
+  --cds-text-disabled: var(--text-secondary);
+  --cds-text-on-color-disabled: var(--text-secondary);
   --cds-link-primary: var(--link-primary);
   --cds-link-primary-hover: var(--text-primary);
+  --cds-link-secondary: var(--link-primary);
+  --cds-link-visited: var(--link-primary);
+  --cds-link-inverse: var(--background);
+  --cds-link-inverse-hover: var(--background);
+  --cds-link-inverse-active: var(--background);
+  --cds-link-inverse-visited: var(--background);
   --cds-icon-primary: var(--text-primary);
   --cds-icon-secondary: var(--text-secondary);
+  --cds-icon-interactive: var(--link-primary);
   --cds-icon-on-color: var(--text-on-color);
+  --cds-icon-inverse: var(--background);
+  --cds-icon-disabled: var(--text-secondary);
+  --cds-icon-on-color-disabled: var(--text-secondary);
+
+  /* 操作 */
   --cds-interactive: var(--button-primary);
   --cds-focus: var(--focus);
   --cds-focus-inset: var(--background);
-  --cds-highlight: var(--selected);
-  --cds-shadow: transparent; /* Carbonのぼかした影を消す。影はfz-shadowで付ける。 */
+  --cds-focus-inverse: var(--background);
+  --cds-toggle-off: var(--border-strong);
+  --cds-button-primary: var(--button-primary);
+  --cds-button-primary-hover: var(--button-primary-hover);
+  --cds-button-primary-active: var(--button-primary-active);
+  --cds-button-secondary: var(--text-secondary);
+  --cds-button-secondary-hover: var(--text-primary);
+  --cds-button-secondary-active: var(--text-primary);
+  --cds-button-tertiary: var(--text-primary);
+  --cds-button-tertiary-hover: var(--text-primary);
+  --cds-button-tertiary-active: var(--text-secondary);
+  --cds-button-danger-primary: var(--support-error);
+  --cds-button-danger-secondary: var(--support-error);
+  --cds-button-danger-hover: var(--support-error);
+  --cds-button-danger-active: var(--support-error);
+  --cds-button-disabled: var(--layer-02);
+  --cds-button-separator: var(--border-strong);
+
+  /* 状態 */
   --cds-support-error: var(--support-error);
   --cds-support-success: var(--support-success);
   --cds-support-warning: var(--support-warning);
   --cds-support-info: var(--support-info);
-  --cds-button-primary: var(--button-primary);
-  --cds-button-primary-hover: var(--button-primary-hover);
-  --cds-button-primary-active: var(--button-primary-active);
+  --cds-support-caution-major: var(--support-warning);
+  --cds-support-caution-minor: var(--support-warning);
+  --cds-support-caution-undefined: var(--support-info);
+
+  /* 明暗を反転した面（ツールチップなど）。記号は形で見分ける。 */
+  --cds-background-inverse: var(--text-primary);
+  --cds-background-inverse-hover: var(--text-secondary);
+  --cds-support-error-inverse: var(--background);
+  --cds-support-success-inverse: var(--background);
+  --cds-support-warning-inverse: var(--background);
+  --cds-support-info-inverse: var(--background);
+
+  /* 読み込み中 */
+  --cds-skeleton-background: var(--layer-02);
+  --cds-skeleton-element: var(--shadow-fill);
+
+  /* 部品専用の変数のうち、上の文字の色と組み合わせて使うもの。揃えないと、ダークで読めなくなる。 */
+  --cds-notification-background-error: var(--layer-01);
+  --cds-notification-background-success: var(--layer-01);
+  --cds-notification-background-info: var(--layer-01);
+  --cds-notification-background-warning: var(--layer-01);
+  --cds-notification-action-hover: var(--layer-02);
+  --cds-notification-action-tertiary-inverse: var(--background);
+  --cds-notification-action-tertiary-inverse-active: var(--layer-01);
+  --cds-notification-action-tertiary-inverse-hover: var(--layer-01);
+  --cds-notification-action-tertiary-inverse-text: var(--text-primary);
+  --cds-notification-action-tertiary-inverse-text-on-color-disabled: var(--text-secondary);
+  --cds-content-switcher-background: var(--layer-02);
+  --cds-content-switcher-background-hover: var(--shadow-fill);
+  --cds-content-switcher-selected: var(--layer-01);
+  --cds-ai-popover-background: var(--layer-01);
+
+  /* Carbonは「0 2px 6px var(--cds-shadow)」と書く。ぼかした影を消し、続けて fz-shadow と同じ、実線で囲んだ面の影を重ねる。 */
+  --cds-shadow: transparent,
+    0 0 0 var(--line-divider) var(--border-strong),
+    var(--spacing-03) var(--spacing-03) 0 0 var(--shadow-fill),
+    var(--spacing-03) var(--spacing-03) 0 var(--line-divider) var(--border-strong);
+}
+
+/* 選択中の行、項目、期間の日付。selected の面と、その上で読める on-selected を組で当てる。 */
+.bx--data-table--selected, .bx--list-box__menu-item--active, .bx--date-picker__day--in-range,
+.cds--data-table--selected, .cds--list-box__menu-item--active {
+  --cds-layer: var(--selected);
+  --cds-layer-hover: var(--selected);
+  --cds-layer-selected: var(--selected);
+  --cds-layer-selected-hover: var(--selected);
+  --cds-highlight: var(--selected);
+  --cds-field: var(--selected);
+  --cds-field-hover: var(--selected);
+  --cds-text-primary: var(--on-selected);
+  --cds-text-secondary: var(--on-selected);
+  --cds-text-helper: var(--on-selected);
+  --cds-link-primary: var(--on-selected);
+  --cds-link-primary-hover: var(--on-selected);
+  --cds-link-secondary: var(--on-selected);
+  --cds-icon-primary: var(--on-selected);
+  --cds-icon-secondary: var(--on-selected);
+  --cds-icon-inverse: var(--selected);
+  --cds-focus: var(--on-selected);
+}
+/* 期間の両端。ダークでは selected と button-primary が同じ色なので、面と文字を入れ替えて間の日と見分ける。 */
+.bx--date-picker__day--range-start, .bx--date-picker__day--range-end {
+  --cds-background-brand: var(--on-selected);
+  --cds-text-on-color: var(--selected);
 }

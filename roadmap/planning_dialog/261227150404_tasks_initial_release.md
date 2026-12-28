@@ -59,17 +59,25 @@ Phaseの推奨: Sonnet・high以上
 
 ## Phase 3: Carbonの確認
 Phaseの推奨: Opus・high以上
-- [ ] T3-1 【エージェント】`tests/carbon/`に確認用のページを作る。Carbonのパッケージを、版を固定して開発用の依存に足す
+引き継ぎ: T3-1〜T3-4が完了。次はW3-1（手元では`PLAYWRIGHT_CHANNEL=msedge`を指定し、4173〜4175番を空ける）。W3-2では、`design_rules.md`の「残る制限」と確認用のページ（`bun run dev:carbon`）を照らし合わせる。
+- [x] T3-1 【エージェント】`tests/carbon/`に確認用のページを作る。Carbonのパッケージを、版を固定して開発用の依存に足す
   - 推奨: Sonnet・high以上
   - 依存: T1-5
   - 見本ページ（S01）と配布物には含めない
-- [ ] T3-2 【エージェント】`carbon_theme.css`を直す。`data-theme`を付けた範囲での明暗の切り替え、`bx--`の世代での効き方、足りない変数を扱う
+  - 実施: Opus・?
+  - `bun run dev:carbon`で開く。`bx--`の世代（`index.html`）と`cds--`の世代（`web_components.html`）は、CSSが混ざらないようにページを分けた
+- [x] T3-2 【エージェント】`carbon_theme.css`を直す。`data-theme`を付けた範囲での明暗の切り替え、`bx--`の世代での効き方、足りない変数を扱う
   - 依存: T3-1
-- [ ] T3-3 【エージェント】Carbonのテスト（明暗、一部だけのダーク、axe、計算後の色）を書き、`check`に加える
+  - 実施: Opus・?
+  - `white.css`などの1テーマだけのCSSは色を直書きしていて効かないため、`css/all.css`を前提にした（impleの6節の見立てと異なる）
+- [x] T3-3 【エージェント】Carbonのテスト（明暗、一部だけのダーク、axe、計算後の色）を書き、`check`に加える
   - 依存: T3-2
-- [ ] T3-4 【エージェント】`docs/design_rules.md`の「IBM Carbonと一緒に使う」に、読み込む順番、確かめた部品と版、残る制限を書く
+  - 実施: Opus・?
+  - ビルドでCSSの順番が入れ替わるとCarbonの青に戻る問題が見つかり、`carbon_theme.css`のセレクターの優先度を上げて直した
+- [x] T3-4 【エージェント】`docs/design_rules.md`の「IBM Carbonと一緒に使う」に、読み込む順番、確かめた部品と版、残る制限を書く
   - 推奨: Sonnet・medium以上
   - 依存: T3-3
+  - 実施: Opus・?
 
 ## Phase 4: 配布とリリース準備
 Phaseの推奨: Sonnet・high以上

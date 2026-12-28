@@ -11,7 +11,8 @@ WindowsのPowerShellでも、macOS・Linuxのシェルでも、同じコマン�
 
 ```sh
 bun install
-bun run dev    # 見本ページ
+bun run dev           # 見本ページ
+bun run dev:carbon    # Carbonの部品と並べて確かめるページ（/ と /web_components.html）
 ```
 
 表示の検査にはPlaywrightのブラウザーを使います。初めて実行する前に入れてください。
@@ -36,7 +37,7 @@ bunx playwright install chromium
 | `bun run check:messages` | 見本ページの辞書に、使っていないキーがない。文言の直書きがない |
 | `bun run check:types` | 型の検査（`svelte-check`。警告も失敗にする） |
 | `bun run check:package` | `dist/`を作り、`publint --strict`を通す |
-| `bun run check:test` | 明暗、画面幅、アクセシビリティ、疑似ロケールの検査（Playwright） |
+| `bun run check:test` | 明暗、画面幅、アクセシビリティ、疑似ロケール、Carbonの部品に当てた色の検査（Playwright） |
 | `bun run tokens` | `tokens.json`から`tokens.css`を作る |
 | `bun run illustrator` | 元データからIllustrator用の素材を作る |
 | `bun pm pack` | `.tgz`にまとめる（先に`bun run package`） |
@@ -58,6 +59,6 @@ bunx playwright install chromium
 | `src/routes/` | 見本ページ。配布物には含めない |
 | `design/` | 図版の元データと、Illustrator用の素材。npmのパッケージには含めない |
 | `scripts/` | 生成と検査のスクリプト |
-| `tests/` | Playwrightの検査 |
+| `tests/` | Playwrightの検査。`tests/carbon/`は、`src/css/carbon_theme.css`をCarbonの部品で確かめるページ |
 | `docs/brand/` | ブランド方針（`roadmap/specs/`の写し） |
 | `roadmap/` | 仕様と計画の記録。`specs/`が仕様の最新版 |
