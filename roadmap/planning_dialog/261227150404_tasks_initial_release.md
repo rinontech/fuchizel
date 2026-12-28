@@ -59,7 +59,7 @@ Phaseの推奨: Sonnet・high以上
 
 ## Phase 3: Carbonの確認
 Phaseの推奨: Opus・high以上
-引き継ぎ: T3-1〜T3-4、W3-1、W3-2が完了。残りはW3-3（ユーザーの目視確認）。`bun run dev:carbon`で、`/`と`/web_components.html`を明暗で開く。通過したらPhase 4のT4-1へ。
+引き継ぎ: Phase 3は実装と検証（W3-1〜W3-3）がすべて通過。次はPhase 4のT4-1（推奨はSonnet・high以上）。手元の検査は`PLAYWRIGHT_CHANNEL=msedge`を指定し、4173〜4175番を空けて実行する。
 - [x] T3-1 【エージェント】`tests/carbon/`に確認用のページを作る。Carbonのパッケージを、版を固定して開発用の依存に足す
   - 推奨: Sonnet・high以上
   - 依存: T1-5
