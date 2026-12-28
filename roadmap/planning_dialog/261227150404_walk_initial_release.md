@@ -44,14 +44,19 @@
   - 依存: W3-1
 
 ## Phase 4: 配布とリリース準備
-- [ ] W4-1 【エージェント】`bun run check`が通る
+- [x] W4-1 【エージェント】`bun run check`が通る
   - 推奨: Sonnet・low以上
   - 依存: T4-5
-- [ ] W4-2 【エージェント】tgzを別の新しいSvelteKitプロジェクトに入れ、READMEの手順どおりに型検査とビルドが通る
+  - 実施: Sonnet・high
+- [x] W4-2 【エージェント】tgzを別の新しいSvelteKitプロジェクトに入れ、READMEの手順どおりに型検査とビルドが通る
   - 依存: T4-4, W4-1
-- [ ] W4-3 【エージェント】zipの中身が`design/illustrator/`の並びと一致し、書体9ファイル、OFL、`LICENSE`、`NOTICE`が入っている
+  - Bun 1.4.5、`sv create`のminimal（SvelteKit 3、TypeScript 6）で、READMEのコードをそのまま入れた。Carbonの読み込み順も足して、型検査・ビルド・明暗の表示を確認
+  - 実施: Sonnet・high
+- [x] W4-3 【エージェント】zipの中身が`design/illustrator/`の並びと一致し、書体9ファイル、OFL、`LICENSE`、`NOTICE`が入っている
   - 推奨: Sonnet・medium以上
   - 依存: T4-1, W4-1
+  - 39ファイル。`design/illustrator/`の25ファイルはバイト単位で一致し、ほかは書体9ファイル、OFL 3つ、`LICENSE`、`NOTICE`だけ。書体とOFLのハッシュは`fonts.json`と一致し、展開先で各スクリプトの`lib`の参照先がある
+  - 実施: Sonnet・high
 - [ ] W4-4 【ユーザー】zipを展開し、入っている書体を入れたIllustratorで、`fuchizel_library.jsx`と`fuchizel_templates.jsx`が書体の不足を知らせずに動くことを確認する
   - 依存: W4-3
 - [ ] W4-5 【ユーザー】READMEを使う人の立場で読み、開発者向けの情報が混ざっていないこと、手順と部品の説明が実物と合うことを確認する
