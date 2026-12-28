@@ -57,7 +57,7 @@
   - 依存: T4-1, W4-1
   - 39ファイル。`design/illustrator/`の25ファイルはバイト単位で一致し、ほかは書体9ファイル、OFL 3つ、`LICENSE`、`NOTICE`だけ。書体とOFLのハッシュは`fonts.json`と一致し、展開先で各スクリプトの`lib`の参照先がある
   - 実施: Sonnet・high
-- [ ] W4-4 【ユーザー】zipを展開し、入っている書体を入れたIllustratorで、`fuchizel_library.jsx`と`fuchizel_templates.jsx`が書体の不足を知らせずに動くことを確認する
+- [x] W4-4 【ユーザー】zipを展開し、入っている書体を入れたIllustratorで、`fuchizel_library.jsx`と`fuchizel_templates.jsx`が書体の不足を知らせずに動くことを確認する
   - 依存: W4-3
 - [ ] W4-5 【ユーザー】READMEを使う人の立場で読み、開発者向けの情報が混ざっていないこと、手順と部品の説明が実物と合うことを確認する
   - 依存: T4-4

@@ -49,6 +49,7 @@ bunx playwright install chromium
 - 色と線の太さは、必ずトークンを参照します。色を直接書くと`check:styles`が失敗します。
 - 部品は文言を持たず、propsかスロットで受け取ります。
 - 値を変えるときは`src/css/tokens.json`を直し、`bun run tokens`でCSSを、`bun run illustrator`でIllustrator用の素材を作り直します。値は確定事項なので、`roadmap/specs/`のトークンの版も合わせて改めます。
+- `design/illustrator/`の`lib/fuchizel_data.jsxinc`、`swatches/`、`svg/`は、`src/css/tokens.json`と`design/figures.json`からの生成物です。直接直さず、`bun run illustrator`で作り直します。
 - 規則は[`docs/design_rules.md`](docs/design_rules.md)にあります。
 
 ## 見本ページの辞書

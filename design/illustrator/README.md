@@ -38,5 +38,3 @@
 - `swatches/fuchizel_light.ase`、`fuchizel_dark.ase`：役割の色です。同じ名前の色が入っているので、1つの書類にはどちらか片方だけを読み込みます。
 - `swatches/fuchizel_palette.ase`：10から100までの段階の色です。
 - `svg/light`、`svg/dark`：図版とアイコンです。
-
-`lib/fuchizel_data.jsxinc`、`swatches`、`svg`は、`src/css/tokens.json`と`design/figures.json`から`bun run illustrator`で作ります。直接直さないでください。
