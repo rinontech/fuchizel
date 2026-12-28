@@ -1,16 +1,19 @@
 # fuchizel 0.1.0 walk
 
 ## Phase 1: 土台（改行、コマンド、CI）
-- [ ] W1-1 【エージェント】`bun run check`が通る
+- [x] W1-1 【エージェント】`bun run check`が通る
   - 推奨: Sonnet・low以上
   - 依存: T1-5
-- [ ] W1-2 【エージェント】`core.autocrlf=true`で取り出し直した写しでも、`bun run check`が通る。PowerShellとGit Bashの両方で、`bun run package`を2回続けて実行できる
+  - 実施: Sonnet・medium
+- [x] W1-2 【エージェント】`core.autocrlf=true`で取り出し直した写しでも、`bun run check`が通る。PowerShellとGit Bashの両方で、`bun run package`を2回続けて実行できる
   - 推奨: Sonnet・medium以上
   - 依存: T1-1, T1-2, W1-1
   - 写しは作業用のフォルダーに作り、このリポジトリのファイルと履歴には触れない
-- [ ] W1-3 【エージェント】足した検査が、わざと入れた間違い（値のずれ、色の直書き、コントラスト不足）をそれぞれ見つける
+  - 実施: Sonnet・medium
+- [x] W1-3 【エージェント】足した検査が、わざと入れた間違い（値のずれ、色の直書き、コントラスト不足）をそれぞれ見つける
   - 推奨: Sonnet・medium以上
   - 依存: T1-3, T1-4, W1-1
+  - 実施: Sonnet・medium
 - [ ] W1-4 【ユーザー】pushして、WindowsとUbuntuのCIが両方とも通ることを確認する
   - 依存: T1-6
 

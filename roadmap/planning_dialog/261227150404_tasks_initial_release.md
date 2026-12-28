@@ -4,7 +4,7 @@
 
 ## Phase 1: 土台（改行、コマンド、CI）
 Phaseの推奨: Sonnet・high以上
-引き継ぎ: T1-1〜T1-7は実装済み。次はW1-1〜W1-3（W1-4はpush後にユーザーが確認）。手元はPlaywrightのブラウザーがないので、`PLAYWRIGHT_CHANNEL=msedge`で`bun run check`を実行する。
+引き継ぎ: Phase 1はW1-3まで通過。残りはW1-4（ユーザーがpushしてCIを確認）。通過後にPhase 2へ。手元はPlaywrightのブラウザーがないので、`PLAYWRIGHT_CHANNEL=msedge`で`bun run check`を実行する。
 - [x] T1-1 【エージェント】`.gitattributes`を作り、テキストをLFに固定し、`.ase`をバイナリにする
   - 推奨: Sonnet・medium以上
   - 実施: Sonnet・high
