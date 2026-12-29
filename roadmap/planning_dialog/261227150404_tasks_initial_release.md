@@ -81,7 +81,7 @@ Phaseの推奨: Opus・high以上
 
 ## Phase 4: 配布とリリース準備
 Phaseの推奨: Sonnet・high以上
-引き継ぎ: T4-1〜T4-7は完了。W4-1〜W4-7は通過。残りはW4-8（ユーザー：タグのpush、ドラフトの確認、About欄、公開）。手元の検査は`PLAYWRIGHT_CHANNEL=msedge`を指定し、4173〜4175番を空けて実行する。
+引き継ぎ: Phase 4まで完了し、0.1.0を公開した（W4-8まで通過）。このロードマップに残る項目はない。
 - [x] T4-1 【エージェント】`design/illustrator/fonts.json`と`scripts/build_illustrator_zip.ts`を作り、書体のハッシュを確かめてzipにまとめる
   - 依存: T1-5
   - 実施: Sonnet・high
