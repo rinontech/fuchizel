@@ -1,0 +1,18 @@
+{
+	"notice_symbols": {
+		"info": "M24 20v17M24 11v4",
+		"success": "M12 25l8 8 16-18",
+		"warning": "M24 11v17M24 32v4",
+		"error": "M14 14l20 20M34 14L14 34"
+	},
+	"code_classes": {
+		"keyword": "k",
+		"function": "f",
+		"type": "t",
+		"string": "s",
+		"comment": "c"
+	},
+	"errors": {
+		"outline_depth": "OutlineSection: 階層は3段までです。4段目が要るときは、節を分けてください。"
+	}
+}

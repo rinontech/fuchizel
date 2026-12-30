@@ -1,6 +1,6 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
-	import type { FigureColor } from './types.js';
+	import type { FigureColor } from '../core/types.js';
 
 	interface Props {
 		label: string;

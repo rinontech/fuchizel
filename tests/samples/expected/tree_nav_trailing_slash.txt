@@ -1,0 +1,23 @@
+<nav aria-label="曲" class="extra" id="site_tree">
+	<ul class="fz-tree">
+		<li>
+			<a href="/apps">
+				"アプリ"
+			<ul>
+				<li>
+					<a href="/apps/hitotoki">
+						"ひととき"
+		<li>
+			<a href="/songs">
+				"曲"
+			<ul>
+				<li>
+					<a aria-current="page" class="is-current" href="/songs/first_train">
+						"始発を待つ"
+					<ul>
+						<li>
+							<a href="/songs/first_train/story">
+								"短編"
+						<li>
+							<a href="/songs/first_train/lyrics">
+								"歌詞"

@@ -1,0 +1,12 @@
+<div>
+	<label class="fz-field">
+		"長さ（分）"
+		<input aria-describedby="error-1" aria-invalid="true" class="fz-input" type="text" value="二十">
+	<p class="fz-field-error" id="error-1">
+		"数字で入力してください。例：20"
+<div>
+	<label class="fz-field">
+		"長さ"
+		<input aria-describedby="error-2" aria-invalid="true" class="fz-input" type="text" value="二十">
+	<p class="fz-field-error" id="error-2">
+		"数字で入力してください。例：20"

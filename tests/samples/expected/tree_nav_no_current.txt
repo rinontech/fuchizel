@@ -1,0 +1,5 @@
+<nav aria-label="短編">
+	<ul class="fz-tree">
+		<li>
+			<a href="/story">
+				"短編"

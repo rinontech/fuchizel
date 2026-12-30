@@ -1,0 +1,4 @@
+<svg aria-label="文書" class="fz-app-icon" height="160" role="img" viewBox="0 0 160 160" width="160">
+	<rect class="fz-slate" height="160" width="160">
+	<path class="fz-icon-object" d="M42 28h50l26 26v78H42z">
+	<path class="fz-icon-line" d="M58 72h28M70 92h32M70 112h20">

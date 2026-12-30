@@ -4,7 +4,7 @@
 
 ## 環境
 
-- [Bun](https://bun.com/) 1.4.5（`package.json`の`packageManager`で固定しています）
+- [Bun](https://bun.com/) 1.5.0（`package.json`の`packageManager`で固定しています）
 - Node.js 24.22以上（`svelte-package` 4が求めます）
 
 WindowsのPowerShellでも、macOS・Linuxのシェルでも、同じコマンドで動きます。改行は`.gitattributes`でLFに固定しているので、Gitの`core.autocrlf`の設定は影響しません。
@@ -13,6 +13,7 @@ WindowsのPowerShellでも、macOS・Linuxのシェルでも、同じコマン�
 bun install
 bun run dev           # 見本ページ
 bun run dev:carbon    # Carbonの部品と並べて確かめるページ（/ と /web_components.html）
+bun run preview:samples    # HTMLの見本のページ（ビルドして、http://localhost:4176 で配る）
 ```
 
 表示の検査にはPlaywrightのブラウザーを使います。初めて実行する前に入れてください。
@@ -32,12 +33,12 @@ bunx playwright install chromium
 | `bun run check` | 下の検査を順に実行する |
 | `bun run check:generated` | `tokens.css`とIllustrator用の素材が、元データから作り直したものと一致する |
 | `bun run check:specs` | `src/css/tokens.css`と`docs/brand/fuchizel_brand.md`が、`roadmap/specs/`の最新版と一致する |
-| `bun run check:styles` | 色の直書きがない |
+| `bun run check:styles` | 色の直書きがない。部品の中に`<style>`がない |
 | `bun run check:contrast` | 文字は4.5:1、枠・フォーカス・寸法線は3:1以上を、明暗とも満たす |
 | `bun run check:messages` | 見本ページの辞書に、使っていないキーがない。文言の直書きがない |
-| `bun run check:types` | 型の検査（`svelte-check`。警告も失敗にする） |
-| `bun run check:package` | `dist/`を作り、`publint --strict`を通す |
-| `bun run check:test` | 明暗、画面幅、アクセシビリティ、疑似ロケール、Carbonの部品に当てた色の検査（Playwright） |
+| `bun run check:types` | 型の検査。`src/core/`（`tsc`）と、フレームワークごと（Svelteは`svelte-check`。警告も失敗にする）に分ける |
+| `bun run check:package` | `dist/`を作り、`publint --strict`を通す。公開口のファイルがあり、JSONと配布物の外への参照が残っていない |
+| `bun run check:test` | 明暗、画面幅、アクセシビリティ、疑似ロケール、Carbonの部品に当てた色、HTMLの見本との比較、キーボードの検査（Playwright） |
 | `bun run tokens` | `tokens.json`から`tokens.css`を作る |
 | `bun run illustrator` | 元データからIllustrator用の素材を作る |
 | `bun run package:illustrator` | 書体を取得して、Illustrator用のzipを作る |
@@ -46,6 +47,8 @@ bunx playwright install chromium
 ## 仕組み
 
 - 見た目の正本は`src/css`です。Svelteの部品は`fz-`のクラスとHTMLを出すだけで、独自の見た目を持ちません。別のフレームワークへ広げるときも、CSSには手を入れず、`src/`の下に包みを足します。
+- 型、現在地の判定、階層の規則、記号、開発者向けのエラー文は`src/core/`にまとめ、部品から参照します。検査と配布の対象は`scripts/frameworks.ts`の一覧で決まります。
+- 部品が出すHTMLは、`tests/samples/expected/`と一致させます。これは公開済みの0.1.0の出力から作った基準です（例外は、`TreeNav`の末尾の`/`の扱いを直した`tree_nav_trailing_slash`だけ）。検査を通すために`--update-snapshots`で書き換えないでください。
 - 色と線の太さは、必ずトークンを参照します。色を直接書くと`check:styles`が失敗します。
 - 部品は文言を持たず、propsかスロットで受け取ります。
 - 値を変えるときは`src/css/tokens.json`を直し、`bun run tokens`でCSSを、`bun run illustrator`でIllustrator用の素材を作り直します。値は確定事項なので、`roadmap/specs/`のトークンの版も合わせて改めます。
@@ -95,12 +98,13 @@ bunx playwright install chromium
 | 場所 | 中身 |
 |---|---|
 | `src/css/` | 値（`tokens.json`、`tokens.css`）と、部品の見た目 |
+| `src/core/` | フレームワークに依存しない型、判定、値 |
 | `src/svelte/` | Svelteの部品 |
 | `src/routes/` | 見本ページ。配布物には含めない |
 | `design/` | 図版の元データと、Illustrator用の素材。npmのパッケージには含めない |
 | `scripts/` | 生成と検査のスクリプト |
 | `.github/workflows/` | `ci.yml`（検査）、`release.yml`（ドラフトリリース） |
-| `tests/` | Playwrightの検査。`tests/carbon/`は、`src/css/carbon_theme.css`をCarbonの部品で確かめるページ |
+| `tests/` | Playwrightの検査。`tests/carbon/`は、`src/css/carbon_theme.css`をCarbonの部品で確かめるページ。`tests/samples/`は、HTMLの見本と検査用のページ |
 | `docs/brand/` | ブランド方針（`roadmap/specs/`の写し） |
 | `docs/images/` | READMEのスクリーンショット |
 | `roadmap/` | 仕様と計画の記録。`specs/`が仕様の最新版 |

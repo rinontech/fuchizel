@@ -22,3 +22,5 @@ export interface Column<Row> {
 	numeric?: boolean;
 	value?: (row: Row) => string | number;
 }
+
+export type NoticeKind = 'info' | 'success' | 'warning' | 'error';

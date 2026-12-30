@@ -12,5 +12,4 @@ export { default as OutlineSection } from './OutlineSection.svelte';
 export { default as TextInput } from './TextInput.svelte';
 export { default as TitleBlock } from './TitleBlock.svelte';
 export { default as TreeNav } from './TreeNav.svelte';
-export type { NoticeKind } from './Notice.svelte';
-export type { CodePart, CodeTokenKind, Column, FigureColor, NavItem, TreeItem } from './types.js';
+export type { CodePart, CodeTokenKind, Column, FigureColor, NavItem, NoticeKind, TreeItem } from '../core/types.js';

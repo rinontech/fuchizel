@@ -1,0 +1,7 @@
+<div class="fz-frame is-padded">
+	"枠の右下に、表題欄を付けた面。"
+	<div class="fz-title-block">
+		<span>
+			"決め方の手引き"
+		<span>
+			"4 / 18"

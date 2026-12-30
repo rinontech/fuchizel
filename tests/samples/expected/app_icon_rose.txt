@@ -1,0 +1,5 @@
+<svg aria-label="音楽" class="fz-app-icon" height="160" role="img" viewBox="0 0 160 160" width="160">
+	<rect class="fz-rose fz-icon-frame" height="157" width="157" x="1.5" y="1.5">
+	<path class="fz-icon-line" d="M66 112V42h52v58">
+	<circle class="fz-icon-object" cx="51" cy="112" r="16">
+	<circle class="fz-icon-object" cx="103" cy="100" r="16">

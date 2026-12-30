@@ -1,7 +1,7 @@
 <script lang="ts">
 	import type { HTMLAttributes } from 'svelte/elements';
-	import { current_state } from './current_page.js';
-	import type { NavItem } from './types.js';
+	import { current_state } from '../core/current_page.js';
+	import type { NavItem } from '../core/types.js';
 
 	interface Props extends Omit<HTMLAttributes<HTMLElement>, 'children'> {
 		brand: string;

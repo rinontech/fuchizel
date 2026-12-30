@@ -3,6 +3,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { join, relative } from 'node:path';
 import { parse } from 'svelte/compiler';
+import { frameworks } from './frameworks.js';
 import { ja, ja_development } from '../src/routes/messages/ja.js';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
@@ -49,19 +50,34 @@ for (const folder of ['src/routes', 'src/svelte']) {
 	for (const entry of readdirSync(join(root, folder), { recursive: true, withFileTypes: true })) {
 		const path = join(entry.parentPath, entry.name);
 		const name = relative(root, path).replaceAll('\\', '/');
-		const is_page = folder === 'src/routes';
 		if (!entry.isFile() || name.startsWith(dictionary)) continue;
-		// 部品のスクリプトにある日本語は、開発者向けの例外だけなので、マークアップだけを調べる
-		if (!name.endsWith('.svelte') && !(is_page && name.endsWith('.ts'))) continue;
+		if (!/\.(?:svelte|ts)$/.test(name)) continue;
 
 		const text = readFileSync(path, 'utf8');
 		const prefix = name.endsWith('.ts') ? '<script lang="ts">' : '';
 		const source = prefix ? `${prefix}${text}</script>` : text;
 		const { fragment, instance, module } = parse(source, { modern: true, filename: name });
-		each_string(is_page ? [fragment, instance, module] : fragment, source, (value, at) => {
+		each_string([fragment, instance, module], source, (value, at) => {
 			unused.delete(value);
 			if (japanese.test(value)) direct.push(`${name}:${source.slice(0, at).split('\n').length} ${value.trim()}`);
 		});
+	}
+}
+
+// src/core/とほかのフレームワークは、構文に頼らずに調べる。開発者向けのエラー文は core.json にあるので、コメントのほかに日本語はない
+const others = frameworks.filter((framework) => framework !== 'svelte').map((framework) => `src/${framework}`);
+for (const folder of ['src/core', ...others]) {
+	for (const entry of readdirSync(join(root, folder), { recursive: true, withFileTypes: true })) {
+		if (!entry.isFile() || entry.name.endsWith('.json')) continue;
+		const path = join(entry.parentPath, entry.name);
+		// 文字列の中の`//`（URLなど）はコメントではないので、文字列は先に読んで残す
+		const text = readFileSync(path, 'utf8').replace(
+			/"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'|`(?:\\.|[^`\\])*`|\/\*[\s\S]*?\*\/|<!--[\s\S]*?-->|\/\/.*/g,
+			(match) => (/^(?:\/|<)/.test(match) ? match.replace(/[^\n]/g, ' ') : match)
+		);
+		for (const [index, line] of text.split('\n').entries()) {
+			if (japanese.test(line)) direct.push(`${relative(root, path).replaceAll('\\', '/')}:${index + 1} ${line.trim()}`);
+		}
 	}
 }
 

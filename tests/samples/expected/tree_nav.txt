@@ -1,0 +1,24 @@
+<div class="fz-frame" style="padding: 16px 0px 16px 8px;">
+	<nav aria-label="見本の階層">
+		<ul class="fz-tree">
+			<li>
+				<a href="/apps">
+					"アプリ"
+				<ul>
+					<li>
+						<a aria-current="page" class="is-current" href="/apps/hitotoki">
+							"ひととき"
+			<li>
+				<a href="/songs">
+					"曲"
+				<ul>
+					<li>
+						<a href="/songs/first_train">
+							"始発を待つ"
+						<ul>
+							<li>
+								<a href="/songs/first_train/story">
+									"短編"
+							<li>
+								<a href="/songs/first_train/lyrics">
+									"歌詞"

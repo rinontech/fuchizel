@@ -1,0 +1,2 @@
+<div class="fz-frame is-padded fz-shadow">
+	"ほかの面に重なる面だけに、影を付ける。"

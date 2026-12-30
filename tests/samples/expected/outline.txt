@@ -1,0 +1,15 @@
+<div class="fz-frame is-padded">
+	<div class="fz-outline">
+		<div>
+			<h3 class="fz-heading-1">
+				"つくり方"
+			<div class="fz-indent">
+				<h4 class="fz-heading-2">
+					"画面を先に見る"
+				<p>
+					"見本を並べて選び、決まったことだけを文章にします。"
+				<div class="fz-indent">
+					<h5 class="fz-heading-3">
+						"選ぶときの基準"
+					<p class="fz-note">
+						"自分が理解しやすいか、しっくりくるか。"

@@ -1,0 +1,2 @@
+<button class="fz-button" type="button">
+	"休む"

@@ -1,0 +1,7 @@
+<div class="fz-title-block">
+	<span>
+		"ひととき"
+	<span>
+		"1.0"
+	<span>
+		"2026年"

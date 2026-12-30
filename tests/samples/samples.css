@@ -1,0 +1,23 @@
+/* 検査用のページに共通の見た目。並べ方はS01にそろえる。 */
+@import "@fontsource/outfit/400.css";
+@import "@fontsource/outfit/500.css";
+@import "@fontsource/outfit/600.css";
+@import "@fontsource/outfit/700.css";
+@import "@fontsource/ibm-plex-sans-jp/400.css";
+@import "@fontsource/ibm-plex-sans-jp/500.css";
+@import "@fontsource/ibm-plex-sans-jp/600.css";
+@import "@fontsource/ibm-plex-sans-jp/700.css";
+@import "@fontsource/jetbrains-mono/400.css";
+@import "@fontsource/jetbrains-mono/700.css";
+@import "../../src/css/index.css";
+@import "../../src/css/base.css";
+
+main { box-sizing: border-box; max-width: 960px; padding: 40px 32px 96px; }
+section { margin-top: 48px; }
+main > h1 { margin: 0; font: 700 32px/40px var(--font-sans); }
+section > h2 { margin: 0 0 16px; font: 600 20px/28px var(--font-sans); }
+.row { display: flex; flex-wrap: wrap; gap: 16px; }
+.stack { display: grid; gap: 24px; }
+.stack > * { min-width: 0; }
+.narrow { max-width: 320px; }
+@media (max-width: 480px) { main { padding-inline: 16px; } }

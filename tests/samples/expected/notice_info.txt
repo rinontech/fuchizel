@@ -1,0 +1,8 @@
+<div class="fz-notice" role="status">
+	<svg aria-hidden="true" viewBox="0 0 48 48">
+		<path d="M24 20v17M24 11v4" fill="none" stroke="currentColor" stroke-width="3">
+	<div>
+		<strong>
+			"休憩は合計に入りません"
+		<br>
+		"記録には残ります。"

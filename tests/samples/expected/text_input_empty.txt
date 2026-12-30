@@ -1,0 +1,4 @@
+<div>
+	<label class="fz-field">
+		"いま何をしているか"
+		<input class="fz-input" type="text" value="">

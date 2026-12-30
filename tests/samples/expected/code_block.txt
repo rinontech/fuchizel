@@ -1,0 +1,24 @@
+<div class="fz-frame">
+	<pre aria-label="区切りを残す関数" class="fz-code" role="region" tabindex="0">
+		<code style="font: inherit;">
+			<span class="c">
+				"// 区切りを1件ずつ残す"
+			"\n"
+			<span class="k">
+				"export function"
+			" "
+			<span class="f">
+				"addBreak"
+			"(memo: "
+			<span class="t">
+				"string"
+			") {\n  "
+			<span class="k">
+				"if"
+			" (memo !== "
+			<span class="s">
+				"\"休憩\""
+			") log."
+			<span class="f">
+				"push"
+			"({ memo });\n}"

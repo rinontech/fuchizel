@@ -1,0 +1,4 @@
+<div class="extra">
+	<label class="fz-field">
+		"内容"
+		<input autocomplete="off" class="fz-input" id="note" name="note" placeholder="散歩" required="" style="max-width: 240px;" type="search" value="">

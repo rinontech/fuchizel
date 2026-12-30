@@ -1,0 +1,9 @@
+<nav aria-label="作品" class="fz-header extra" id="site_header">
+	<strong>
+		"ひととき"
+	<a aria-current="page" class="is-current" href="/works/">
+		"作品"
+	<a href="/notes/">
+		"記事"
+	<a href="/about/">
+		"この人について"

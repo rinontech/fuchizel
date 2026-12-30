@@ -1,0 +1,2 @@
+<button class="fz-button is-primary" type="button">
+	"区切りをつける"

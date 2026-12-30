@@ -1,0 +1,6 @@
+<div class="fz-frame">
+	<div class="fz-title-block is-full extra" id="title_block">
+		<span>
+			"短編、楽曲"
+		<span>
+			"3分48秒"

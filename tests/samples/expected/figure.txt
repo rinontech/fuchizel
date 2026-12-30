@@ -1,0 +1,11 @@
+<div class="fz-frame fz-figure">
+	<svg aria-label="時計の図" height="312" role="img" viewBox="0 0 720 312" width="720">
+		<rect class="fz-rose" height="312" width="720">
+		<circle class="fz-object" cx="360" cy="156" r="92">
+		<path class="fz-stroke fz-joint" d="M360 92v64l44 28">
+		<path class="fz-center" d="M360 44v224M248 156h224">
+	<div class="fz-title-block">
+		<span>
+			"時計"
+		<span>
+			"正面"

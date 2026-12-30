@@ -1,0 +1,5 @@
+<button aria-describedby="button_note" class="fz-button extra" name="export" title="書き出す" type="submit">
+	<strong>
+		"書き出す"
+<p id="button_note">
+	"記録には残ります。"

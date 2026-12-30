@@ -114,25 +114,32 @@ Phaseの推奨: Sonnet・high以上
 
 ## Phase 5: 土台（core、配布物、HTMLの見本）
 Phaseの推奨: Opus・high以上
-引き継ぎ: T5-1から。手元の検査は`PLAYWRIGHT_CHANNEL=msedge`を指定し、4173〜4176番を空けて実行する。PATHでは、Chocolateyの古いBun（1.4.3）が先に見つかる
-- [ ] T5-1 【エージェント】`packageManager`を`bun@1.5.0`に上げ、`CONTRIBUTING.md`の版も直す。ほかを変えないうちに`bun run check`が通ることを確かめる
+引き継ぎ: T5-1〜T5-6は完了し、次はW5-1から。手元の検査は`PLAYWRIGHT_CHANNEL=msedge`を指定し、4173〜4176番を空けて実行する。PATHでは、Chocolateyの古いBun（1.4.3）が先に見つかる（1.5.0はWinGetの側にある）。期待するHTMLを取り直すときは、`src/svelte`を`v0.1.0`に差し替えた写しで`tests/samples.spec.ts`を`--update-snapshots`付きで実行する
+- [x] T5-1 【エージェント】`packageManager`を`bun@1.5.0`に上げ、`CONTRIBUTING.md`の版も直す。ほかを変えないうちに`bun run check`が通ることを確かめる
   - 推奨: Sonnet・medium以上
-- [ ] T5-2 【エージェント】`src/core/`を作り、型、現在地の判定、階層の規則、記号などの値を移して、Svelteの部品から参照する。`TreeNav`の現在地は、末尾の`/`の違いを無視する
+  - 実施: Opus・high
+- [x] T5-2 【エージェント】`src/core/`を作り、型、現在地の判定、階層の規則、記号などの値を移して、Svelteの部品から参照する。`TreeNav`の現在地は、末尾の`/`の違いを無視する
   - 依存: T5-1
   - 画面: S01
   - 公開する名前と型は、0.1.0から変えない
-- [ ] T5-3 【エージェント】`scripts/frameworks.ts`を作り、`build_package.ts`で`src/core/`とSvelteの部品を`dist/`にまとめる。配布物の中の参照を正しい場所に向け、JSONは値に変える
+  - 実施: Opus・high
+- [x] T5-3 【エージェント】`scripts/frameworks.ts`を作り、`build_package.ts`で`src/core/`とSvelteの部品を`dist/`にまとめる。配布物の中の参照を正しい場所に向け、JSONは値に変える
   - 依存: T5-2
   - 一覧に入れるのはSvelteだけ。`./svelte`の公開口は変えない
-- [ ] T5-4 【エージェント】HTMLの見本を作る（入力、0.1.0の部品から作った期待するHTML、そろえる処理、Svelteの検査用のページ）。ページをまとめてビルドして配る仕組みと、`preview:samples`も作る
+  - 実施: Opus・high
+- [x] T5-4 【エージェント】HTMLの見本を作る（入力、0.1.0の部品から作った期待するHTML、そろえる処理、Svelteの検査用のページ）。ページをまとめてビルドして配る仕組みと、`preview:samples`も作る
   - 依存: T5-2, T5-3
   - 画面: S01, S01a
-- [ ] T5-5 【エージェント】見本のページに、HTMLの比較、明暗と幅、axe、キーボードの検査を書き、`check:test`に加える
+  - 実施: Opus・high
+  - メモ: 期待するHTMLは`v0.1.0`の部品で書き出した52件で、今の部品と違うのは`tree_nav_trailing_slash`だけ。形式が木の写しなので、拡張子は`.txt`にした
+- [x] T5-5 【エージェント】見本のページに、HTMLの比較、明暗と幅、axe、キーボードの検査を書き、`check:test`に加える
   - 依存: T5-4
   - 画面: S01, S01a
-- [ ] T5-6 【エージェント】`check:styles`、`check:messages`、`check:types`、`check:package`を、一覧にあるフレームワークと`src/core/`に従って調べる形に広げる
+  - 実施: Opus・high
+- [x] T5-6 【エージェント】`check:styles`、`check:messages`、`check:types`、`check:package`を、一覧にあるフレームワークと`src/core/`に従って調べる形に広げる
   - 推奨: Sonnet・high以上
   - 依存: T5-3
+  - 実施: Opus・high
 
 ## Phase 6: React
 Phaseの推奨: Sonnet・high以上

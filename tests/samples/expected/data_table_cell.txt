@@ -1,0 +1,35 @@
+<div aria-label="開始" class="fz-scroll" role="region" tabindex="0">
+	<table class="fz-table">
+		<thead>
+			<tr>
+				<th scope="col">
+					"開始"
+				<th scope="col">
+					"内容"
+				<th class="is-number" scope="col">
+					"長さ"
+		<tbody>
+			<tr aria-current="true" class="is-selected">
+				<td>
+					"13:05"
+				<td>
+					<strong>
+						"プロットの見直し"
+				<td class="is-number">
+					"50分"
+			<tr>
+				<td>
+					"14:10"
+				<td>
+					<strong>
+						"散歩"
+				<td class="is-number">
+					"25分"
+			<tr>
+				<td>
+					"14:40"
+				<td>
+					<strong>
+						"打ち込み、前奏"
+				<td class="is-number">
+					"65分"

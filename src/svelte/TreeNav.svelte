@@ -1,6 +1,7 @@
 <script lang="ts">
 	import type { HTMLAttributes } from 'svelte/elements';
-	import type { TreeItem } from './types.js';
+	import { is_same_page } from '../core/current_page.js';
+	import type { TreeItem } from '../core/types.js';
 
 	interface Props extends Omit<HTMLAttributes<HTMLElement>, 'children'> {
 		/** 3段まで。 */
@@ -16,7 +17,7 @@
 	<ul class={[root && 'fz-tree']}>
 		{#each nodes as node (node.href)}
 			<li>
-				<a href={node.href} class={[node.href === current && 'is-current']} aria-current={node.href === current ? 'page' : undefined}>{node.label}</a>
+				<a href={node.href} class={[is_same_page(node.href, current) && 'is-current']} aria-current={is_same_page(node.href, current) ? 'page' : undefined}>{node.label}</a>
 				{#if node.children?.length}{@render branch(node.children, false)}{/if}
 			</li>
 		{/each}

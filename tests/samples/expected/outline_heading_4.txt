@@ -1,0 +1,12 @@
+<div class="fz-outline">
+	<div>
+		<h4 class="fz-heading-1">
+			"つくり方"
+		<div class="fz-indent">
+			<h5 class="fz-heading-2">
+				"画面を先に見る"
+			<div class="fz-indent">
+				<h6 class="fz-heading-3">
+					"選ぶときの基準"
+				<p>
+					"自分が理解しやすいか、しっくりくるか。"

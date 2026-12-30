@@ -1,0 +1,10 @@
+<div class="fz-outline extra" id="outline">
+	<div class="extra" id="outline_1">
+		<h2 class="fz-heading-1">
+			"つくり方"
+		<div class="fz-indent extra" id="outline_2">
+			<h3 class="fz-heading-2">
+				"画面を先に見る"
+			<div class="fz-indent">
+				<h4 class="fz-heading-3">
+					"選ぶときの基準"

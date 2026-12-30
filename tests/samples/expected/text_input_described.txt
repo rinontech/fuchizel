@@ -1,0 +1,8 @@
+<div>
+	<label class="fz-field">
+		"長さ"
+		<input aria-describedby="length_note error-1" aria-invalid="true" class="fz-input" id="length" type="text" value="">
+	<p class="fz-field-error" id="error-1">
+		"数字で入力してください。例：20"
+<p id="length_note">
+	"記録には残ります。"

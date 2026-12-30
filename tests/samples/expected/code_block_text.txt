@@ -1,0 +1,4 @@
+<div class="fz-frame extra">
+	<pre aria-label="区切りを残す関数" class="fz-code" role="region" tabindex="0">
+		<code style="font: inherit;">
+			"\n<a href=\"/\">\n\t{{ 1 &amp; 2 }}  \n</a>\n"

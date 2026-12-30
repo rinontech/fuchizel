@@ -1,6 +1,6 @@
 <script lang="ts" generics="Row extends object">
 	import type { Snippet } from 'svelte';
-	import type { Column } from './types.js';
+	import type { Column } from '../core/types.js';
 
 	interface Props {
 		/** 表の名前。読み上げに使う。 */

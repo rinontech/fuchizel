@@ -1,0 +1,6 @@
+<div aria-label="決め方の手引き" class="fz-frame is-padded extra" id="frame" role="group" style="max-width: 320px;">
+	<button class="fz-button" type="button">
+		"休む"
+	<div class="fz-title-block">
+		<span>
+			"A & B"

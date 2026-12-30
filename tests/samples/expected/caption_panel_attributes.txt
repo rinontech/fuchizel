@@ -1,0 +1,15 @@
+<div class="fz-frame fz-caption-panel extra" id="caption">
+	<div class="fz-outline">
+		<div>
+			<h1 class="fz-heading-1">
+				"始発を待つ"
+			<div class="fz-indent">
+				<h2 class="fz-heading-2">
+					"Waiting for the First Train"
+				<div class="fz-indent">
+					"終電を逃した二人が、始発までの四時間を過ごす。話し声が減るほど音数が増えるように組んだ。"
+	<div class="fz-title-block is-full">
+		<span>
+			"2026年"
+		<span>
+			"短編、楽曲"

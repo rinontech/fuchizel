@@ -1,0 +1,12 @@
+<div class="fz-frame is-padded">
+	<div class="stack">
+		<div>
+			<label class="fz-field">
+				"いま何をしているか"
+				<input class="fz-input" type="text" value="二番の情景を決める">
+		<div>
+			<label class="fz-field">
+				"長さ（分）"
+				<input aria-describedby="error-1" aria-invalid="true" class="fz-input" id="minutes" inputmode="numeric" type="text" value="二十">
+			<p class="fz-field-error" id="error-1">
+				"数字で入力してください。例：20"

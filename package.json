@@ -4,7 +4,7 @@
   "description": "Fuchizel: an angular, drafting-inspired design system. Tokens, CSS and Svelte components.",
   "license": "Apache-2.0",
   "type": "module",
-  "packageManager": "bun@1.4.5",
+  "packageManager": "bun@1.5.0",
   "files": [
     "dist",
     "NOTICE"
@@ -15,6 +15,7 @@
   "scripts": {
     "dev": "vite dev",
     "dev:carbon": "vite dev --config tests/carbon/vite.config.ts",
+    "preview:samples": "bun scripts/preview_samples.ts",
     "build": "vite build",
     "package": "bun scripts/build_package.ts",
     "test": "playwright test",
@@ -27,8 +28,8 @@
     "check:styles": "bun scripts/check_styles.ts",
     "check:contrast": "bun scripts/check_contrast.ts",
     "check:messages": "bun scripts/check_messages.ts",
-    "check:types": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --fail-on-warnings",
-    "check:package": "bun run package",
+    "check:types": "bun scripts/check_types.ts",
+    "check:package": "bun run package && bun scripts/check_package.ts",
     "check:test": "playwright test"
   },
   "exports": {

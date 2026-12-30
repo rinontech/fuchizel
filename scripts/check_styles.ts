@@ -1,10 +1,12 @@
-// 色の直書きを探す。色はトークン（tokens.css）から引き、transparent と currentColor だけを許す。
+// 色の直書きと、部品の中の`<style>`を探す。色はトークン（tokens.css）から引き、transparent と currentColor だけを許す。
 import { readdirSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { extname, join, relative } from 'node:path';
+import { frameworks } from './frameworks.js';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
-const folders = ['src/css', 'src/svelte', 'src/routes'];
+const components = frameworks.map((framework) => `src/${framework}`);
+const folders = ['src/css', 'src/core', ...components, 'src/routes'];
 // 色の値を決めるファイルそのもの
 const sources = new Set(['src/css/tokens.css', 'src/css/tokens.json']);
 
@@ -47,6 +49,7 @@ function values(text: string, extension: string): { at: number; value: string }[
 }
 
 const problems = new Set<string>();
+const styles: string[] = [];
 for (const folder of folders) {
 	for (const entry of readdirSync(join(root, folder), { recursive: true, withFileTypes: true })) {
 		if (!entry.isFile()) continue;
@@ -54,6 +57,7 @@ for (const folder of folders) {
 		const name = relative(root, path).replaceAll('\\', '/');
 		if (sources.has(name)) continue;
 		const text = readFileSync(path, 'utf8').replace(/\/\*[\s\S]*?\*\/|<!--[\s\S]*?-->/g, blank);
+		if (components.includes(folder)) for (const match of text.matchAll(/<style\b/g)) styles.push(`${name}:${text.slice(0, match.index).split('\n').length}`);
 		const report = (at: number, color: string) => problems.add(`${name}:${text.slice(0, at).split('\n').length} ${color}`);
 		for (const match of [...text.matchAll(hex), ...text.matchAll(functions)]) report(match.index, match[0]);
 		for (const { at, value } of values(text, extname(name))) {
@@ -64,7 +68,6 @@ for (const folder of folders) {
 	}
 }
 
-if (problems.size > 0) {
-	console.error(`色を直接書いています。トークンを参照してください。\n${[...problems].join('\n')}`);
-	process.exit(1);
-}
+if (problems.size > 0) console.error(`色を直接書いています。トークンを参照してください。\n${[...problems].join('\n')}`);
+if (styles.length > 0) console.error(`部品は見た目を持ちません。src/css/ に書いてください。\n${styles.join('\n')}`);
+if (problems.size > 0 || styles.length > 0) process.exit(1);

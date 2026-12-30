@@ -1,0 +1,2 @@
+<a class="fz-button is-primary extra" href="/works?page=2&sort=new" target="_blank">
+	"作品"
