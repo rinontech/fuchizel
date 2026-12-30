@@ -143,7 +143,7 @@ Phaseの推奨: Opus・high以上
 
 ## Phase 6: React
 Phaseの推奨: Sonnet・high以上
-引き継ぎ: T6-1〜T6-5とW6-1〜W6-4は完了。残りはW6-5（ユーザーの目視）で、通過したら次はT7-1。手元の検査はPowerShellで`PLAYWRIGHT_CHANNEL=msedge`を指定し、4173〜4176番を空けて実行する。期待するHTMLを取り直すときは、`src/svelte`を`v0.1.0`に差し替えた写しで`tests/samples.spec.ts`を`--update-snapshots`付きで実行する
+引き継ぎ: Phase 6は、W6-5まですべて通過した。次はT7-1。手元の検査はPowerShellで`PLAYWRIGHT_CHANNEL=msedge`を指定し、4173〜4176番を空けて実行する。期待するHTMLを取り直すときは、`src/svelte`を`v0.1.0`に差し替えた写しで`tests/samples.spec.ts`を`--update-snapshots`付きで実行する
 - [x] T6-1 【エージェント】Reactの依存、型検査の設定、配布物の変換、公開口`/react`を足し、一覧に加える。`Frame`と`TitleBlock`を作って、変換から型の読み込みまでを通す
   - 依存: T5-6
   - 実施: Sonnet・high

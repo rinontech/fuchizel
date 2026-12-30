@@ -117,7 +117,7 @@ Phase 1〜4は0.1.0で完了した分で、番号を続けるために残して�
   - 依存: T6-5, W6-1
   - 実施: Sonnet・high
   - メモ: Next.js 16.5.3、ひな形のTypeScript 5で確認。本番と開発の両サーバーで14種が表示され、警告なし。`layout.tsx`と入力、現在地のコードは`docs/usage/react.md`の写し
-- [ ] W6-5 【ユーザー】モックと、`bun run preview:samples`のReactのページを並べて、幅1280pxと320px、明暗で見た目を確認する
+- [x] W6-5 【ユーザー】モックと、`bun run preview:samples`のReactのページを並べて、幅1280pxと320px、明暗で見た目を確認する
   - 依存: W6-1
   - 画面: S01, S01a
 
