@@ -72,9 +72,10 @@ Fuchizel（フチゼル）は、RinonTECHが作るデザインシステム。作
 
 ## IBM Carbonと一緒に使う
 
-- 部品がCarbonにあるときは、Carbonの部品を使い、`carbon_theme.css`で色を上書きする。書体と太さは`tokens.css`の文字の型を当てる。
-- Carbonにない部品（`TitleBlock`、`Outline`、`Figure`、`AppIcon`、`CaptionPanel`、`Slide`、`Banner`）は、`src/css/components.css`の`fz-`で始まるクラスを使う。
-- Carbonを使わない小さなページでは、`src/css/tokens.css`と`src/css/components.css`だけで組む。
+- Fuchizelにある部品は、必ずFuchizelのものを使う。`Button`、`TextInput`、`DataTable`、`Header`のように、同じ役割の部品がCarbonにもあるときも同じ。
+- Carbonの部品は、Fuchizelの部品にも、その組み合わせにもないもの（`Dropdown`、`DatePicker`、`Modal`など）を補うときだけ使う。色は`carbon_theme.css`で上書きし、書体と太さは`tokens.css`の文字の型を当てる。
+- Svelteの部品を使えない環境でも、先にCarbonを選ばない。`src/css/components.css`の`fz-`で始まるクラスで、Fuchizelの部品と同じHTMLを書く。
+- 補う部品がなければ、Carbonは読み込まない。
 
 ### 読み込む順番
 
@@ -107,6 +108,8 @@ import '@rinontech/fuchizel/css/carbon_theme.css';
 |---|---|---|
 | `carbon-components-svelte` | 0.114.15 | `Button`、`TextInput`、`DataTable`、`Dropdown`、`DatePicker`、`Modal` |
 | `@carbon/web-components` | 2.70.0 | `cds-button`、`cds-date-picker` |
+
+`Button`、`TextInput`、`DataTable`は、色の当たり方を比べるために含めた。画面ではFuchizelの部品を使う。
 
 ほかの部品にも共通の色は当たるが、表示は確かめていない。`@carbon/react`などの`cds--`のクラスにも同じ指定を書いてあるが、実物では確かめていない。
 

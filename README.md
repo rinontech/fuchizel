@@ -12,7 +12,7 @@ Fuchizel（フチゼル）は、面と境界線を、のみで切り出したよ
 - ライトとダークを、ページ全体にも一部にも切り替えられます。
 - 文字と背景はWCAG AAのコントラスト（4.5:1）を、明暗のどちらでも満たします。
 - 外部の書体やCDNを読み込みません。
-- IBM Carbonの部品と並べて使うとき、色をFuchizelにそろえられます。
+- Fuchizelにない部品をIBM Carbonで補うとき、色をFuchizelにそろえられます。
 
 ## 入手方法
 
@@ -81,6 +81,8 @@ bun add @fontsource/outfit @fontsource/ibm-plex-sans-jp @fontsource/jetbrains-mo
 ```
 
 ### IBM Carbonと一緒に使う
+
+Fuchizelにある部品はFuchizelのものを使い、`Dropdown`や`DatePicker`、`Modal`など、Fuchizelにない部品だけをCarbonで補います。
 
 Carbon、Fuchizel、色の差し替えの順に読み込みます。`carbon-components-svelte`では、必ず`css/all.css`を使います。
 
