@@ -1,2 +1,3 @@
 - 261227145800 プランアセット v1：プロジェクト・スタート
 - 261228202431 リリース準備 0.1.0（プランアセット v1）← CHANGELOG.md
+- 261230173933 プランアセット v2：React・Vue・Astro・Hugo・Figmaへ広げるclaude.aiの改訂版を取り込み ← development/261230172540_change_multi_framework.md
