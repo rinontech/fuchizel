@@ -1,6 +1,8 @@
 {
   "extends": "$app/tsconfig",
   "include": ["src", "tests", "scripts", "*.ts"],
+  // JSXを使うフォルダーは、それぞれの設定で調べる
+  "exclude": ["src/react"],
   "contentMappers": [{ "package": "@sveltejs/ts-content-mapper" }],
   "compilerOptions": { "strict": true, "noUncheckedIndexedAccess": true }
 }

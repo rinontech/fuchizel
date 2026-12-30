@@ -1,7 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 import { samples_url } from '../playwright.config.js';
-import { frameworks } from '../scripts/frameworks.js';
+import { sample_frameworks } from '../scripts/frameworks.js';
 import { normalize } from './samples/normalize.js';
 import { pages } from './samples/samples.js';
 import type { PageName } from './samples/samples.js';
@@ -12,7 +12,7 @@ test.describe.configure({ mode: 'parallel' });
 /** キーボードで移れるはずの場所。横に送る表とコードも含む。 */
 const stops = 'a[href], button:enabled, input, .fz-scroll, .fz-code';
 
-for (const framework of frameworks) {
+for (const framework of sample_frameworks) {
 	test.describe(framework, () => {
 		for (const page_name of Object.keys(pages) as PageName[]) {
 			const path = `/${framework}/${page_name}.html`;

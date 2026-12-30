@@ -8,7 +8,8 @@ const checks: Record<Framework, () => Promise<void>> = {
 	async svelte() {
 		await run_quietly(['svelte-kit', 'sync']);
 		await run_quietly(['svelte-check', '--tsconfig', './tsconfig.json', '--fail-on-warnings']);
-	}
+	},
+	react: () => run_quietly(['tsc', '-p', 'src/react', '--noEmit'])
 };
 
 await all_or_exit([run_quietly(['tsc', '-p', 'src/core', '--noEmit']), ...frameworks.map((framework) => checks[framework]())]);

@@ -41,11 +41,21 @@ const builders: Record<Framework, () => void> = {
 	svelte() {
 		run('svelte-package', '-i', 'src/svelte', '-o', 'dist/svelte');
 		point_to_core(join(dist, 'svelte'));
+	},
+	// `'use client'`をファイルごとに保てるように、まとめずに1ファイルずつ変換する
+	react() {
+		// `src/core/`の分も一緒に書き出されるので、一時的な置き場に出して、部品の分だけを写す
+		const emitted = join(root, 'node_modules/.cache/fuchizel');
+		rmSync(emitted, { recursive: true, force: true });
+		run('tsc', '-p', 'src/react');
+		cpSync(join(emitted, 'react'), join(dist, 'react'), { recursive: true });
+		point_to_core(join(dist, 'react'));
 	}
 };
 
 rmSync(dist, { recursive: true, force: true });
 cpSync(join(root, 'src/css'), join(dist, 'css'), { recursive: true });
 build_core();
-for (const framework of frameworks) builders[framework]();
+// svelte-packageは、公開口のファイルがそろっていないと警告するので、Svelteを最後に作る
+for (const framework of frameworks.toReversed()) builders[framework]();
 run('publint', '--strict');

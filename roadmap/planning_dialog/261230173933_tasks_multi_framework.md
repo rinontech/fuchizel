@@ -143,12 +143,15 @@ Phaseの推奨: Opus・high以上
 
 ## Phase 6: React
 Phaseの推奨: Sonnet・high以上
-引き継ぎ: T6-1から。手元の検査は`PLAYWRIGHT_CHANNEL=msedge`を指定し、4173〜4176番を空けて実行する。期待するHTMLを取り直すときは、`src/svelte`を`v0.1.0`に差し替えた写しで`tests/samples.spec.ts`を`--update-snapshots`付きで実行する
-- [ ] T6-1 【エージェント】Reactの依存、型検査の設定、配布物の変換、公開口`/react`を足し、一覧に加える。`Frame`と`TitleBlock`を作って、変換から型の読み込みまでを通す
+引き継ぎ: 次はT6-3（推奨はOpus・high以上）。T6-4で検査用のページを作ったら、`sample_frameworks`をなくして`frameworks`に戻す。手元の検査はPowerShellで`PLAYWRIGHT_CHANNEL=msedge`を指定し、4173〜4176番を空けて実行する。期待するHTMLを取り直すときは、`src/svelte`を`v0.1.0`に差し替えた写しで`tests/samples.spec.ts`を`--update-snapshots`付きで実行する
+- [x] T6-1 【エージェント】Reactの依存、型検査の設定、配布物の変換、公開口`/react`を足し、一覧に加える。`Frame`と`TitleBlock`を作って、変換から型の読み込みまでを通す
   - 依存: T5-6
-- [ ] T6-2 【エージェント】状態を持たない部品を作る（`Button`、`Header`、`TreeNav`、`DataTable`、`Notice`、`CodeBlock`、`Figure`、`AppIcon`）
+  - 実施: Sonnet・high
+  - メモ: 見本の検査は、ページのあるものだけの一覧（`sample_frameworks`）に分けた
+- [x] T6-2 【エージェント】状態を持たない部品を作る（`Button`、`Header`、`TreeNav`、`DataTable`、`Notice`、`CodeBlock`、`Figure`、`AppIcon`）
   - 依存: T6-1
   - 画面: S01
+  - 実施: Sonnet・high
 - [ ] T6-3 【エージェント】`TextInput`、`Outline`、`OutlineSection`、`CaptionPanel`を作る。`'use client'`は、コンテキストを使うファイルだけに付ける
   - 推奨: Opus・high以上
   - 依存: T6-2
