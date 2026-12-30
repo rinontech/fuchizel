@@ -168,7 +168,7 @@ Phaseの推奨: Sonnet・high以上
 
 ## Phase 7: Vue
 Phaseの推奨: Sonnet・high以上
-引き継ぎ: W7-3まで通過。残りはW7-4（ユーザー）で、通過すれば次はT8-1。手元の検査はPowerShellで`PLAYWRIGHT_CHANNEL=msedge`を指定し、4173〜4176番を空けて実行する。部品のpropsの型は`src/vue/props.ts`に書く
+引き継ぎ: Phase 7は、W7-4まですべて通過した。次はT8-1。手元の検査はPowerShellで`PLAYWRIGHT_CHANNEL=msedge`を指定し、4173〜4176番を空けて実行する。部品のpropsの型は`src/vue/props.ts`に書く
 - [x] T7-1 【エージェント】Vueの依存、型検査の設定、配布物の変換、公開口`/vue`を足し、一覧に加える。`Frame`と`TitleBlock`を作って、変換から型の読み込みまでを通す
   - 推奨: Opus・high以上
   - 依存: T5-6

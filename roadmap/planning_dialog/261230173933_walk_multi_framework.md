@@ -135,7 +135,7 @@ Phase 1〜4は0.1.0で完了した分で、番号を続けるために残して�
   - 依存: T7-5, W7-1
   - 実施: Sonnet・high
   - メモ: TypeScript 6.0.3、vue-tsc 3.4.5、Vite 8のvue-tsのひな形で確認。`.tgz`はローカルの0.1.0の版番号のもの
-- [ ] W7-4 【ユーザー】モックと、`bun run preview:samples`のVueのページを並べて、幅1280pxと320px、明暗で見た目を確認する
+- [x] W7-4 【ユーザー】モックと、`bun run preview:samples`のVueのページを並べて、幅1280pxと320px、明暗で見た目を確認する
   - 依存: W7-1
   - 画面: S01, S01a
 
