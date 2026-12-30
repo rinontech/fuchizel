@@ -114,7 +114,7 @@ Phaseの推奨: Sonnet・high以上
 
 ## Phase 5: 土台（core、配布物、HTMLの見本）
 Phaseの推奨: Opus・high以上
-引き継ぎ: T5-1〜T5-6は完了し、次はW5-1から。手元の検査は`PLAYWRIGHT_CHANNEL=msedge`を指定し、4173〜4176番を空けて実行する。期待するHTMLを取り直すときは、`src/svelte`を`v0.1.0`に差し替えた写しで`tests/samples.spec.ts`を`--update-snapshots`付きで実行する
+引き継ぎ: W5-1〜W5-4は通過した。残りはW5-5（ユーザーが`dev`をpushしてCIを確認）で、通ったら新しいセッションでT6-1から。手元の検査は`PLAYWRIGHT_CHANNEL=msedge`を指定し、4173〜4176番を空けて実行する。期待するHTMLを取り直すときは、`src/svelte`を`v0.1.0`に差し替えた写しで`tests/samples.spec.ts`を`--update-snapshots`付きで実行する
 - [x] T5-1 【エージェント】`packageManager`を`bun@1.5.0`に上げ、`CONTRIBUTING.md`の版も直す。ほかを変えないうちに`bun run check`が通ることを確かめる
   - 推奨: Sonnet・medium以上
   - 実施: Opus・high

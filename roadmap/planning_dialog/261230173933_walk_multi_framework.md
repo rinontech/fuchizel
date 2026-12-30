@@ -75,19 +75,27 @@ Phase 1〜4は0.1.0で完了した分で、番号を続けるために残して�
   - 依存: T4-6, W4-7
 
 ## Phase 5: 土台（core、配布物、HTMLの見本）
-- [ ] W5-1 【エージェント】`bun run check`が通る
+- [x] W5-1 【エージェント】`bun run check`が通る
   - 推奨: Sonnet・low以上
   - 依存: T5-5, T5-6
-- [ ] W5-2 【エージェント】`v0.1.0`の部品を取り出した写しで見本を書き出し、期待するHTMLと一致する。違うのは、`TreeNav`の末尾の`/`の見本だけ
+  - 実施: Sonnet・high
+  - 結果: `bun run check`が終了コード0（Playwright 47件合格）
+- [x] W5-2 【エージェント】`v0.1.0`の部品を取り出した写しで見本を書き出し、期待するHTMLと一致する。違うのは、`TreeNav`の末尾の`/`の見本だけ
   - 推奨: Sonnet・high以上
   - 依存: T5-4, W5-1
   - 写しは作業用のフォルダーに作り、このリポジトリのファイルと履歴には触れない
-- [ ] W5-3 【エージェント】`.tgz`を別の新しいSvelteKitプロジェクトに入れ、0.1.0のREADMEのコードを書き換えずに、型検査とビルドが通る
+  - 実施: Sonnet・high
+  - 結果: 52件のうち、違うのは`tree_nav_trailing_slash`の1件（末尾の`/`のある現在地に`is-current`と`aria-current`が付く）だけ
+- [x] W5-3 【エージェント】`.tgz`を別の新しいSvelteKitプロジェクトに入れ、0.1.0のREADMEのコードを書き換えずに、型検査とビルドが通る
   - 推奨: Sonnet・high以上
   - 依存: T5-3, W5-1
-- [ ] W5-4 【エージェント】足した検査が、わざと入れた間違い（HTMLの違い、`aria-describedby`の指す先の違い、`<style>`、配布物の外への参照）をそれぞれ見つける
+  - 実施: Sonnet・high
+  - 結果: 新しいプロジェクト（SvelteKit 3.7.0、Svelte 5.63.1、TypeScript 6.0.3）で、READMEのコード（Carbonの読み込みを含む）をそのまま置き、型検査とビルドが通った。間違った値は型エラーになり、`skipLibCheck: false`でも通る
+- [x] W5-4 【エージェント】足した検査が、わざと入れた間違い（HTMLの違い、`aria-describedby`の指す先の違い、`<style>`、配布物の外への参照）をそれぞれ見つける
   - 推奨: Sonnet・medium以上
   - 依存: T5-5, T5-6, W5-1
+  - 実施: Sonnet・high
+  - 結果: 写しに間違いを入れ、4つとも失敗することを確かめた。HTMLの違い（`Frame`のクラス）は見本の比較、`aria-describedby`の指す先は見本の比較とS01a、`<style>`は`check:styles`、配布物の外への参照は`check:package`
 - [ ] W5-5 【ユーザー】`dev`をpushして、WindowsとUbuntuのCIが両方とも通ることを確認する
   - 依存: W5-1
 
