@@ -13,7 +13,7 @@ const manifest = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8')) as
 };
 
 /** `'use client'`を付けるファイル（dist/ からの場所）。 */
-const client_files: readonly string[] = [];
+const client_files: readonly string[] = ['react/Outline.js', 'react/OutlineSection.js'];
 const problems: string[] = [];
 
 for (const framework of frameworks) if (!manifest.exports[`./${framework}`]) problems.push(`package.json 公開口がありません：./${framework}`);

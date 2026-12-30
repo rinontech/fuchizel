@@ -13,6 +13,7 @@
 		"comment": "c"
 	},
 	"errors": {
-		"outline_depth": "OutlineSection: 階層は3段までです。4段目が要るときは、節を分けてください。"
+		"outline_depth": "OutlineSection: 階層は3段までです。4段目が要るときは、節を分けてください。",
+		"outline_missing": "OutlineSection: Outlineの中で使ってください。"
 	}
 }
