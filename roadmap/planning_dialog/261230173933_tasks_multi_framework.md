@@ -143,7 +143,7 @@ Phaseの推奨: Opus・high以上
 
 ## Phase 6: React
 Phaseの推奨: Sonnet・high以上
-引き継ぎ: 14種の部品はそろった。次はT6-4（推奨はSonnet・high以上）。検査用のページを作ったら、`sample_frameworks`をなくして`frameworks`に戻す。手元の検査はPowerShellで`PLAYWRIGHT_CHANNEL=msedge`を指定し、4173〜4176番を空けて実行する。期待するHTMLを取り直すときは、`src/svelte`を`v0.1.0`に差し替えた写しで`tests/samples.spec.ts`を`--update-snapshots`付きで実行する
+引き継ぎ: T6-1〜T6-5は完了。次はW6-1（walk）。W6-3とW6-4で`docs/usage/react.md`の手順を実物で確かめる。手元の検査はPowerShellで`PLAYWRIGHT_CHANNEL=msedge`を指定し、4173〜4176番を空けて実行する。期待するHTMLを取り直すときは、`src/svelte`を`v0.1.0`に差し替えた写しで`tests/samples.spec.ts`を`--update-snapshots`付きで実行する
 - [x] T6-1 【エージェント】Reactの依存、型検査の設定、配布物の変換、公開口`/react`を足し、一覧に加える。`Frame`と`TitleBlock`を作って、変換から型の読み込みまでを通す
   - 依存: T5-6
   - 実施: Sonnet・high
@@ -158,11 +158,13 @@ Phaseの推奨: Sonnet・high以上
   - 画面: S01, S01a
   - 実施: Opus・high
   - メモ: `OutlineSection`を`Outline`の外で使ったときのエラー文を、`core.json`に足した（`outline_missing`）
-- [ ] T6-4 【エージェント】Reactの検査用のページを作り、HTMLの比較、表示、axe、キーボード、S01aの動き、サーバーとブラウザーの食い違いを検査する
+- [x] T6-4 【エージェント】Reactの検査用のページを作り、HTMLの比較、表示、axe、キーボード、S01aの動き、サーバーとブラウザーの食い違いを検査する
   - 依存: T5-5, T6-3
   - 画面: S01, S01a
-- [ ] T6-5 【エージェント】`docs/usage/react.md`を書く（入れ方、読み込み、`TextInput`の値、セルの差し替え、Next.jsでの使い方）
+  - 実施: Sonnet・high
+- [x] T6-5 【エージェント】`docs/usage/react.md`を書く（入れ方、読み込み、`TextInput`の値、セルの差し替え、Next.jsでの使い方）
   - 依存: T6-4
+  - 実施: Sonnet・high
 
 ## Phase 7: Vue
 Phaseの推奨: Sonnet・high以上
