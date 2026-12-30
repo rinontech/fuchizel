@@ -96,7 +96,7 @@ Phase 1〜4は0.1.0で完了した分で、番号を続けるために残して�
   - 依存: T5-5, T5-6, W5-1
   - 実施: Sonnet・high
   - 結果: 写しに間違いを入れ、4つとも失敗することを確かめた。HTMLの違い（`Frame`のクラス）は見本の比較、`aria-describedby`の指す先は見本の比較とS01a、`<style>`は`check:styles`、配布物の外への参照は`check:package`
-- [ ] W5-5 【ユーザー】`dev`をpushして、WindowsとUbuntuのCIが両方とも通ることを確認する
+- [x] W5-5 【ユーザー】`dev`をpushして、WindowsとUbuntuのCIが両方とも通ることを確認する
   - 依存: W5-1
 
 ## Phase 6: React
