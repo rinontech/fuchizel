@@ -1,3 +1,15 @@
+export { default as AppIcon } from './AppIcon.vue';
+export { default as Button } from './Button.vue';
+export { default as CaptionPanel } from './CaptionPanel.vue';
+export { default as CodeBlock } from './CodeBlock.vue';
+export { default as DataTable } from './DataTable.vue';
+export { default as Figure } from './Figure.vue';
 export { default as Frame } from './Frame.vue';
+export { default as Header } from './Header.vue';
+export { default as Notice } from './Notice.vue';
+export { default as Outline } from './Outline.vue';
+export { default as OutlineSection } from './OutlineSection.vue';
+export { default as TextInput } from './TextInput.vue';
 export { default as TitleBlock } from './TitleBlock.vue';
+export { default as TreeNav } from './TreeNav.vue';
 export type { CodePart, CodeTokenKind, Column, FigureColor, NavItem, NoticeKind, TreeItem } from '../core/types.js';

@@ -2,7 +2,7 @@
   "extends": "$app/tsconfig",
   "include": ["src", "tests", "scripts", "*.ts"],
   // JSXや`.vue`を使うフォルダーは、それぞれの設定で調べる
-  "exclude": ["src/react", "src/vue", "tests/samples/react"],
+  "exclude": ["src/react", "src/vue", "tests/samples/react", "tests/samples/vue"],
   "contentMappers": [{ "package": "@sveltejs/ts-content-mapper" }],
   "compilerOptions": { "strict": true, "noUncheckedIndexedAccess": true }
 }

@@ -168,23 +168,29 @@ Phaseの推奨: Sonnet・high以上
 
 ## Phase 7: Vue
 Phaseの推奨: Sonnet・high以上
-引き継ぎ: 次はT7-2。部品のpropsの型は`src/vue/props.ts`に書いて公開する（`.vue`の中に書くと型定義を出力できない）。`@vitejs/plugin-vue`を使うT7-4では、`script.fs`に`fileExists`と`readFile`を渡す（TypeScript 7では、渡さないとpropsの型を読めずに失敗する）
+引き継ぎ: T7-5まで完了。次はW7-1〜W7-3の検証（W7-4はユーザー）。手元の検査はPowerShellで`PLAYWRIGHT_CHANNEL=msedge`を指定し、4173〜4176番を空けて実行する。部品のpropsの型は`src/vue/props.ts`に書く
 - [x] T7-1 【エージェント】Vueの依存、型検査の設定、配布物の変換、公開口`/vue`を足し、一覧に加える。`Frame`と`TitleBlock`を作って、変換から型の読み込みまでを通す
   - 推奨: Opus・high以上
   - 依存: T5-6
   - 実施: Opus・high
   - メモ: 見本の検査は、T7-4でページを作るまで、ページのあるものだけの一覧（`sample_frameworks`）に分けた
-- [ ] T7-2 【エージェント】状態を持たない部品を作る（`Button`、`Header`、`TreeNav`、`DataTable`、`Notice`、`CodeBlock`、`Figure`、`AppIcon`）。`DataTable`のセルで、行の型が推論されるようにする
+- [x] T7-2 【エージェント】状態を持たない部品を作る（`Button`、`Header`、`TreeNav`、`DataTable`、`Notice`、`CodeBlock`、`Figure`、`AppIcon`）。`DataTable`のセルで、行の型が推論されるようにする
   - 依存: T7-1
   - 画面: S01
-- [ ] T7-3 【エージェント】`TextInput`（`v-model`）、`Outline`、`OutlineSection`、`CaptionPanel`を作る
+  - 実施: Sonnet・high
+- [x] T7-3 【エージェント】`TextInput`（`v-model`）、`Outline`、`OutlineSection`、`CaptionPanel`を作る
   - 依存: T7-2
   - 画面: S01, S01a
-- [ ] T7-4 【エージェント】Vueの検査用のページを作り、HTMLの比較、表示、axe、キーボード、S01aの動き、サーバーとブラウザーの食い違いを検査する
+  - 実施: Sonnet・high
+  - メモ: Vueの`autocomplete`の型は`Omit`できないほど大きいので、`TextInput`では文字列にした
+- [x] T7-4 【エージェント】Vueの検査用のページを作り、HTMLの比較、表示、axe、キーボード、S01aの動き、サーバーとブラウザーの食い違いを検査する
   - 依存: T5-5, T7-3
   - 画面: S01, S01a
-- [ ] T7-5 【エージェント】`docs/usage/vue.md`を書く（入れ方、読み込み、`v-model`、セルの差し替え）
+  - 実施: Sonnet・high
+  - メモ: 検査用のページは`src/vue/`を読む。`dist/vue/`でも同じ検査が通ることは、手元で読み込み先を一時的に差し替えて確かめた
+- [x] T7-5 【エージェント】`docs/usage/vue.md`を書く（入れ方、読み込み、`v-model`、セルの差し替え）
   - 依存: T7-4
+  - 実施: Sonnet・high
 
 ## Phase 8: Astro
 Phaseの推奨: Sonnet・high以上

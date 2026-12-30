@@ -2,7 +2,7 @@ import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
 import { samples_url } from '../playwright.config.js';
-import { sample_frameworks } from '../scripts/frameworks.js';
+import { frameworks } from '../scripts/frameworks.js';
 import type { Framework } from '../scripts/frameworks.js';
 import { normalize } from './samples/normalize.js';
 import { pages } from './samples/samples.js';
@@ -15,7 +15,7 @@ test.describe.configure({ mode: 'parallel' });
 const stops = 'a[href], button:enabled, input, .fz-scroll, .fz-code';
 
 /** サーバーで書き出したHTMLを、ブラウザーで引き継ぐページ。 */
-const hydrated: readonly Framework[] = ['react'];
+const hydrated: readonly Framework[] = ['react', 'vue'];
 
 /** ページを開く。引き継ぐページは、終わるまで待つ（食い違いの警告は、引き継ぎの途中で出る）。 */
 async function open(page: Page, framework: Framework, path: string): Promise<void> {
@@ -23,7 +23,7 @@ async function open(page: Page, framework: Framework, path: string): Promise<voi
 	if (hydrated.includes(framework)) await expect(page.locator('html')).toHaveAttribute('data-hydrated', 'true');
 }
 
-for (const framework of sample_frameworks) {
+for (const framework of frameworks) {
 	test.describe(framework, () => {
 		for (const page_name of Object.keys(pages) as PageName[]) {
 			const path = `/${framework}/${page_name}.html`;

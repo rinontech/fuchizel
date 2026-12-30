@@ -14,7 +14,10 @@ const checks: Record<Framework, () => Promise<void>> = {
 		await run_quietly(['tsc', '-p', 'tests/samples/react']);
 	},
 	// `.vue`を読む道具は、`--runExternalCode`を付けたときだけ動く
-	vue: () => run_quietly(['tsc', '-p', 'src/vue', '--runExternalCode', '--noEmit'])
+	async vue() {
+		await run_quietly(['tsc', '-p', 'src/vue', '--runExternalCode', '--noEmit']);
+		await run_quietly(['tsc', '-p', 'tests/samples/vue', '--runExternalCode']);
+	}
 };
 
 await all_or_exit([run_quietly(['tsc', '-p', 'src/core', '--noEmit']), ...frameworks.map((framework) => checks[framework]())]);

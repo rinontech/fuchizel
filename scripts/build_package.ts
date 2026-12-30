@@ -1,12 +1,13 @@
 // dist/ を作り直し、publint で配布物を確かめる。シェルの命令に頼らないので、どのOSでも同じに動く。
 import { spawnSync } from 'node:child_process';
-import { cpSync, existsSync, globSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, globSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { transformWithOxc } from 'vite';
 import { compileScript, parse } from 'vue/compiler-sfc';
 import { frameworks } from './frameworks.js';
 import type { Framework } from './frameworks.js';
+import { vue_fs } from './vue_fs.js';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const dist = join(root, 'dist');
@@ -61,13 +62,11 @@ const builders: Record<Framework, () => void | Promise<void>> = {
 	// `tsc`は、`.vue`からは型定義だけを出す。JavaScriptは、Vueのコンパイラーで1ファイルずつ作る
 	async vue() {
 		const folder = emit('vue', '--runExternalCode');
-		// propsの型を別のファイルから読むために要る。TypeScript 7は、コンパイラーが使う読み込みの機能を持たない
-		const fs = { fileExists: existsSync, readFile: (path: string) => readFileSync(path, 'utf8') };
 		for (const file of globSync('*.vue', { cwd: join(root, 'src/vue') })) {
 			const filename = join(root, 'src/vue', file);
 			const { descriptor, errors } = parse(readFileSync(filename, 'utf8'), { filename });
 			if (errors[0]) throw errors[0];
-			const { content } = compileScript(descriptor, { id: file, inlineTemplate: true, isProd: true, fs });
+			const { content } = compileScript(descriptor, { id: file, inlineTemplate: true, isProd: true, fs: vue_fs });
 			const { code } = await transformWithOxc(content, `${filename}.ts`, { target: 'es2022', sourcemap: false });
 			const name = file.replace(/\.vue$/, '');
 			writeFileSync(join(folder, `${name}.js`), code);
