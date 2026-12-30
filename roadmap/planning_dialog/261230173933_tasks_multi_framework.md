@@ -168,9 +168,12 @@ Phaseの推奨: Sonnet・high以上
 
 ## Phase 7: Vue
 Phaseの推奨: Sonnet・high以上
-- [ ] T7-1 【エージェント】Vueの依存、型検査の設定、配布物の変換、公開口`/vue`を足し、一覧に加える。`Frame`と`TitleBlock`を作って、変換から型の読み込みまでを通す
+引き継ぎ: 次はT7-2。部品のpropsの型は`src/vue/props.ts`に書いて公開する（`.vue`の中に書くと型定義を出力できない）。`@vitejs/plugin-vue`を使うT7-4では、`script.fs`に`fileExists`と`readFile`を渡す（TypeScript 7では、渡さないとpropsの型を読めずに失敗する）
+- [x] T7-1 【エージェント】Vueの依存、型検査の設定、配布物の変換、公開口`/vue`を足し、一覧に加える。`Frame`と`TitleBlock`を作って、変換から型の読み込みまでを通す
   - 推奨: Opus・high以上
   - 依存: T5-6
+  - 実施: Opus・high
+  - メモ: 見本の検査は、T7-4でページを作るまで、ページのあるものだけの一覧（`sample_frameworks`）に分けた
 - [ ] T7-2 【エージェント】状態を持たない部品を作る（`Button`、`Header`、`TreeNav`、`DataTable`、`Notice`、`CodeBlock`、`Figure`、`AppIcon`）。`DataTable`のセルで、行の型が推論されるようにする
   - 依存: T7-1
   - 画面: S01

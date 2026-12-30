@@ -1,8 +1,10 @@
 // dist/ を作り直し、publint で配布物を確かめる。シェルの命令に頼らないので、どのOSでも同じに動く。
 import { spawnSync } from 'node:child_process';
-import { cpSync, globSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, globSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { transformWithOxc } from 'vite';
+import { compileScript, parse } from 'vue/compiler-sfc';
 import { frameworks } from './frameworks.js';
 import type { Framework } from './frameworks.js';
 
@@ -37,19 +39,45 @@ function build_core(): void {
 	point_to_core(join(dist, 'core'));
 }
 
-const builders: Record<Framework, () => void> = {
+/** `tsc`で変換する。`src/core/`の分も一緒に書き出されるので、一時的な置き場に出して、部品の分だけを写す。 */
+function emit(framework: Framework, ...options: string[]): string {
+	const emitted = join(root, 'node_modules/.cache/fuchizel');
+	const folder = join(dist, framework);
+	rmSync(emitted, { recursive: true, force: true });
+	run('tsc', '-p', `src/${framework}`, ...options);
+	cpSync(join(emitted, framework), folder, { recursive: true });
+	return folder;
+}
+
+const builders: Record<Framework, () => void | Promise<void>> = {
 	svelte() {
 		run('svelte-package', '-i', 'src/svelte', '-o', 'dist/svelte');
 		point_to_core(join(dist, 'svelte'));
 	},
 	// `'use client'`をファイルごとに保てるように、まとめずに1ファイルずつ変換する
 	react() {
-		// `src/core/`の分も一緒に書き出されるので、一時的な置き場に出して、部品の分だけを写す
-		const emitted = join(root, 'node_modules/.cache/fuchizel');
-		rmSync(emitted, { recursive: true, force: true });
-		run('tsc', '-p', 'src/react');
-		cpSync(join(emitted, 'react'), join(dist, 'react'), { recursive: true });
-		point_to_core(join(dist, 'react'));
+		point_to_core(emit('react'));
+	},
+	// `tsc`は、`.vue`からは型定義だけを出す。JavaScriptは、Vueのコンパイラーで1ファイルずつ作る
+	async vue() {
+		const folder = emit('vue', '--runExternalCode');
+		// propsの型を別のファイルから読むために要る。TypeScript 7は、コンパイラーが使う読み込みの機能を持たない
+		const fs = { fileExists: existsSync, readFile: (path: string) => readFileSync(path, 'utf8') };
+		for (const file of globSync('*.vue', { cwd: join(root, 'src/vue') })) {
+			const filename = join(root, 'src/vue', file);
+			const { descriptor, errors } = parse(readFileSync(filename, 'utf8'), { filename });
+			if (errors[0]) throw errors[0];
+			const { content } = compileScript(descriptor, { id: file, inlineTemplate: true, isProd: true, fs });
+			const { code } = await transformWithOxc(content, `${filename}.ts`, { target: 'es2022', sourcemap: false });
+			const name = file.replace(/\.vue$/, '');
+			writeFileSync(join(folder, `${name}.js`), code);
+			renameSync(join(folder, `${name}.d.vue.ts`), join(folder, `${name}.d.ts`));
+		}
+		for (const file of globSync('*.{js,ts}', { cwd: folder })) {
+			const path = join(folder, file);
+			writeFileSync(path, readFileSync(path, 'utf8').replace(/(from\s+['"]\.\/\w+)\.vue(['"])/g, '$1.js$2'));
+		}
+		point_to_core(folder);
 	}
 };
 
@@ -57,5 +85,5 @@ rmSync(dist, { recursive: true, force: true });
 cpSync(join(root, 'src/css'), join(dist, 'css'), { recursive: true });
 build_core();
 // svelte-packageは、公開口のファイルがそろっていないと警告するので、Svelteを最後に作る
-for (const framework of frameworks.toReversed()) builders[framework]();
+for (const framework of frameworks.toReversed()) await builders[framework]();
 run('publint', '--strict');

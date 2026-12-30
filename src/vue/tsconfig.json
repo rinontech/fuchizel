@@ -1,0 +1,19 @@
+{
+  "include": ["*.ts", "*.vue"],
+  "contentMappers": [{ "package": "@vue/content-mapper" }],
+  "compilerOptions": {
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "verbatimModuleSyntax": true,
+    "isolatedModules": true,
+    "target": "es2022",
+    "lib": ["es2022", "dom"],
+    "types": [],
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "resolveJsonModule": true,
+    "declaration": true,
+    "rootDir": "..",
+    "outDir": "../../node_modules/.cache/fuchizel"
+  }
+}
