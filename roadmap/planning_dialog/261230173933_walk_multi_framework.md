@@ -153,7 +153,7 @@ Phase 1〜4は0.1.0で完了した分で、番号を続けるために残して�
   - 依存: T8-4, W8-1
   - 実施: Sonnet・high
   - メモ: `create astro`のminimalのひな形に、TypeScript 6.0.3、`@astrojs/check` 0.9.12、Astro 7.5.5で確認。文書のコード7個をそのまま置き、`astro check`は0件、ビルドは6ページで、JavaScriptのファイルはない。`.tgz`はローカルの0.1.0の版番号のもの
-- [ ] W8-4 【ユーザー】モックと、`bun run preview:samples`のAstroのページを並べて、幅1280pxと320px、明暗で見た目を確認する
+- [x] W8-4 【ユーザー】モックと、`bun run preview:samples`のAstroのページを並べて、幅1280pxと320px、明暗で見た目を確認する
   - 依存: W8-1
   - 画面: S01
 
