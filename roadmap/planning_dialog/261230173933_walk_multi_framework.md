@@ -140,14 +140,19 @@ Phase 1〜4は0.1.0で完了した分で、番号を続けるために残して�
   - 画面: S01, S01a
 
 ## Phase 8: Astro
-- [ ] W8-1 【エージェント】`bun run check`が通る
+- [x] W8-1 【エージェント】`bun run check`が通る
   - 推奨: Sonnet・low以上
   - 依存: T8-3
-- [ ] W8-2 【エージェント】Astroのページが、S01のモックと構造で一致する（要素の有無と順序、対応する部品）
+  - 実施: Sonnet・high
+- [x] W8-2 【エージェント】Astroのページが、S01のモックと構造で一致する（要素の有無と順序、対応する部品）
   - 依存: W8-1
   - 画面: S01
-- [ ] W8-3 【エージェント】`.tgz`を、Astro（TypeScript 6、`@astrojs/check`）の新しいプロジェクトに入れ、`docs/usage/astro.md`の手順どおりに型検査とビルドが通る。ほかのフレームワークは入れない
+  - 実施: Sonnet・high
+  - メモ: 並べ方だけの`div`を除き、S01の全12節が一致。違いは、`error`に`id`が必須なので入力欄に付く`id="minutes"`だけ。見本のページに、S01の題と明暗の切り替えボタンはない
+- [x] W8-3 【エージェント】`.tgz`を、Astro（TypeScript 6、`@astrojs/check`）の新しいプロジェクトに入れ、`docs/usage/astro.md`の手順どおりに型検査とビルドが通る。ほかのフレームワークは入れない
   - 依存: T8-4, W8-1
+  - 実施: Sonnet・high
+  - メモ: `create astro`のminimalのひな形に、TypeScript 6.0.3、`@astrojs/check` 0.9.12、Astro 7.5.5で確認。文書のコード7個をそのまま置き、`astro check`は0件、ビルドは6ページで、JavaScriptのファイルはない。`.tgz`はローカルの0.1.0の版番号のもの
 - [ ] W8-4 【ユーザー】モックと、`bun run preview:samples`のAstroのページを並べて、幅1280pxと320px、明暗で見た目を確認する
   - 依存: W8-1
   - 画面: S01

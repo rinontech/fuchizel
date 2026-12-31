@@ -194,7 +194,7 @@ Phaseの推奨: Sonnet・high以上
 
 ## Phase 8: Astro
 Phaseの推奨: Sonnet・high以上
-引き継ぎ: T8-1〜T8-4は完了し、手元の`bun run check`も通った。次はW8-1。手元の検査はPowerShellで`PLAYWRIGHT_CHANNEL=msedge`を指定し、4173〜4176番を空けて実行する
+引き継ぎ: W8-3まで通過した。次はW8-4（ユーザーの目視）で、通ればPhase 9のT9-1。手元の検査はPowerShellで`PLAYWRIGHT_CHANNEL=msedge`を指定し、4173〜4176番を空けて実行する
 - [x] T8-1 【エージェント】Astroの依存、型検査の設定、配布物への写し、公開口`/astro`を足し、一覧に加える。`Frame`と`TitleBlock`を作って、写しから型の読み込みまでを通す
   - 依存: T5-6
   - 実施: Sonnet・high
