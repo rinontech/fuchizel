@@ -1,0 +1,51 @@
+---
+import * as components from '../../../src/astro/index.js';
+import type { Content, Row } from '../samples.js';
+import type { Column } from '../../../src/astro/index.js';
+
+interface Props {
+	content: readonly Content[];
+	/** いまの階層。根は0。Astroの部品は親から深さを受け取らないので、描く側で数える。 */
+	level?: number;
+	/** 外側の`Outline`の`firstHeading`。 */
+	first_heading?: 1 | 2 | 3 | 4;
+}
+
+const { content, level = 0, first_heading } = Astro.props;
+
+// 部品とpropsの組み合わせは、samples.tsの型で確かめてある
+const by_name = components as unknown as Record<string, (props: Record<string, unknown>) => any>;
+const { DataTable, Outline, OutlineSection } = by_name as Record<'DataTable' | 'Outline' | 'OutlineSection', (props: Record<string, unknown>) => any>;
+---
+
+{content.map((node) => {
+	if (typeof node === 'string') return node;
+	if ('tag' in node) {
+		const Tag = node.tag;
+		return <Tag {...node.attributes}><Astro.self content={node.children ?? []} level={level} first_heading={first_heading} /></Tag>;
+	}
+	const children = node.children ?? [];
+	if (node.component === 'DataTable') {
+		const { rowKey, cell: replace, ...props } = node.props;
+		const key = (row: Row) => row[rowKey]!;
+		return replace ? (
+			<DataTable {...props} rowKey={key}>{(row: Row, column: Column<Row>) => <Astro.self content={[replace(row, column)]} />}</DataTable>
+		) : (
+			<DataTable {...props} rowKey={key} />
+		);
+	}
+	if (node.component === 'Outline') {
+		const { firstHeading, ...props } = node.props;
+		return <Outline {...props}><Astro.self content={children} level={0} first_heading={firstHeading} /></Outline>;
+	}
+	if (node.component === 'OutlineSection') {
+		return (
+			<OutlineSection {...node.props} level={level + 1} firstHeading={first_heading}>
+				<Astro.self content={children} level={level + 1} first_heading={first_heading} />
+			</OutlineSection>
+		);
+	}
+	const Named = by_name[node.component]!;
+	// 中身がないときは、空のスロットも渡さない
+	return node.children ? <Named {...node.props}><Astro.self content={children} level={level} first_heading={first_heading} /></Named> : <Named {...node.props} />;
+})}

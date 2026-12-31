@@ -1,0 +1,25 @@
+---
+import { is_same_page } from '../core/current_page.js';
+import type { TreeItem } from '../core/types.js';
+
+/** `TreeNav`の中の1段。公開しない。 */
+interface Props {
+	nodes: readonly TreeItem[];
+	current?: string;
+	root?: boolean;
+}
+
+const { nodes, current, root = false } = Astro.props;
+---
+
+<ul class:list={[root && 'fz-tree']}>
+	{nodes.map((node) => {
+		const here = is_same_page(node.href, current);
+		return (
+			<li>
+				<a href={node.href} class:list={[here && 'is-current']} aria-current={here ? 'page' : undefined}>{node.label}</a>
+				{node.children?.length ? <Astro.self nodes={node.children} current={current} /> : null}
+			</li>
+		);
+	})}
+</ul>

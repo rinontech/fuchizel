@@ -1,0 +1,16 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+
+interface Props extends Omit<HTMLAttributes<'div'>, 'children'> {
+	/** 欄に入れる短い情報。2〜4個。 */
+	items: readonly string[];
+	/** 面の下端いっぱいに広げる。 */
+	full?: boolean;
+}
+
+const { items, full = false, class: extra, ...rest } = Astro.props;
+---
+
+<div {...rest} class:list={['fz-title-block', full && 'is-full', extra]}>
+	{items.map((item) => <span>{item}</span>)}
+</div>

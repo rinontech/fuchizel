@@ -15,8 +15,12 @@ const output = join(root, 'node_modules/.vite/samples');
 const commands: Record<Framework, string[]> = {
 	svelte: ['vite', 'build', '--config', 'tests/samples/svelte/vite.config.ts'],
 	react: ['vite', 'build', '--config', 'tests/samples/react/vite.config.ts'],
-	vue: ['vite', 'build', '--config', 'tests/samples/vue/vite.config.ts']
+	vue: ['vite', 'build', '--config', 'tests/samples/vue/vite.config.ts'],
+	astro: ['astro', 'build', '--root', 'tests/samples/astro']
 };
+
+// Astroは、何もしないとビルドのたびに利用状況を送る
+process.env.ASTRO_TELEMETRY_DISABLED = '1';
 
 rmSync(output, { recursive: true, force: true });
 mkdirSync(output, { recursive: true });

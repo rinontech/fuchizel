@@ -1,0 +1,23 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import { current_state } from '../core/current_page.js';
+import type { NavItem } from '../core/types.js';
+
+interface Props extends Omit<HTMLAttributes<'nav'>, 'children'> {
+	brand: string;
+	/** 5つまで。 */
+	items: readonly NavItem[];
+	/** 現在のパス。Astroでは `Astro.url.pathname` を渡す。 */
+	current?: string;
+}
+
+const { brand, items, current, class: extra, ...rest } = Astro.props;
+---
+
+<nav {...rest} class:list={['fz-header', extra]}>
+	<strong>{brand}</strong>
+	{items.map((item) => {
+		const state = current_state(item.href, current);
+		return <a href={item.href} class:list={[state && 'is-current']} aria-current={state}>{item.label}</a>;
+	})}
+</nav>

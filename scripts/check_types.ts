@@ -9,6 +9,10 @@ const checks: Record<Framework, () => Promise<void>> = {
 		await run_quietly(['svelte-kit', 'sync']);
 		await run_quietly(['svelte-check', '--tsconfig', './tsconfig.json', '--fail-on-warnings']);
 	},
+	async astro() {
+		await run_quietly(['tsc', '-p', 'src/astro', '--runExternalCode']);
+		await run_quietly(['tsc', '-p', 'tests/samples/astro', '--runExternalCode']);
+	},
 	async react() {
 		await run_quietly(['tsc', '-p', 'src/react', '--noEmit']);
 		await run_quietly(['tsc', '-p', 'tests/samples/react']);

@@ -1,0 +1,24 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import core from '../core/core.json' with { type: 'json' };
+import { outline_level } from '../core/outline.js';
+
+interface Props extends Omit<HTMLAttributes<'div'>, 'title'> {
+	title: string;
+	/** 階層の深さ。親からは伝わらないので、必ず渡す。 */
+	level: 1 | 2 | 3;
+	/** 階層1に使う見出し要素。変えるときは、同じ`Outline`の中のすべての節に同じ値を渡す。 */
+	firstHeading?: 1 | 2 | 3 | 4;
+}
+
+const { title, level, firstHeading = 1, class: extra, ...rest } = Astro.props;
+if (level === undefined) throw new Error(core.errors.outline_level_missing);
+const { heading, heading_class, section_class } = outline_level(level, firstHeading);
+// 1〜4から始まって3段までなので、h6を超えない
+const Heading = `h${heading}` as 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6';
+---
+
+<div {...rest} class:list={[section_class, extra]}>
+	<Heading class={heading_class}>{title}</Heading>
+	<slot />
+</div>

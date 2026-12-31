@@ -1,9 +1,12 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
+import { globSync, readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import { samples_url } from '../playwright.config.js';
 import { frameworks } from '../scripts/frameworks.js';
 import type { Framework } from '../scripts/frameworks.js';
+import core from '../src/core/core.json' with { type: 'json' };
 import { normalize } from './samples/normalize.js';
 import { pages } from './samples/samples.js';
 import type { PageName } from './samples/samples.js';
@@ -16,6 +19,9 @@ const stops = 'a[href], button:enabled, input, .fz-scroll, .fz-code';
 
 /** サーバーで書き出したHTMLを、ブラウザーで引き継ぐページ。 */
 const hydrated: readonly Framework[] = ['react', 'vue'];
+
+/** ブラウザーでJavaScriptを動かさないページ。説明文のIDを自動で作れず、入力に応じた動きもない。 */
+const static_only: readonly Framework[] = ['astro'];
 
 /** ページを開く。引き継ぐページは、終わるまで待つ（食い違いの警告は、引き継ぎの途中で出る）。 */
 async function open(page: Page, framework: Framework, path: string): Promise<void> {
@@ -36,7 +42,8 @@ for (const framework of frameworks) {
 				page.on('pageerror', (error) => problems.push(error.message));
 				await open(page, framework, path);
 				const samples = await page.locator('[data-sample]').evaluateAll(normalize);
-				expect(samples.map(({ name }) => name)).toEqual(pages[page_name].flatMap((section) => section.samples.map(({ name }) => name)));
+				const drawn = pages[page_name].flatMap((section) => section.samples).filter((sample) => !(sample.generated_id && static_only.includes(framework)));
+				expect(samples.map(({ name }) => name)).toEqual(drawn.map(({ name }) => name));
 				for (const { name, html } of samples) expect.soft(html).toMatchSnapshot([`${name}.txt`]);
 				expect(problems).toEqual([]);
 			});
@@ -69,15 +76,37 @@ for (const framework of frameworks) {
 			});
 		}
 
-		test('入力を直すとエラーが消える（S01a）', async ({ page }) => {
-			await open(page, framework, `/${framework}/index.html`);
-			const input = page.getByLabel('長さ（分）');
-			await expect(input).toHaveAttribute('aria-invalid', 'true');
-			await expect(input).toHaveAccessibleDescription('数字で入力してください。例：20');
-			await input.fill('20');
-			await expect(input).not.toHaveAttribute('aria-invalid');
-			await expect(input).not.toHaveAttribute('aria-describedby');
-			await expect(page.getByText('数字で入力してください')).toHaveCount(0);
-		});
+		if (!static_only.includes(framework)) {
+			test('入力を直すとエラーが消える（S01a）', async ({ page }) => {
+				await open(page, framework, `/${framework}/index.html`);
+				const input = page.getByLabel('長さ（分）');
+				await expect(input).toHaveAttribute('aria-invalid', 'true');
+				await expect(input).toHaveAccessibleDescription('数字で入力してください。例：20');
+				await input.fill('20');
+				await expect(input).not.toHaveAttribute('aria-invalid');
+				await expect(input).not.toHaveAttribute('aria-describedby');
+				await expect(page.getByText('数字で入力してください')).toHaveCount(0);
+			});
+		}
 	});
 }
+
+test.describe('astroだけの検査', () => {
+	test('書き出したものに、JavaScriptがない', () => {
+		const output = fileURLToPath(new URL('../node_modules/.vite/samples/astro/', import.meta.url));
+		expect(globSync('**/*.{js,mjs,cjs}', { cwd: output })).toEqual([]);
+		const documents = globSync('**/*.html', { cwd: output });
+		expect(documents.length).toBeGreaterThan(0);
+		for (const name of documents) expect(readFileSync(`${output}${name}`, 'utf8')).not.toContain('<script');
+	});
+
+	test('間違った使い方はエラーになり、範囲の印はclassを付けた要素に付く', async ({ request }) => {
+		const response = await request.get('/astro/checks.json');
+		expect(await response.json()).toEqual({
+			level_missing: core.errors.outline_level_missing,
+			level_4: core.errors.outline_depth,
+			error_without_id: core.errors.text_input_id,
+			marks: [true, true, true, true]
+		});
+	});
+});

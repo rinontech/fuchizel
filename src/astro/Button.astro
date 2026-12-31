@@ -1,0 +1,18 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+
+interface Common {
+	/** 主な操作。1画面に1つを目安にする。 */
+	primary?: boolean;
+}
+/** `href`を渡すと、リンク（`<a>`）になる。 */
+type Props = Common & ((HTMLAttributes<'button'> & { href?: undefined }) | (HTMLAttributes<'a'> & { href: string }));
+
+const { primary = false, class: extra, ...rest } = Astro.props;
+---
+
+{rest.href !== undefined ? (
+	<a {...rest} class:list={['fz-button', primary && 'is-primary', extra]}><slot /></a>
+) : (
+	<button {...{ type: 'button', ...rest }} class:list={['fz-button', primary && 'is-primary', extra]}><slot /></button>
+)}

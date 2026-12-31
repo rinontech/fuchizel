@@ -1,0 +1,30 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import Outline from './Outline.astro';
+import OutlineSection from './OutlineSection.astro';
+import TitleBlock from './TitleBlock.astro';
+
+interface Props extends Omit<HTMLAttributes<'div'>, 'title'> {
+	title: string;
+	/** 原題か英題。 */
+	subtitle?: string;
+	/** 年、種類、長さや寸法。 */
+	details: readonly string[];
+	firstHeading?: 1 | 2 | 3 | 4;
+}
+
+const { title, subtitle, details, firstHeading = 2, class: extra, ...rest } = Astro.props;
+---
+
+<div {...rest} class:list={['fz-frame fz-caption-panel', extra]}>
+	<Outline>
+		<OutlineSection title={title} level={1} firstHeading={firstHeading}>
+			{subtitle ? (
+				<OutlineSection title={subtitle} level={2} firstHeading={firstHeading}><div class="fz-indent"><slot /></div></OutlineSection>
+			) : (
+				<div class="fz-indent"><slot /></div>
+			)}
+		</OutlineSection>
+	</Outline>
+	<TitleBlock items={details} full />
+</div>

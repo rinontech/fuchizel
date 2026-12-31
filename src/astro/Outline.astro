@@ -1,0 +1,12 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+
+/** 見出しの番号は、中の`OutlineSection`の`level`と`firstHeading`で決める。 */
+type Props = HTMLAttributes<'div'>;
+
+const { class: extra, ...rest } = Astro.props;
+---
+
+<div {...rest} class:list={['fz-outline', extra]}>
+	<slot />
+</div>

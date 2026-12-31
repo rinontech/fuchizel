@@ -1,0 +1,19 @@
+---
+import core from '../core/core.json' with { type: 'json' };
+import type { CodePart } from '../core/types.js';
+import { scope_marks } from './scope.ts';
+
+interface Props {
+	/** 文字列、または色分けした部分の並び。 */
+	code: string | readonly CodePart[];
+	/** 読み上げに使う名前。 */
+	label: string;
+	class?: string | null;
+}
+
+const { code, label, class: extra } = Astro.props;
+// 長い行を横に送れるよう、`tabindex="0"`でキーボードでも選べるようにする
+const parts: readonly CodePart[] = typeof code === 'string' ? [code] : code;
+---
+
+<div {...scope_marks(Astro.props)} class:list={['fz-frame', extra]}><pre class="fz-code" role="region" aria-label={label} tabindex="0"><code style="font:inherit">{parts.map((part) => (typeof part === 'string' ? part : <span class={core.code_classes[part[1]]}>{part[0]}</span>))}</code></pre></div>

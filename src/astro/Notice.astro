@@ -1,0 +1,19 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import core from '../core/core.json' with { type: 'json' };
+import type { NoticeKind } from '../core/types.js';
+
+/** 次にすることは、中身に書く。 */
+interface Props extends Omit<HTMLAttributes<'div'>, 'title'> {
+	kind?: NoticeKind;
+	/** 何が起きたか。 */
+	title: string;
+}
+
+const { kind = 'info', title, class: extra, ...rest } = Astro.props;
+---
+
+<div {...{ role: 'status', ...rest }} class:list={['fz-notice', kind !== 'info' && `is-${kind}`, extra]}>
+	<svg viewBox="0 0 48 48" aria-hidden="true"><path d={core.notice_symbols[kind]} fill="none" stroke="currentColor" stroke-width="3" /></svg>
+	<div><strong>{title}</strong>{Astro.slots.has('default') && <><br /><slot /></>}</div>
+</div>

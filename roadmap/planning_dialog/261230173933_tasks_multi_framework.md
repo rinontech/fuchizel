@@ -194,16 +194,25 @@ Phaseの推奨: Sonnet・high以上
 
 ## Phase 8: Astro
 Phaseの推奨: Sonnet・high以上
-- [ ] T8-1 【エージェント】Astroの依存、型検査の設定、配布物への写し、公開口`/astro`を足し、一覧に加える。`Frame`と`TitleBlock`を作って、写しから型の読み込みまでを通す
+引き継ぎ: T8-1〜T8-4は完了し、手元の`bun run check`も通った。次はW8-1。手元の検査はPowerShellで`PLAYWRIGHT_CHANNEL=msedge`を指定し、4173〜4176番を空けて実行する
+- [x] T8-1 【エージェント】Astroの依存、型検査の設定、配布物への写し、公開口`/astro`を足し、一覧に加える。`Frame`と`TitleBlock`を作って、写しから型の読み込みまでを通す
   - 依存: T5-6
-- [ ] T8-2 【エージェント】残りの部品を作る。`OutlineSection`の`level`と、`error`があるときの`TextInput`の`id`を必須にする
+  - 実施: Sonnet・high
+  - メモ: 見本の検査は、T8-3でページを作るまで、ページのあるものだけの一覧（`sample_frameworks`）に分けた。`class:list`は部品に渡すと`class`の文字列になるので、部品は`class`だけを受け取ればよい
+- [x] T8-2 【エージェント】残りの部品を作る。`OutlineSection`の`level`と、`error`があるときの`TextInput`の`id`を必須にする
   - 依存: T8-1
   - 画面: S01
-- [ ] T8-3 【エージェント】Astroの検査用のページを作り、HTMLの比較、表示、axe、キーボード、JavaScriptが出ていないこと、間違った使い方でのエラーを検査する
+  - 実施: Sonnet・high
+  - メモ: エラー文2つ（`outline_level_missing`、`text_input_id`）を`core.json`に足した。テンプレートの`<!-- -->`は使う側のHTMLに出るので、コメントはフロントマターに書く
+- [x] T8-3 【エージェント】Astroの検査用のページを作り、HTMLの比較、表示、axe、キーボード、JavaScriptが出ていないこと、間違った使い方でのエラーを検査する
   - 依存: T5-5, T8-2
   - 画面: S01
-- [ ] T8-4 【エージェント】`docs/usage/astro.md`を書く（入れ方、読み込み、`level`、セルの差し替え、下の階層に置くときの現在地）
+  - 実施: Sonnet・high
+  - メモ: Astroは属性を2回書くと先が残るので、`Notice`の`role`、`Button`と`TextInput`の`type`などは1つにまとめて渡す。`core.json`はまるごとビルドに入るので、疑似ロケールの埋め草の「〜」と`［］`はエラー文に使わない
+- [x] T8-4 【エージェント】`docs/usage/astro.md`を書く（入れ方、読み込み、`level`、セルの差し替え、下の階層に置くときの現在地）
   - 依存: T8-3
+  - 実施: Sonnet・high
+  - メモ: 文書のコードは、`.tgz`を入れた別のプロジェクトで`astro check`（TypeScript 6）とビルドを通した。渡した`class`にページの`<style>`が当たるように、`class`だけを受け取る部品と`TextInput`の外側に範囲の印を付けた（`src/astro/scope.ts`）
 
 ## Phase 9: Hugo
 Phaseの推奨: Sonnet・high以上

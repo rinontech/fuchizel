@@ -14,6 +14,8 @@
 	},
 	"errors": {
 		"outline_depth": "OutlineSection: 階層は3段までです。4段目が要るときは、節を分けてください。",
-		"outline_missing": "OutlineSection: Outlineの中で使ってください。"
+		"outline_missing": "OutlineSection: Outlineの中で使ってください。",
+		"outline_level_missing": "OutlineSection: levelに1、2、3のどれかを渡してください。",
+		"text_input_id": "TextInput: errorを渡すときは、idも渡してください。"
 	}
 }

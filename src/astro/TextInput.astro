@@ -1,0 +1,33 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import core from '../core/core.json' with { type: 'json' };
+import { scope_marks } from './scope.ts';
+
+/** `class`は外側に、ほかの属性は`<input>`に渡す。 */
+type Props = Omit<HTMLAttributes<'input'>, 'value' | 'id'> & {
+	label: string;
+	value?: string;
+} & (
+		| {
+				/** 直し方を書いた1文。渡すとエラーの表示になる。説明文と結び付けるので、`id`も渡す。 */
+				error?: string;
+				id: string;
+		  }
+		| { error?: undefined; id?: string }
+	);
+
+const { label, error, class: extra, ...rest } = Astro.props;
+if (error && !rest.id) throw new Error(core.errors.text_input_id);
+const error_id = `${rest.id}-error`;
+const described_by = [rest['aria-describedby'], error && error_id].filter(Boolean).join(' ') || undefined;
+// Astroは、同じ属性を2回書くと先のほうが残るので、1つにまとめてから渡す
+const input = { type: 'text' as const, ...rest, 'aria-invalid': error ? ('true' as const) : undefined, 'aria-describedby': described_by };
+---
+
+<div {...scope_marks(rest)} class={extra}>
+	<label class="fz-field">
+		{label}
+		<input {...input} class="fz-input" />
+	</label>
+	{error && <p class="fz-field-error" id={error_id}>{error}</p>}
+</div>

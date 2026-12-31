@@ -1,0 +1,19 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import TitleBlock from './TitleBlock.astro';
+
+interface Props extends HTMLAttributes<'div'> {
+	/** 右下の角に付ける表題欄。 */
+	titleBlock?: readonly string[];
+	padded?: boolean;
+	/** ほかの面に重なる面だけに使う。 */
+	shadow?: boolean;
+}
+
+const { titleBlock, padded = false, shadow = false, class: extra, ...rest } = Astro.props;
+---
+
+<div {...rest} class:list={['fz-frame', padded && 'is-padded', shadow && 'fz-shadow', extra]}>
+	<slot />
+	{titleBlock && <TitleBlock items={titleBlock} />}
+</div>

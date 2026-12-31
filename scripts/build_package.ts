@@ -20,7 +20,7 @@ function run(...command: string[]): void {
 
 /** `src/core/`への参照を、配布物の中の場所に向ける。JSONは値に変えてあるので、`.js`を読む。 */
 function point_to_core(folder: string): void {
-	for (const name of globSync('**/*.{js,ts,svelte}', { cwd: folder })) {
+	for (const name of globSync('**/*.{js,ts,svelte,astro}', { cwd: folder })) {
 		const path = join(folder, name);
 		const core = relative(dirname(path), join(dist, 'core')).replaceAll('\\', '/') || '.';
 		const text = readFileSync(path, 'utf8');
@@ -51,6 +51,12 @@ function emit(framework: Framework, ...options: string[]): string {
 }
 
 const builders: Record<Framework, () => void | Promise<void>> = {
+	// `.astro`は使う側でビルドするので、変換せずに写す
+	astro() {
+		const folder = join(dist, 'astro');
+		cpSync(join(root, 'src/astro'), folder, { recursive: true, filter: (source) => !source.endsWith('tsconfig.json') });
+		point_to_core(folder);
+	},
 	svelte() {
 		run('svelte-package', '-i', 'src/svelte', '-o', 'dist/svelte');
 		point_to_core(join(dist, 'svelte'));

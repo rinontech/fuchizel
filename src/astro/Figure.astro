@@ -1,0 +1,20 @@
+---
+import Frame from './Frame.astro';
+import { scope_marks } from './scope.ts';
+
+/** 中身はSVG。`fz-object`、`fz-stroke`、`fz-center`などのクラスで描く。 */
+interface Props {
+	/** 図の内容を言葉で書いたもの。 */
+	label: string;
+	width: number;
+	height: number;
+	titleBlock?: readonly string[];
+	class?: string | null;
+}
+
+const { label, width, height, titleBlock, class: extra } = Astro.props;
+---
+
+<Frame {...scope_marks(Astro.props)} titleBlock={titleBlock} class:list={['fz-figure', extra]}>
+	<svg viewBox={`0 0 ${width} ${height}`} width={width} height={height} role="img" aria-label={label}><slot /></svg>
+</Frame>

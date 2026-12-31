@@ -1,0 +1,50 @@
+---
+import type { Column } from '../core/types.js';
+import { scope_marks } from './scope.ts';
+
+/** セルの中身は、既定のスロットに`(row, column) => …`の関数を1つ書いて差し替える。 */
+interface Props<Row extends object> {
+	/** 表の名前。読み上げに使う。 */
+	label: string;
+	columns: readonly Column<Row>[];
+	rows: readonly Row[];
+	rowKey: (row: Row) => string | number;
+	/** 選択中や現在の行の鍵。 */
+	selected?: string | number;
+	class?: string | null;
+}
+
+// 狭い画面で横に送れるよう、`tabindex="0"`でキーボードでも選べるようにする
+const { label, columns, rows, rowKey, selected, class: extra } = Astro.props;
+const replaced = Astro.slots.has('default');
+
+function is_selected(row: (typeof rows)[number]): boolean {
+	return selected !== undefined && rowKey(row) === selected;
+}
+
+function text(row: (typeof rows)[number], column: (typeof columns)[number]): string {
+	const value = column.value ? column.value(row) : (row as Record<string, unknown>)[column.key];
+	return String(value ?? '');
+}
+---
+
+<div {...scope_marks(Astro.props)} class:list={['fz-scroll', extra]} role="region" aria-label={label} tabindex="0">
+	<table class="fz-table">
+		<thead>
+			<tr>
+				{columns.map((column) => <th scope="col" class:list={[column.numeric && 'is-number']}>{column.label}</th>)}
+			</tr>
+		</thead>
+		<tbody>
+			{rows.map((row) => (
+				<tr class:list={[is_selected(row) && 'is-selected']} aria-current={is_selected(row) ? 'true' : undefined}>
+					{columns.map((column) => (
+						<td class:list={[column.numeric && 'is-number']}>
+							{replaced ? <Fragment set:html={Astro.slots.render('default', [row, column])} /> : text(row, column)}
+						</td>
+					))}
+				</tr>
+			))}
+		</tbody>
+	</table>
+</div>

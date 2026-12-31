@@ -1,0 +1,16 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import type { TreeItem } from '../core/types.js';
+import TreeBranch from './TreeBranch.astro';
+
+interface Props extends Omit<HTMLAttributes<'nav'>, 'children'> {
+	/** 3段まで。 */
+	items: readonly TreeItem[];
+	/** 現在のパス。Astroでは `Astro.url.pathname` を渡す。 */
+	current?: string;
+}
+
+const { items, current, ...rest } = Astro.props;
+---
+
+<nav {...rest}><TreeBranch nodes={items} current={current} root /></nav>
