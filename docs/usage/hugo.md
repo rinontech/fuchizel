@@ -137,6 +137,24 @@ target = "static/fontsource"
 {{ end }}
 ```
 
+案内の項目は、`label`と`href`を持つ辞書の並びです。`tree_nav`の項目には、`children`で下の階層を足せます（3段まで）。
+
+```go-html-template
+{{- $pages := slice
+	(dict "label" "作品" "href" ("works/" | relURL) "children" (slice (dict "label" "ひととき" "href" ("works/hitotoki/" | relURL))))
+	(dict "label" "記事" "href" ("notes/" | relURL))
+-}}
+{{ partial "fuchizel/tree_nav.html" (dict "items" $pages "current" .RelPermalink "attrs" (dict "aria-label" "サイトの階層")) }}
+```
+
+`caption_panel`は、題と、下端の表題欄に入れる`details`を渡して、本文を囲みます。
+
+```go-html-template
+{{ with partial "fuchizel/caption_panel.html" (dict "title" "始発を待つ" "subtitle" "Waiting for the First Train" "details" (slice "2026年" "短編、楽曲" "3分48秒")) }}
+	<p>終電を逃した二人の話。</p>
+{{ end }}
+```
+
 コードの色分けは、部分を`(slice 文字列 種類)`で渡します。種類は`keyword`、`function`、`type`、`string`、`comment`です。
 
 ```go-html-template
