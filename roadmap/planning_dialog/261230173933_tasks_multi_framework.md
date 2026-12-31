@@ -248,7 +248,7 @@ Phaseの推奨: Sonnet・high以上
 
 ## Phase 10: 文書とリリース準備（0.2.0）
 Phaseの推奨: Sonnet・high以上
-引き継ぎ: T10-1〜T10-5とW10-1〜W10-4は完了。`v0.2.0`のタグはpush済みだが、リリースは下書きのまま（W10-5の残りは公開とAbout欄）。W10-6は、Hugoの取得（モジュールと`themes/`、0.154.0と0.173.2）が通り、残りは公開後の`.tgz`のURLだけ（下書きの添付の中身は、手元のビルドと一致）。手元の検査はPowerShellで`PLAYWRIGHT_CHANNEL=msedge`を指定し、4173〜4176番を空けて実行する。公開した`v0.2.0`のタグは動かさない
+引き継ぎ: 0.2.0を公開し、T10-1〜T10-5、W10-1〜W10-4、W10-6は完了。残りはW10-5のAbout欄の修正だけ（説明文とTopicsの内容はT10-5のメモ）。手元の検査はPowerShellで`PLAYWRIGHT_CHANNEL=msedge`を指定し、4173〜4176番を空けて実行する。公開した`v0.2.0`のタグは動かさない
 - [x] T10-1 【エージェント】`docs/usage/css.md`と`docs/usage/svelte.md`を作り、READMEから使い方を移す。READMEは、環境の選び方、入手方法、制限（HugoモジュールにはGoとGitが要る）にする
   - 依存: T6-5, T7-5, T8-4, T9-6
   - 実施: Sonnet・high
