@@ -126,9 +126,9 @@ target = "static/fontsource"
 図とアイコンは、中にSVGを書き、`fz-stroke`や`fz-icon-line`などのクラスで描きます。
 
 ```go-html-template
-{{ with partial "fuchizel/figure.html" (dict "label" "時計の図" "width" 240 "height" 160 "titleBlock" (slice "図1" "正面")) }}
-	<circle cx="120" cy="80" r="56" class="fz-object" />
-	<path d="M120 42v38l26 17" class="fz-stroke fz-joint" />
+{{ with partial "fuchizel/figure.html" (dict "label" "時計の図" "width" 360 "height" 180 "titleBlock" (slice "図1" "正面")) }}
+	<circle cx="180" cy="90" r="56" class="fz-object" />
+	<path d="M180 52v38l26 17" class="fz-stroke fz-joint" />
 {{ end }}
 
 {{ with partial "fuchizel/app_icon.html" (dict "label" "計時のアプリ" "size" 96) }}
@@ -237,8 +237,8 @@ Hugoには親から子へ深さを伝える仕組みがないので、`outline_s
 終電を逃した二人の話。
 {{< /fuchizel/caption_panel >}}
 
-{{< fuchizel/figure label="時計の図" width=240 height=160 titleBlock="図1|正面" >}}
-<circle cx="120" cy="80" r="56" class="fz-object" />
+{{< fuchizel/figure label="時計の図" width=360 height=180 titleBlock="図1|正面" >}}
+<circle cx="180" cy="90" r="56" class="fz-object" />
 {{< /fuchizel/figure >}}
 ```
 

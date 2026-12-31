@@ -39,7 +39,7 @@ CSSと書体は、一番外側のレイアウトで読み込みます。次は�
 {@render children()}
 ```
 
-`base.css`はページ全体の背景と文字を整えるもので、既存のサイトへ部品だけ入れるときは要りません。
+`base.css`はページ全体の背景と文字を整えるもので、既存のサイトへ部品だけ入れるときは要りません。SvelteKitのひな形の`+layout.svelte`にあるファビコンの指定（`favicon`の読み込みと`<svelte:head>`）は、残してください。
 
 部品は、`/svelte`から読み込みます。次は`src/routes/+page.svelte`の例です。
 
@@ -149,9 +149,9 @@ React、Vue、Astro、Hugoの部品も、名前と主なpropsは同じです。�
 	import { AppIcon, Figure } from '@rinontech/fuchizel/svelte';
 </script>
 
-<Figure label="時計の図" width={240} height={160} titleBlock={['図1', '正面']}>
-	<circle cx="120" cy="80" r="56" class="fz-object" />
-	<path d="M120 42v38l26 17" class="fz-stroke fz-joint" />
+<Figure label="時計の図" width={360} height={180} titleBlock={['図1', '正面']}>
+	<circle cx="180" cy="90" r="56" class="fz-object" />
+	<path d="M180 52v38l26 17" class="fz-stroke fz-joint" />
 </Figure>
 <AppIcon label="計時のアプリ" size={96}>
 	<circle cx="80" cy="80" r="50" class="fz-icon-object" />

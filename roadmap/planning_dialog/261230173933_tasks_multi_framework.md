@@ -251,22 +251,22 @@ Phaseの推奨: Sonnet・high以上
 引き継ぎ: T10-1〜T10-5とW10-1、W10-2は完了。次はW10-3（ユーザーの確認）、そのあとW10-4。手元の検査はPowerShellで`PLAYWRIGHT_CHANNEL=msedge`を指定し、4173〜4176番を空けて実行する。CHANGELOGの0.2.0の日付は、W10-4で公開日に合わせる
 - [x] T10-1 【エージェント】`docs/usage/css.md`と`docs/usage/svelte.md`を作り、READMEから使い方を移す。READMEは、環境の選び方、入手方法、制限（HugoモジュールにはGoとGitが要る）にする
   - 依存: T6-5, T7-5, T8-4, T9-6
-  - 実施: Sonnet・?
+  - 実施: Sonnet・high
   - メモ: 部品の表は`docs/usage/svelte.md`に移し、4つの使い方の文書のリンクを直した。`svelte.md`のコードは、このリポジトリの中で`svelte-check`を通した（新しいSvelteKitのプロジェクトでの確認はW10-2）
 - [x] T10-2 【エージェント】`CONTRIBUTING.md`と`docs/design_rules.md`を、5つのフレームワークに合わせる。見本の足し方、Hugoの用意、タグを動かさない決まりを書く
   - 推奨: Sonnet・medium以上
   - 依存: T10-1
-  - 実施: Sonnet・?
+  - 実施: Sonnet・high
 - [x] T10-3 【エージェント】`ci.yml`の省く対象に`docs/usage/`を足し、`release.yml`の説明を今の配布物に合わせる
   - 推奨: Sonnet・medium以上
   - 依存: T10-1
-  - 実施: Sonnet・?
+  - 実施: Sonnet・high
 - [x] T10-4 【エージェント】`package.json`の版を0.2.0にして説明文を直し、`CHANGELOG.md`に0.2.0の節を書く
   - 推奨: Sonnet・medium以上
   - 依存: T10-2, T10-3
-  - 実施: Sonnet・?
+  - 実施: Sonnet・high
 - [x] T10-5 【エージェント】GitHubのAbout欄の文案（英語の説明文とトピック）を、5つのフレームワークに合わせて示す
   - 推奨: Sonnet・medium以上
   - 依存: T10-1
-  - 実施: Sonnet・?
+  - 実施: Sonnet・high
   - メモ: 説明文は`Fuchizel: an angular, drafting-inspired design system with design tokens, CSS, components for Svelte, React, Vue, Astro and Hugo, an IBM Carbon theme and Illustrator scripts.`。Webサイトは空欄。トピックは`design-system` `design-tokens` `css` `ui-components` `svelte` `react` `vue` `astro` `hugo` `hugo-module` `illustrator`
