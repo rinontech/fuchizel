@@ -248,7 +248,7 @@ Phaseの推奨: Sonnet・high以上
 
 ## Phase 10: 文書とリリース準備（0.2.0）
 Phaseの推奨: Sonnet・high以上
-引き継ぎ: 0.2.0を公開し、Phase 10は実装と検証（W10-1〜W10-6）がすべて完了。この計画に残りの項目はない。手元の検査はPowerShellで`PLAYWRIGHT_CHANNEL=msedge`を指定し、4173〜4176番を空けて実行する。公開した`v0.2.0`のタグは動かさない
+引き継ぎ: 0.2.0を公開し、Phase 10は実装と検証（W10-1〜W10-6）がすべて完了。この計画に残りの項目はない。次は0.3.0のFigma用プラグインで、別に計画する。手元の検査はPowerShellで`PLAYWRIGHT_CHANNEL=msedge`を指定し、4173〜4176番を空けて実行する。公開した`v0.2.0`のタグは動かさない
 - [x] T10-1 【エージェント】`docs/usage/css.md`と`docs/usage/svelte.md`を作り、READMEから使い方を移す。READMEは、環境の選び方、入手方法、制限（HugoモジュールにはGoとGitが要る）にする
   - 依存: T6-5, T7-5, T8-4, T9-6
   - 実施: Sonnet・high

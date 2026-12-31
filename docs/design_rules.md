@@ -38,11 +38,7 @@ Fuchizel（フチゼル）は、RinonTECHが作るデザインシステム。作
 - 文字は左にそろえる。中央ぞろえは使わない。1行は全角40字までを目安にする。
 - 英単語を大文字だけで組まない。固有の名前は、その表記に従う。
 
-書体はGoogle Fontsから読み込む。
-
-```html
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+JP:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&family=Outfit:wght@400;500;600;700&display=swap">
-```
+書体は配布物に含めていないので、使う側で用意する。外部のCDNからは読み込まず、サイトやアプリと一緒に配る。太さは、OutfitとIBM Plex Sans JPが400、500、600、700、JetBrains Monoが400と700。npmの`@fontsource`を使う手順は、[CSSだけで使う](usage/css.md#書体)にある。
 
 ## 線、形、余白
 
