@@ -11,6 +11,7 @@ on:
       - design/illustrator/README.md
       - docs/design_rules.md
       - docs/images/**
+      - docs/usage/**
       - roadmap/timeline.md
       - roadmap/planning_dialog/**
       - roadmap/development/**

@@ -11,7 +11,7 @@
 - [図とアイコンの中身（`Figure`、`AppIcon`）](#図とアイコンの中身figureappicon)
 - [現在地（下の階層に置くとき）](#現在地下の階層に置くとき)
 
-部品の一覧と主なpropsは、[READMEの「部品」](../../README.md#部品)にあります。`TextInput`の`bind:value`は`value`に（書き出すときの値だけを決めます）、`DataTable`の`cell`は既定のスロットに書く関数に読み替えてください。
+部品の一覧と主なpropsは、[Svelteの使い方の「部品」](svelte.md#部品)にあります。`TextInput`の`bind:value`は`value`に（書き出すときの値だけを決めます）、`DataTable`の`cell`は既定のスロットに書く関数に読み替えてください。
 
 ## 入れ方
 

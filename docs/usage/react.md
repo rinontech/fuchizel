@@ -9,7 +9,7 @@
 - [セルの差し替え（`DataTable`）](#セルの差し替えdatatable)
 - [Next.jsで使う](#nextjsで使う)
 
-部品の一覧と主なpropsは、[READMEの「部品」](../../README.md#部品)にあります。`TextInput`の`bind:value`と`DataTable`の`cell`は、この文書の書き方に読み替えてください。
+部品の一覧と主なpropsは、[Svelteの使い方の「部品」](svelte.md#部品)にあります。`TextInput`の`bind:value`と`DataTable`の`cell`は、この文書の書き方に読み替えてください。
 
 ## 入れ方
 

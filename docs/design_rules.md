@@ -74,7 +74,7 @@ Fuchizel（フチゼル）は、RinonTECHが作るデザインシステム。作
 
 - Fuchizelにある部品は、必ずFuchizelのものを使う。`Button`、`TextInput`、`DataTable`、`Header`のように、同じ役割の部品がCarbonにもあるときも同じ。
 - Carbonの部品は、Fuchizelの部品にも、その組み合わせにもないもの（`Dropdown`、`DatePicker`、`Modal`など）を補うときだけ使う。色は`carbon_theme.css`で上書きし、書体と太さは`tokens.css`の文字の型を当てる。
-- Svelteの部品を使えない環境でも、先にCarbonを選ばない。`src/css/components.css`の`fz-`で始まるクラスで、Fuchizelの部品と同じHTMLを書く。
+- 部品（Svelte、React、Vue、Astro、Hugo）を使えない環境でも、先にCarbonを選ばない。`src/css/components.css`の`fz-`で始まるクラスで、Fuchizelの部品と同じHTMLを書く。
 - 補う部品がなければ、Carbonは読み込まない。
 
 ### 読み込む順番
@@ -132,7 +132,7 @@ import '@rinontech/fuchizel/css/carbon_theme.css';
 
 ## 部品ごとの規則
 
-`Slide`と`Banner`は画像として書き出すもので、Svelteの部品はありません。
+部品は、Svelte、React、Vue、Astro、Hugoで、同じ名前と同じHTMLです。`Slide`と`Banner`は画像として書き出すもので、部品はありません。
 
 ### AppIcon
 
@@ -201,7 +201,7 @@ import '@rinontech/fuchizel/css/carbon_theme.css';
 サイトやアプリの上端に置く、高さ48pxの案内。
 
 - 左端にサイトやアプリの名前を置く。ここだけ20px、太さ600。
-- 現在地は`is-current`で示し、`aria-current`を添える。項目のページそのものにいるときは`page`、その下の階層にいるときは`true`にする。Svelteの部品は、`current`に渡したパスから判断する。
+- 現在地は`is-current`で示し、`aria-current`を添える。項目のページそのものにいるときは`page`、その下の階層にいるときは`true`にする。部品は、`current`に渡したパスから判断する（末尾の`/`の違いは無視する）。
 - 項目は5つまで。
 
 ### Notice

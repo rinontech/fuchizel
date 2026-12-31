@@ -1,6 +1,8 @@
 # リリース。`v*` のタグを push すると、自動検査（bun run check）を通したうえで、
-# npmパッケージの .tgz と Illustrator用の .zip を付けた GitHub Releases のドラフトを作る。
-# 説明文には CHANGELOG.md の該当する版の節を使う。ドラフトの公開は手動で行う
+# npmパッケージの .tgz（CSSと、Svelte・React・Vue・Astroの部品）と Illustrator用の .zip を付けた
+# GitHub Releases のドラフトを作る。説明文には CHANGELOG.md の該当する版の節を使う。ドラフトの公開は手動で行う。
+# Hugoは添付がない。タグがそのままモジュールの版になり、push した時点で取得できて差し替えられないので、
+# mainのCIが通ってからタグを付ける。失敗しても同じタグは付け直さず、版を上げる
 name: release
 
 on:

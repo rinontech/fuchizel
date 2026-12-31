@@ -9,7 +9,7 @@
 - [セルの差し替え（`DataTable`）](#セルの差し替えdatatable)
 - [図とアイコンの中身（`Figure`、`AppIcon`）](#図とアイコンの中身figureappicon)
 
-部品の一覧と主なpropsは、[READMEの「部品」](../../README.md#部品)にあります。`TextInput`の`bind:value`は`v-model`に、`DataTable`の`cell`は`#cell`のスロットに読み替えてください。テンプレートでは、`titleBlock`は`title-block`のようにも書けます。
+部品の一覧と主なpropsは、[Svelteの使い方の「部品」](svelte.md#部品)にあります。`TextInput`の`bind:value`は`v-model`に、`DataTable`の`cell`は`#cell`のスロットに読み替えてください。テンプレートでは、`titleBlock`は`title-block`のようにも書けます。
 
 ## 入れ方
 

@@ -1,6 +1,6 @@
 # Fuchizel
 
-Fuchizel（フチゼル）は、面と境界線を、のみで切り出したようにくっきり見せるデザインシステムです。製図を思わせる角ばった画面を作りたい人に向けて、トークン、CSS、Svelteの部品を1つのパッケージで、Illustrator用の素材を別のzipで配ります。
+Fuchizel（フチゼル）は、面と境界線を、のみで切り出したようにくっきり見せるデザインシステムです。製図を思わせる角ばった画面を作りたい人に向けて、トークン、CSS、Svelte・React・Vue・Astro・Hugo用の部品と、Illustrator用の素材を配ります。
 
 | ライト | ダーク |
 |---|---|
@@ -9,122 +9,48 @@ Fuchizel（フチゼル）は、面と境界線を、のみで切り出したよ
 ## 特徴
 
 - 枠と仕切りを見せ、隅の表題欄で資料名やページを示す、製図風の見た目です。
+- 作るものに合わせてフレームワークを選んでも、同じ部品が同じ見た目になります。
 - ライトとダークを、ページ全体にも一部にも切り替えられます。
 - 文字と背景はWCAG AAのコントラスト（4.5:1）を、明暗のどちらでも満たします。
 - 外部の書体やCDNを読み込みません。
-- Fuchizelにない部品をIBM Carbonで補うとき、色をFuchizelにそろえられます。
+
+## 選び方
+
+作るものに合わせて、使い方の文書を選びます。
+
+| 作るもの | 使うもの | 使い方 |
+|---|---|---|
+| SvelteKit、Svelte | Svelteの部品 | [Svelte](docs/usage/svelte.md) |
+| React、Next.js | Reactの部品 | [React](docs/usage/react.md) |
+| Vue | Vueの部品 | [Vue](docs/usage/vue.md) |
+| Astroのサイト | Astroの部品 | [Astro](docs/usage/astro.md) |
+| Hugoのサイト | Hugoの部品とショートコード | [Hugo](docs/usage/hugo.md) |
+| ほかの環境 | CSSのクラス | [CSSだけで使う](docs/usage/css.md) |
+| 図版や資料 | Illustrator用の素材 | [Illustrator用の素材](design/illustrator/README.md) |
+
+部品は14種あります。一覧は[Svelteの使い方の「部品」](docs/usage/svelte.md#部品)に、色、文字、線、言葉の使い方は[デザインの規則](docs/design_rules.md)にあります。Fuchizelにない部品は、色をFuchizelにそろえたうえで[IBM Carbonで補えます](docs/usage/css.md#ibm-carbonと一緒に使う)。
 
 ## 入手方法
 
-[GitHub Releases](https://github.com/rinontech/fuchizel/releases)から、使うものを選んで入れます。
+npmには公開していません。[GitHub Releases](https://github.com/rinontech/fuchizel/releases)から、使うものを選びます。`.tgz`の入れ方は、上の使い方の文書にあります。
 
 | ファイル | 中身 |
 |---|---|
-| `rinontech-fuchizel-{版}.tgz` | CSSとSvelteの部品。Webの画面を作る人向け |
-| `fuchizel_illustrator_{版}.zip` | Illustrator用のスクリプト、色見本、図版、書体。図版や資料を作る人向け |
+| `rinontech-fuchizel-{版}.tgz` | CSSと、Svelte、React、Vue、Astroの部品 |
+| `fuchizel_illustrator_{版}.zip` | Illustrator用のスクリプト、色見本、図版、書体 |
+
+Hugoはファイルのダウンロードが要りません。このリポジトリを、Hugoモジュールとして読み込むか、`themes/`に置きます（[手順](docs/usage/hugo.md#入れ方)）。
 
 ## 動作環境
 
-- **Svelteの部品**：Svelte 5.40以降。CSSだけなら、ほかの環境でも使えます。
+- **部品**：Svelte 5.40以降、React 19以降、Vue 3.5以降、Astro 7以降、Hugo 0.154.0以降（extended版でなくてもかまいません）。
 - **表示**：Chromium系のブラウザー（Chrome、Edge）で確かめています。
 - **Illustrator用の素材**：Illustrator 2027（31.0.1）。Windowsで確かめています。
 
-## 使い方
-
-npmには公開していません。ダウンロードした`.tgz`を入れます。
-
-```sh
-bun add ./rinontech-fuchizel-0.1.0.tgz
-bun add @fontsource/outfit @fontsource/ibm-plex-sans-jp @fontsource/jetbrains-mono
-```
-
-一番外側の`+layout.svelte`で、CSSと書体を読み込みます。`base.css`はページ全体の背景と文字を整えるもので、既存のサイトへ部品だけ入れるときは要りません。
-
-```svelte
-<script lang="ts">
-	import '@fontsource/outfit/400.css'; // 500、600、700も同じように読み込む
-	import '@fontsource/ibm-plex-sans-jp/400.css'; // 500、600、700も同じ
-	import '@fontsource/jetbrains-mono/400.css'; // 700も同じ
-	import '@rinontech/fuchizel/css/index.css';
-	import '@rinontech/fuchizel/css/base.css';
-
-	let { children } = $props();
-</script>
-
-{@render children()}
-```
-
-あとは、ページで部品を使います。
-
-```svelte
-<script lang="ts">
-	import { page } from '$app/state';
-	import { Button, Frame, Header } from '@rinontech/fuchizel/svelte';
-</script>
-
-<Header
-	brand="ひととき"
-	items={[{ label: '作品', href: '/works' }, { label: '記事', href: '/notes' }]}
-	current={page.url.pathname}
-/>
-<Frame padded titleBlock={['決め方の手引き', '4 / 18']}>
-	<Button primary onclick={() => console.log('保存')}>保存する</Button>
-</Frame>
-```
-
-### 明暗の切り替え
-
-ダークにするときは、`<html>`か、切り替えたい範囲の要素に`data-theme="dark"`を付けます。OSの設定には自動で従いません。従わせるときは、`app.html`の`<head>`に次の1行を足します。
-
-```html
-<script>document.documentElement.dataset.theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';</script>
-```
-
-### IBM Carbonと一緒に使う
-
-Fuchizelにある部品はFuchizelのものを使い、`Dropdown`や`DatePicker`、`Modal`など、Fuchizelにない部品だけをCarbonで補います。
-
-Carbon、Fuchizel、色の差し替えの順に読み込みます。`carbon-components-svelte`では、必ず`css/all.css`を使います。
-
-```js
-import 'carbon-components-svelte/css/all.css';
-import '@rinontech/fuchizel/css/index.css';
-import '@rinontech/fuchizel/css/carbon_theme.css';
-```
-
-確かめた部品と版、色が変わらずに残る所は、[デザインの規則](docs/design_rules.md#ibm-carbonと一緒に使う)にあります。
-
-### Illustratorで使う
-
-zipを展開し、`fonts`フォルダの書体を入れてから、`.jsx`のスクリプトを実行します。手順は[Illustrator用の素材の説明](design/illustrator/README.md)（zipにも入っています）にあります。
-
-## 部品
-
-| 部品 | 用途 | 主なprops |
-|---|---|---|
-| `Frame` | 枠のある面 | `titleBlock` `padded` `shadow` |
-| `TitleBlock` | 表題欄だけを置く | `items` `full` |
-| `Outline` `OutlineSection` | 字下げで階層を示す文章。入れ子にすると段が決まる | `firstHeading` / `title` |
-| `Button` | 操作。`href`を渡すとリンクになる | `primary` `href` |
-| `TextInput` | 1行の入力 | `label` `bind:value` `error` |
-| `Header` | 上端の案内 | `brand` `items` `current` |
-| `TreeNav` | 階層のあるメニュー | `items` `current` |
-| `DataTable` | 記録の表 | `label` `columns` `rows` `rowKey` `selected` `cell` |
-| `Notice` | 結果や注意 | `kind` `title` |
-| `CodeBlock` | コード | `code` `label` |
-| `Figure` | 製図風の図版 | `label` `width` `height` `titleBlock` |
-| `AppIcon` | アプリや作品の種類 | `label` `color` `size` `bleed` |
-| `CaptionPanel` | 作品の説明の札 | `title` `subtitle` `details` |
-
-HTMLの属性は、`DataTable`、`CodeBlock`、`Figure`、`AppIcon`を除き、そのまま渡せます。文言は部品の中に持たないので、翻訳は使う側で行います。
-
-`Figure`と`AppIcon`の中の線は、`fz-stroke`や`fz-icon-line`などのクラスで描きます。時計の針の軸のように線の端どうしが角度をつけてつながる所は、1本のパスで描いて`fz-joint`を足すと、線幅と同じ径の円で埋まります。
-
-色、文字、線、言葉の使い方は[デザインの規則](docs/design_rules.md)にあります。
-
 ## 注意事項
 
-- 書体は`.tgz`に含めません。上の手順のように、使う側で用意します。
+- HugoモジュールとしてFuchizelを使うには、GoとGitが要ります。`themes/`に置くときは、Goは要りません。
+- 書体は`.tgz`にもHugoモジュールにも含めません。使う側で用意します。
 - IBM Carbonの部品のうち、`Tag`などは色が変わりません。
 - Illustratorは和文と半角英数の間に空きを入れるため、コードの文字は「文字組み」を「なし」にします。
 
