@@ -172,14 +172,16 @@ Phase 1〜4は0.1.0で完了した分で、番号を続けるために残して�
   - 依存: T9-6, W9-1
   - 実施: Sonnet・high
   - メモ: `hugo new site`で作った空のサイトに、`dev`の92bea6cを`git clone`で`themes/`へ入れ、文書のコード11個と`md`の例をそのまま置いた（タグはまだないので、`--branch dev`）。両方の版で警告なくビルドでき、部品14種、ショートコード4種（入れ子を含む）、まとめたCSS、書体、下の階層の現在地がブラウザーで効いた。`theme = ["mytheme", "fuchizel"]`でもビルドできた。途中で文書の例の不足を直した（fix）
-- [ ] W9-4 【ユーザー】モックと、`bun run preview:samples`のHugoのページを並べて、幅1280pxと320px、明暗で見た目を確認する
+- [x] W9-4 【ユーザー】モックと、`bun run preview:samples`のHugoのページを並べて、幅1280pxと320px、明暗で見た目を確認する
   - 依存: W9-1
   - 画面: S01
-- [ ] W9-5 【ユーザー】`dev`をpushして、WindowsとUbuntuのCIが両方とも通ることを確認する
+- [x] W9-5 【ユーザー】`dev`をpushして、WindowsとUbuntuのCIが両方とも通ることを確認する
   - 依存: W9-1
-- [ ] W9-6 【エージェント】新しいHugoのサイトで、pushした`dev`のコミットをGitHubからモジュールとして取得し、`docs/usage/hugo.md`の手順どおりに動く
+- [x] W9-6 【エージェント】新しいHugoのサイトで、pushした`dev`のコミットをGitHubからモジュールとして取得し、`docs/usage/hugo.md`の手順どおりに動く
   - 依存: W9-3, W9-5
   - 中継サーバーに途中の版を残さないように、`GOPROXY=direct`で取得する
+  - 実施: Sonnet・high
+  - メモ: `GOPROXY=direct`、`GOSUMDB=off`、空のキャッシュで、pushした`dev`の66935c0を`hugo mod get`で取得した（`v0.1.1-0.20261231065810-66935c0e1f13`。タグはまだないので、`@v0.2.0`の代わりにコミットを指定）。両方の版で警告なくビルドでき、ブラウザーでの結果はW9-3と同じ
 
 ## Phase 10: 文書とリリース準備（0.2.0）
 - [ ] W10-1 【エージェント】`bun run check`が通る

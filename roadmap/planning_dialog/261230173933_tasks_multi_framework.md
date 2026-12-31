@@ -216,7 +216,7 @@ Phaseの推奨: Sonnet・high以上
 
 ## Phase 9: Hugo
 Phaseの推奨: Sonnet・high以上
-引き継ぎ: W9-1〜W9-3は合格。次はW9-4とW9-5（ユーザー）、そのあとW9-6。`hugo mod get`での取得はW9-6で確かめる（手元にGo 1.27.5がある）
+引き継ぎ: Phase 9の検証はすべて通過。次はT10-1
 - [x] T9-1 【エージェント】`scripts/hugo.ts`を作り、0.154.0と0.173.2を、ハッシュを確かめて取得し、動かせるようにする
   - 依存: T5-6
   - 実施: Sonnet・high
