@@ -216,8 +216,11 @@ Phaseの推奨: Sonnet・high以上
 
 ## Phase 9: Hugo
 Phaseの推奨: Sonnet・high以上
-- [ ] T9-1 【エージェント】`scripts/hugo.ts`を作り、0.154.0と0.173.2を、ハッシュを確かめて取得し、動かせるようにする
+引き継ぎ: 次はT9-2（Opus・high以上）。検査からは`scripts/hugo.ts`の`ensure_hugo(版)`で実行ファイルの場所を受け取る
+- [x] T9-1 【エージェント】`scripts/hugo.ts`を作り、0.154.0と0.173.2を、ハッシュを確かめて取得し、動かせるようにする
   - 依存: T5-6
+  - 実施: Sonnet・high
+  - メモ: 実行はWindowsだけで確かめた。Linuxは配布物の中身の一覧まで、macOSは`.pkg`の中の実行ファイルの位置までを確かめた（LinuxはW9-5のCIで通る）
 - [ ] T9-2 【エージェント】直下に`go.mod`と`hugo.toml`を置き、CSS、部品、ショートコード、`core.json`を割り当てる。`Frame`と`TitleBlock`を作り、`themes/`とモジュールの両方で読み込めることを両方の版で確かめる
   - 推奨: Opus・high以上
   - 依存: T9-1
