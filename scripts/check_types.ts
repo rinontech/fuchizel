@@ -1,9 +1,10 @@
 // 型を調べる。設定が混ざらないように、src/core/とフレームワークごとに分け、並べて実行する。
-import { frameworks } from './frameworks.js';
-import type { Framework } from './frameworks.js';
+import { packaged } from './frameworks.js';
+import type { PackagedFramework } from './frameworks.js';
 import { all_or_exit, run_quietly } from './run.js';
 
-const checks: Record<Framework, () => Promise<void>> = {
+// Hugoの部品はテンプレートなので、型の検査はない
+const checks: Record<PackagedFramework, () => Promise<void>> = {
 	// 見本ページ、scripts/、tests/ も、この設定で調べる
 	async svelte() {
 		await run_quietly(['svelte-kit', 'sync']);
@@ -24,4 +25,4 @@ const checks: Record<Framework, () => Promise<void>> = {
 	}
 };
 
-await all_or_exit([run_quietly(['tsc', '-p', 'src/core', '--noEmit']), ...frameworks.map((framework) => checks[framework]())]);
+await all_or_exit([run_quietly(['tsc', '-p', 'src/core', '--noEmit']), ...packaged.map((framework) => checks[framework]())]);

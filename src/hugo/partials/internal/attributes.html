@@ -15,7 +15,7 @@
 		{{- /* `disabled`のように、あるかないかで決まる属性 */ -}}
 		{{- if $value -}}{{- $parts = $parts | append (printf `%s=""` $name) -}}{{- end -}}
 	{{- else -}}
-		{{- $parts = $parts | append (printf `%s="%s"` $name (htmlEscape (printf "%v" $value))) -}}
+		{{- $parts = $parts | append (printf `%s="%s"` $name (htmlEscape (printf "%v" (partial "fuchizel/internal/text.html" $value)))) -}}
 	{{- end -}}
 {{- end -}}
 {{- with $classes -}}

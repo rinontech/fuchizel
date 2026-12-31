@@ -7,6 +7,7 @@ import { samples_url } from '../playwright.config.js';
 import { frameworks } from '../scripts/frameworks.js';
 import type { Framework } from '../scripts/frameworks.js';
 import core from '../src/core/core.json' with { type: 'json' };
+import { builds } from './samples/hugo/paths.js';
 import { normalize } from './samples/normalize.js';
 import { pages } from './samples/samples.js';
 import type { PageName } from './samples/samples.js';
@@ -21,7 +22,7 @@ const stops = 'a[href], button:enabled, input, .fz-scroll, .fz-code';
 const hydrated: readonly Framework[] = ['react', 'vue'];
 
 /** ブラウザーでJavaScriptを動かさないページ。説明文のIDを自動で作れず、入力に応じた動きもない。 */
-const static_only: readonly Framework[] = ['astro'];
+const static_only: readonly Framework[] = ['astro', 'hugo'];
 
 /** ページを開く。引き継ぐページは、終わるまで待つ（食い違いの警告は、引き継ぎの途中で出る）。 */
 async function open(page: Page, framework: Framework, path: string): Promise<void> {
@@ -29,10 +30,13 @@ async function open(page: Page, framework: Framework, path: string): Promise<voi
 	if (hydrated.includes(framework)) await expect(page.locator('html')).toHaveAttribute('data-hydrated', 'true');
 }
 
-for (const framework of frameworks) {
-	test.describe(framework, () => {
+/** 検査するページの置き場所。Hugoは、版ごとに分ける。 */
+const targets = frameworks.flatMap((framework): { framework: Framework; base: string }[] => (framework === 'hugo' ? builds.map(({ name }) => ({ framework, base: name })) : [{ framework, base: framework }]));
+
+for (const { framework, base } of targets) {
+	test.describe(base, () => {
 		for (const page_name of Object.keys(pages) as PageName[]) {
-			const path = `/${framework}/${page_name}.html`;
+			const path = `/${base}/${page_name}.html`;
 
 			test(`${page_name}：期待するHTMLと一致し、警告が出ない`, async ({ page }) => {
 				const problems: string[] = [];
@@ -78,7 +82,7 @@ for (const framework of frameworks) {
 
 		if (!static_only.includes(framework)) {
 			test('入力を直すとエラーが消える（S01a）', async ({ page }) => {
-				await open(page, framework, `/${framework}/index.html`);
+				await open(page, framework, `/${base}/index.html`);
 				const input = page.getByLabel('長さ（分）');
 				await expect(input).toHaveAttribute('aria-invalid', 'true');
 				await expect(input).toHaveAccessibleDescription('数字で入力してください。例：20');

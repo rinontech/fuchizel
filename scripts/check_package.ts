@@ -2,7 +2,7 @@
 import { existsSync, globSync, readFileSync } from 'node:fs';
 import { dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { frameworks } from './frameworks.js';
+import { packaged } from './frameworks.js';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const dist = join(root, 'dist');
@@ -16,7 +16,7 @@ const manifest = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8')) as
 const client_files: readonly string[] = ['react/Outline.js', 'react/OutlineSection.js'];
 const problems: string[] = [];
 
-for (const framework of frameworks) if (!manifest.exports[`./${framework}`]) problems.push(`package.json 公開口がありません：./${framework}`);
+for (const framework of packaged) if (!manifest.exports[`./${framework}`]) problems.push(`package.json 公開口がありません：./${framework}`);
 for (const [name, target] of Object.entries(manifest.exports)) {
 	for (const path of typeof target === 'string' ? [target] : Object.values(target)) {
 		if (globSync(path, { cwd: root }).length === 0) problems.push(`package.json ${name}の指すファイルがありません：${path}`);

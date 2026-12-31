@@ -1,0 +1,32 @@
+{{- /*
+	label：表の名前。読み上げに使う
+	columns：`key`、`label`、`numeric`を持つ辞書の並び
+	rows：行の辞書の並び。表示する値は、整えてから行に入れる
+	rowKey：行を区別する項目の名前
+	selected：選択中や現在の行の鍵
+	class：付けるクラス
+*/ -}}
+{{- $columns := .columns -}}
+{{- $row_key := .rowKey -}}
+{{- $selected := .selected -}}
+<div {{ partial "fuchizel/internal/attributes.html" (dict "class" (slice "fz-scroll") "attrs" (dict "class" .class)) }} role="region" aria-label="{{ .label }}" tabindex="0">
+	<table class="fz-table">
+		<thead>
+			<tr>
+				{{- range $columns -}}
+					<th scope="col"{{ if .numeric }} class="is-number"{{ end }}>{{ .label }}</th>
+				{{- end -}}
+			</tr>
+		</thead>
+		<tbody>
+			{{- range $row := .rows -}}
+				{{- $current := and (not (eq $selected nil)) (eq (index $row $row_key) $selected) -}}
+				<tr{{ if $current }} class="is-selected" aria-current="true"{{ end }}>
+					{{- range $columns -}}
+						<td{{ if .numeric }} class="is-number"{{ end }}>{{ partial "fuchizel/internal/text.html" (index $row .key) }}</td>
+					{{- end -}}
+				</tr>
+			{{- end -}}
+		</tbody>
+	</table>
+</div>

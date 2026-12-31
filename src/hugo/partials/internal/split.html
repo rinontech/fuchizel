@@ -1,0 +1,6 @@
+{{- /* `|`で区切った文字列を、前後の空白（全角も）を除いた並びにする。ショートコードの引数には並びを渡せないため */ -}}
+{{- $items := slice -}}
+{{- range split . "|" -}}
+	{{- $items = $items | append (strings.Trim . " \t\r\n　") -}}
+{{- end -}}
+{{- return $items -}}

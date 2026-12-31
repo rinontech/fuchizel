@@ -5,8 +5,8 @@ import { dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { transformWithOxc } from 'vite';
 import { compileScript, parse } from 'vue/compiler-sfc';
-import { frameworks } from './frameworks.js';
-import type { Framework } from './frameworks.js';
+import { packaged } from './frameworks.js';
+import type { PackagedFramework } from './frameworks.js';
 import { vue_fs } from './vue_fs.js';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
@@ -41,7 +41,7 @@ function build_core(): void {
 }
 
 /** `tsc`で変換する。`src/core/`の分も一緒に書き出されるので、一時的な置き場に出して、部品の分だけを写す。 */
-function emit(framework: Framework, ...options: string[]): string {
+function emit(framework: PackagedFramework, ...options: string[]): string {
 	const emitted = join(root, 'node_modules/.cache/fuchizel');
 	const folder = join(dist, framework);
 	rmSync(emitted, { recursive: true, force: true });
@@ -50,7 +50,7 @@ function emit(framework: Framework, ...options: string[]): string {
 	return folder;
 }
 
-const builders: Record<Framework, () => void | Promise<void>> = {
+const builders: Record<PackagedFramework, () => void | Promise<void>> = {
 	// `.astro`は使う側でビルドするので、変換せずに写す
 	astro() {
 		const folder = join(dist, 'astro');
@@ -90,5 +90,5 @@ rmSync(dist, { recursive: true, force: true });
 cpSync(join(root, 'src/css'), join(dist, 'css'), { recursive: true });
 build_core();
 // svelte-packageは、公開口のファイルがそろっていないと警告するので、Svelteを最後に作る
-for (const framework of frameworks.toReversed()) await builders[framework]();
+for (const framework of packaged.toReversed()) await builders[framework]();
 run('publint', '--strict');

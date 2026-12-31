@@ -1,0 +1,21 @@
+{{- $props := .props -}}
+{{- if eq .file "data_table" -}}
+	{{- /* `{ safe }`の値を、HTMLにする */ -}}
+	{{- $rows := slice -}}
+	{{- range $props.rows -}}
+		{{- $row := . -}}
+		{{- range $key, $value := . -}}
+			{{- if reflect.IsMap $value -}}{{- $row = merge $row (dict $key (safeHTML $value.safe)) -}}{{- end -}}
+		{{- end -}}
+		{{- $rows = $rows | append $row -}}
+	{{- end -}}
+	{{- $props = merge $props (dict "rows" $rows) -}}
+{{- end -}}
+{{- if .wraps -}}
+	{{- /* 中身がないときは、空のまま囲む */ -}}
+	{{- with partial (printf "fuchizel/%s.html" .file) (merge $props (dict "children" .children)) -}}
+		{{- with .children }}{{ partial "sample/content.html" . }}{{ end -}}
+	{{- end -}}
+{{- else -}}
+	{{- partial (printf "fuchizel/%s.html" .file) $props -}}
+{{- end -}}

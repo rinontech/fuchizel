@@ -1,0 +1,18 @@
+{{- /*
+	{{< fuchizel/frame padded=true titleBlock="決め方の手引き|4 / 18" >}} 本文（Markdown） {{< /fuchizel/frame >}}
+	padded、shadow、titleBlock、class、id
+*/ -}}
+{{- $attrs := dict -}}
+{{- with .Get "class" -}}{{- $attrs = merge $attrs (dict "class" .) -}}{{- end -}}
+{{- with .Get "id" -}}{{- $attrs = merge $attrs (dict "id" .) -}}{{- end -}}
+{{- $title_block := slice -}}
+{{- with .Get "titleBlock" -}}{{- $title_block = partial "fuchizel/internal/split.html" . -}}{{- end -}}
+{{- $props := dict
+	"attrs" $attrs
+	"titleBlock" $title_block
+	"padded" (eq (printf "%v" (.Get "padded")) "true")
+	"shadow" (eq (printf "%v" (.Get "shadow")) "true")
+	"body" (partial "fuchizel/internal/nested.html" (dict "role" "parent" "shortcode" . "body" (.Page.RenderString (dict "display" "block") .InnerDeindent)))
+-}}
+{{- $html := partial "fuchizel/internal/render.html" (dict "name" "fuchizel/frame.html" "props" $props) -}}
+{{- partial "fuchizel/internal/nested.html" (dict "role" "child" "shortcode" . "html" $html) -}}

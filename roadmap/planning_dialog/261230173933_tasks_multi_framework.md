@@ -216,7 +216,7 @@ Phaseの推奨: Sonnet・high以上
 
 ## Phase 9: Hugo
 Phaseの推奨: Sonnet・high以上
-引き継ぎ: 次はT9-3（Sonnet・high以上）。属性とクラスは`internal/attributes.html`でまとめて付ける。中身を囲む部品は`frame.html`にならい、引数を省いたときの`. | default dict`を入れる
+引き継ぎ: 実装は完了。次はW9-1。`hugo mod get`での取得は、Goがないため未確認（W9-6）
 - [x] T9-1 【エージェント】`scripts/hugo.ts`を作り、0.154.0と0.173.2を、ハッシュを確かめて取得し、動かせるようにする
   - 依存: T5-6
   - 実施: Sonnet・high
@@ -226,17 +226,25 @@ Phaseの推奨: Sonnet・high以上
   - 依存: T9-1
   - 実施: Opus・high
   - メモ: 中身を囲む部品は、中身が空でも`with`で呼ぶ（ないとHugoのエラーで止まる）。囲みの中の`.`は渡した辞書なので、ページは`"page" .`のように渡す。空の`package.hugo.json`は、`hugo mod npm pack`に開発用の依存が混ざるのを防ぐ。どれも`docs/usage/hugo.md`と`CONTRIBUTING.md`に書く
-- [ ] T9-3 【エージェント】残りの部品（partial）を作る。`level`の間違いと、`id`のない`error`で、ビルドを止める
+- [x] T9-3 【エージェント】残りの部品（partial）を作る。`level`の間違いと、`id`のない`error`で、ビルドを止める
   - 依存: T9-2
   - 画面: S01
-- [ ] T9-4 【エージェント】ショートコード（`Frame`、`Notice`、`Figure`、`CaptionPanel`）を作る。`titleBlock`と`details`は`|`で区切る
+  - 実施: Sonnet・high
+  - メモ: `isset`は大文字を含むキーで版によって結果が違うので、`nil`と比べる。JSONの整数は小数として読まれるので、`internal/text.html`で整えてから出す
+- [x] T9-4 【エージェント】ショートコード（`Frame`、`Notice`、`Figure`、`CaptionPanel`）を作る。`titleBlock`と`details`は`|`で区切る
   - 依存: T9-3
   - 画面: S01
-- [ ] T9-5 【エージェント】Hugoの検査用のページを作り、HTMLの比較、表示、axe、キーボード、ショートコード、間違った使い方でのエラーを、両方の版で検査する。`check:styles`と`check:messages`の対象にも加える
+  - 実施: Sonnet・high
+  - メモ: 中のショートコードの出力は、Markdownに通すと省かれるので、`internal/nested.html`で目印に置き換えてから戻す。仕様にない`class`と`id`の引数を受け取れる（`figure`は`class`だけ）
+- [x] T9-5 【エージェント】Hugoの検査用のページを作り、HTMLの比較、表示、axe、キーボード、ショートコード、間違った使い方でのエラーを、両方の版で検査する。`check:styles`と`check:messages`の対象にも加える
   - 依存: T5-5, T9-4
   - 画面: S01
-- [ ] T9-6 【エージェント】`docs/usage/hugo.md`を書く（モジュールと`themes/`での入れ方、CSSの結合、部品、ショートコード、`with partial`の中の変数、下の階層に置くときの現在地）
+  - 実施: Sonnet・high
+  - メモ: `scripts/frameworks.ts`を、配る`packaged`と、検査する`frameworks`に分けた。`scripts/hugo.ts`は、Playwrightから読み込めるように一番外側の`await`をなくした
+- [x] T9-6 【エージェント】`docs/usage/hugo.md`を書く（モジュールと`themes/`での入れ方、CSSの結合、部品、ショートコード、`with partial`の中の変数、下の階層に置くときの現在地）
   - 依存: T9-5
+  - 実施: Sonnet・high
+  - メモ: 文書のコードを抜き出した新しいサイトを`themes/`の形で作り、両方の版でビルドした
 
 ## Phase 10: 文書とリリース準備（0.2.0）
 Phaseの推奨: Sonnet・high以上

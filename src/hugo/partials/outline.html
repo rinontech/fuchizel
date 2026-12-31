@@ -1,0 +1,8 @@
+{{- /*
+	`with partial`で中身を囲む。見出しの番号は、中の`outline_section.html`の`level`と`firstHeading`で決める。
+	attrs：HTMLの属性の辞書
+*/ -}}
+{{- $props := . | default dict -}}
+<div {{ partial "fuchizel/internal/attributes.html" (dict "class" (slice "fz-outline") "attrs" $props.attrs) }}>
+	{{- templates.Inner $props -}}
+</div>

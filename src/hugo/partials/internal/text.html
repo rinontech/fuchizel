@@ -1,0 +1,9 @@
+{{- /*
+	表示する値をそろえて返す。JSONの整数は小数として読まれ、大きい値が`1e+06`になるので、整数に直す。
+	HTML（`safeHTML`の結果）は、そのまま返す。
+*/ -}}
+{{- $value := . -}}
+{{- if eq (printf "%T" $value) "float64" -}}
+	{{- if eq $value (math.Floor $value) -}}{{- $value = int $value -}}{{- end -}}
+{{- end -}}
+{{- return $value -}}

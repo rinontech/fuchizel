@@ -1,0 +1,2 @@
+{{- /* src/core/core.json の値を返す。`partialCached`で呼ぶ */ -}}
+{{- return (resources.Get "fuchizel/core.json" | transform.Unmarshal) -}}

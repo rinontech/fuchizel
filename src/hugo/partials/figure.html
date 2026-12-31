@@ -1,0 +1,14 @@
+{{- /*
+	`with partial`でSVGの中身を囲む。`fz-object`、`fz-stroke`、`fz-center`などのクラスで描く。
+	label：図の内容を言葉で書いたもの
+	width、height：図の大きさ
+	titleBlock：右下の角に付ける表題欄の並び
+	class：付けるクラス
+*/ -}}
+{{- $props := . | default dict -}}
+{{- $class := slice "fz-figure" -}}
+{{- with $props.class -}}{{- $class = $class | append . -}}{{- end -}}
+{{- $frame := dict "titleBlock" $props.titleBlock "attrs" (dict "class" (delimit $class " ")) "label" $props.label "width" $props.width "height" $props.height "body" (templates.Inner $props) -}}
+{{- with partial "fuchizel/frame.html" $frame -}}
+	<svg viewBox="0 0 {{ .width }} {{ .height }}" width="{{ .width }}" height="{{ .height }}" role="img" aria-label="{{ .label }}">{{ .body }}</svg>
+{{- end -}}

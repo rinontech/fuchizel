@@ -1,0 +1,25 @@
+{{- /*
+	`with partial`で中身を囲む。
+	title：題
+	subtitle：原題か英題
+	details：年、種類、長さや寸法の並び
+	firstHeading：題に使う見出し要素の番号（省いたとき2）
+	attrs：HTMLの属性の辞書
+*/ -}}
+{{- $props := . | default dict -}}
+{{- /* 囲みの中からは外の変数が見えないので、使う値は辞書で渡していく */ -}}
+{{- $inner := dict "title" $props.title "subtitle" $props.subtitle "firstHeading" ($props.firstHeading | default 2) "body" (templates.Inner $props) -}}
+<div {{ partial "fuchizel/internal/attributes.html" (dict "class" (slice "fz-frame" "fz-caption-panel") "attrs" $props.attrs) }}>
+	{{- with partial "fuchizel/outline.html" $inner -}}
+		{{- with partial "fuchizel/outline_section.html" (merge . (dict "level" 1)) -}}
+			{{- if .subtitle -}}
+				{{- with partial "fuchizel/outline_section.html" (dict "title" .subtitle "level" 2 "firstHeading" .firstHeading "body" .body) -}}
+					<div class="fz-indent">{{ .body }}</div>
+				{{- end -}}
+			{{- else -}}
+				<div class="fz-indent">{{ .body }}</div>
+			{{- end -}}
+		{{- end -}}
+	{{- end -}}
+	{{- partial "fuchizel/title_block.html" (dict "items" $props.details "full" true) -}}
+</div>

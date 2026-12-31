@@ -1,0 +1,16 @@
+{{- /*
+	brand：サイトの名前
+	items：`label`と`href`を持つ辞書の並び。5つまで
+	current：現在のパス。`.RelPermalink`を渡す
+	attrs：HTMLの属性の辞書
+*/ -}}
+{{- $current := .current -}}
+<nav {{ partial "fuchizel/internal/attributes.html" (dict "class" (slice "fz-header") "attrs" .attrs) }}>
+	<strong>{{ .brand }}</strong>
+	{{- range .items -}}
+		{{- $state := partial "fuchizel/internal/current_state.html" (dict "href" .href "current" $current) -}}
+		{{- $link := dict "href" .href -}}
+		{{- with $state -}}{{- $link = merge $link (dict "aria-current" .) -}}{{- end -}}
+		<a {{ partial "fuchizel/internal/attributes.html" (dict "class" (slice (and $state "is-current")) "attrs" $link) }}>{{ .label }}</a>
+	{{- end -}}
+</nav>

@@ -16,7 +16,9 @@ const commands: Record<Framework, string[]> = {
 	svelte: ['vite', 'build', '--config', 'tests/samples/svelte/vite.config.ts'],
 	react: ['vite', 'build', '--config', 'tests/samples/react/vite.config.ts'],
 	vue: ['vite', 'build', '--config', 'tests/samples/vue/vite.config.ts'],
-	astro: ['astro', 'build', '--root', 'tests/samples/astro']
+	astro: ['astro', 'build', '--root', 'tests/samples/astro'],
+	// 版を固定したHugoで、2つの版と2つの読み込み方の分をビルドする
+	hugo: ['tests/samples/hugo/build.ts']
 };
 
 // Astroは、何もしないとビルドのたびに利用状況を送る

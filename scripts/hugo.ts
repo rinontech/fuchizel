@@ -98,9 +98,12 @@ export async function ensure_hugo(version: HugoVersion): Promise<string> {
 	return installed;
 }
 
-if (import.meta.main) {
+async function print_versions(): Promise<void> {
 	for (const version of hugo_versions) {
 		const hugo = await ensure_hugo(version);
 		console.log(execFileSync(hugo, ['version'], { encoding: 'utf8' }).trim());
 	}
 }
+
+// Playwrightからも読み込むので、一番外側では`await`を使わない
+if (import.meta.main) void print_versions();

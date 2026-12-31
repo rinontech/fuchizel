@@ -1,0 +1,15 @@
+{{- /*
+	現在地。同じページは"page"、その下の階層にいるときは"true"、ほかは空の文字列。末尾の`/`の違いは無視する。
+	src/core/current_page.ts と同じ決まり。
+*/ -}}
+{{- $state := "" -}}
+{{- if not (eq .current nil) -}}
+	{{- $target := strings.TrimRight "/" .href -}}
+	{{- $current := strings.TrimRight "/" .current -}}
+	{{- if eq $target $current -}}
+		{{- $state = "page" -}}
+	{{- else if and (ne $target "") (strings.HasPrefix $current (printf "%s/" $target)) -}}
+		{{- $state = "true" -}}
+	{{- end -}}
+{{- end -}}
+{{- return $state -}}

@@ -1,0 +1,18 @@
+{{- /* 中身の並びを描く。文字は文字のまま、要素はHTMLを組み立て、部品は呼ぶ */ -}}
+{{- range . -}}
+	{{- if reflect.IsMap . -}}
+		{{- if .tag -}}
+			{{- $open := printf "<%s" .tag -}}
+			{{- range $name, $value := .attributes -}}
+				{{- $open = printf `%s %s="%s"` $open $name (htmlEscape $value) -}}
+			{{- end -}}
+			{{- safeHTML (printf "%s>" $open) -}}
+			{{- partial "sample/content.html" .children -}}
+			{{- safeHTML (printf "</%s>" .tag) -}}
+		{{- else -}}
+			{{- partial "sample/component.html" . -}}
+		{{- end -}}
+	{{- else -}}
+		{{- . -}}
+	{{- end -}}
+{{- end -}}

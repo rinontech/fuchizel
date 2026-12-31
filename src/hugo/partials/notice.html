@@ -1,0 +1,15 @@
+{{- /*
+	`with partial`で中身（次にすること）を囲む。中身がないときも、`{{ end }}`まで書く。
+	kind："info"（省いたとき）、"success"、"warning"、"error"
+	title：何が起きたか
+	attrs：HTMLの属性の辞書
+*/ -}}
+{{- $props := . | default dict -}}
+{{- $kind := $props.kind | default "info" -}}
+{{- $core := partialCached "fuchizel/internal/core.html" "core" -}}
+{{- $attrs := merge (dict "role" "status") ($props.attrs | default dict) -}}
+{{- $body := templates.Inner $props -}}
+<div {{ partial "fuchizel/internal/attributes.html" (dict "class" (slice "fz-notice" (and (ne $kind "info") (printf "is-%s" $kind))) "attrs" $attrs) }}>
+	<svg viewBox="0 0 48 48" aria-hidden="true"><path d="{{ index $core.notice_symbols $kind }}" fill="none" stroke="currentColor" stroke-width="3"></path></svg>
+	<div><strong>{{ $props.title }}</strong>{{ if strings.Trim (printf "%s" $body) " \t\r\n" }}<br>{{ $body }}{{ end }}</div>
+</div>

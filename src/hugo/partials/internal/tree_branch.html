@@ -1,0 +1,13 @@
+{{- /* `TreeNav`の中の1段 */ -}}
+{{- $current := .current -}}
+<ul{{ if .root }} class="fz-tree"{{ end }}>
+	{{- range .nodes -}}
+		{{- $here := eq (partial "fuchizel/internal/current_state.html" (dict "href" .href "current" $current)) "page" -}}
+		{{- $link := dict "href" .href -}}
+		{{- if $here -}}{{- $link = merge $link (dict "aria-current" "page") -}}{{- end -}}
+		<li>
+			<a {{ partial "fuchizel/internal/attributes.html" (dict "class" (slice (and $here "is-current")) "attrs" $link) }}>{{ .label }}</a>
+			{{- with .children }}{{ partial "fuchizel/internal/tree_branch.html" (dict "nodes" . "current" $current) }}{{ end -}}
+		</li>
+	{{- end -}}
+</ul>

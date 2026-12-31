@@ -1,0 +1,16 @@
+{{- /*
+	{{< fuchizel/figure label="時計の図" width=720 height=312 titleBlock="時計|正面図" >}} SVGの中身 {{< /fuchizel/figure >}}
+	label、width、height、titleBlock、class。中身はMarkdownではなく、そのままSVGになる
+*/ -}}
+{{- $title_block := slice -}}
+{{- with .Get "titleBlock" -}}{{- $title_block = partial "fuchizel/internal/split.html" . -}}{{- end -}}
+{{- $props := dict
+	"label" (.Get "label")
+	"width" (.Get "width")
+	"height" (.Get "height")
+	"class" (.Get "class")
+	"titleBlock" $title_block
+	"body" (safeHTML .Inner)
+-}}
+{{- $html := partial "fuchizel/internal/render.html" (dict "name" "fuchizel/figure.html" "props" $props) -}}
+{{- partial "fuchizel/internal/nested.html" (dict "role" "child" "shortcode" . "html" $html) -}}

@@ -1,0 +1,17 @@
+{{- /*
+	code：文字列、または色分けした部分の並び。部分は、文字列か (slice 文字列 種類)
+	label：読み上げに使う名前
+	class：付けるクラス
+*/ -}}
+{{- $core := partialCached "fuchizel/internal/core.html" "core" -}}
+{{- $parts := .code -}}
+{{- if not (reflect.IsSlice $parts) -}}{{- $parts = slice .code -}}{{- end -}}
+<div {{ partial "fuchizel/internal/attributes.html" (dict "class" (slice "fz-frame") "attrs" (dict "class" .class)) }}><pre class="fz-code" role="region" aria-label="{{ .label }}" tabindex="0"><code style="font:inherit">
+	{{- range $parts -}}
+		{{- if reflect.IsSlice . -}}
+			<span class="{{ index $core.code_classes (index . 1) }}">{{ index . 0 }}</span>
+		{{- else -}}
+			{{- . -}}
+		{{- end -}}
+	{{- end -}}
+</code></pre></div>

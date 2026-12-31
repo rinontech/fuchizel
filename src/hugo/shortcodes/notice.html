@@ -1,0 +1,11 @@
+{{- /*
+	{{< fuchizel/notice kind="warning" title="保存できません" >}} 次にすること（Markdown） {{< /fuchizel/notice >}}
+	本文がないときは {{< fuchizel/notice title="保存しました" />}}
+	kind、title、class、id
+*/ -}}
+{{- $attrs := dict -}}
+{{- with .Get "class" -}}{{- $attrs = merge $attrs (dict "class" .) -}}{{- end -}}
+{{- with .Get "id" -}}{{- $attrs = merge $attrs (dict "id" .) -}}{{- end -}}
+{{- $props := dict "kind" (.Get "kind" | default "info") "title" (.Get "title") "attrs" $attrs "body" (partial "fuchizel/internal/nested.html" (dict "role" "parent" "shortcode" . "body" (.Page.RenderString .InnerDeindent))) -}}
+{{- $html := partial "fuchizel/internal/render.html" (dict "name" "fuchizel/notice.html" "props" $props) -}}
+{{- partial "fuchizel/internal/nested.html" (dict "role" "child" "shortcode" . "html" $html) -}}

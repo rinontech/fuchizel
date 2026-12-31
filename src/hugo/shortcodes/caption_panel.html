@@ -1,0 +1,19 @@
+{{- /*
+	{{< fuchizel/caption_panel title="始発を待つ" subtitle="Waiting for the First Train" details="2026年|短編、楽曲|3分48秒" >}} 本文（Markdown） {{< /fuchizel/caption_panel >}}
+	title、subtitle、details、firstHeading、class、id
+*/ -}}
+{{- $attrs := dict -}}
+{{- with .Get "class" -}}{{- $attrs = merge $attrs (dict "class" .) -}}{{- end -}}
+{{- with .Get "id" -}}{{- $attrs = merge $attrs (dict "id" .) -}}{{- end -}}
+{{- $details := slice -}}
+{{- with .Get "details" -}}{{- $details = partial "fuchizel/internal/split.html" . -}}{{- end -}}
+{{- $props := dict
+	"title" (.Get "title")
+	"subtitle" (.Get "subtitle")
+	"details" $details
+	"firstHeading" (.Get "firstHeading" | default 2)
+	"attrs" $attrs
+	"body" (partial "fuchizel/internal/nested.html" (dict "role" "parent" "shortcode" . "body" (.Page.RenderString (dict "display" "block") .InnerDeindent)))
+-}}
+{{- $html := partial "fuchizel/internal/render.html" (dict "name" "fuchizel/caption_panel.html" "props" $props) -}}
+{{- partial "fuchizel/internal/nested.html" (dict "role" "child" "shortcode" . "html" $html) -}}

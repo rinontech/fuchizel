@@ -1,0 +1,27 @@
+{{- /*
+	ショートコードの中に別のショートコードを置けるようにする。
+	中の出力（HTML）をそのままMarkdownに通すと、サイトの設定でHTMLが省かれるので、
+	子は出力を親に預けて目印の文字だけを返し、親はMarkdownに通した後で目印を戻す。
+	child：(dict "shortcode" . "html" 出力) … 親があれば預けて目印を返し、なければ出力を返す
+	parent：(dict "shortcode" . "body" Markdownに通した本文) … 目印を戻して返す
+*/ -}}
+{{- $result := "" -}}
+{{- $shortcode := .shortcode -}}
+{{- if eq .role "child" -}}
+	{{- $result = .html -}}
+	{{- with $shortcode.Parent -}}
+		{{- if hasPrefix .Name "fuchizel/" -}}
+			{{- $mark := printf "FUCHIZEL-BLOCK-%d-%d-END" .Ordinal $shortcode.Ordinal -}}
+			{{- .Store.SetInMap "fuchizel_blocks" $mark $result -}}
+			{{- $result = $mark -}}
+		{{- end -}}
+	{{- end -}}
+{{- else -}}
+	{{- $body := printf "%s" .body -}}
+	{{- range $mark, $html := $shortcode.Store.Get "fuchizel_blocks" -}}
+		{{- $body = replace $body (printf "<p>%s</p>" $mark) $html -}}
+		{{- $body = replace $body $mark $html -}}
+	{{- end -}}
+	{{- $result = safeHTML $body -}}
+{{- end -}}
+{{- return $result -}}

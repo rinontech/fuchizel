@@ -1,0 +1,8 @@
+{{- /*
+	items：`label`、`href`、`children`を持つ辞書の並び。3段まで
+	current：現在のパス。`.RelPermalink`を渡す
+	attrs：HTMLの属性の辞書
+*/ -}}
+<nav {{ partial "fuchizel/internal/attributes.html" (dict "class" slice "attrs" .attrs) }}>
+	{{- partial "fuchizel/internal/tree_branch.html" (dict "nodes" .items "current" .current "root" true) -}}
+</nav>

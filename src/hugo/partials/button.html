@@ -1,0 +1,17 @@
+{{- /*
+	`with partial`で中身を囲む。
+	primary：主な操作。1画面に1つを目安にする
+	href：渡すとリンク（`<a>`）になる。`attrs`に書いても同じ
+	attrs：HTMLの属性の辞書
+*/ -}}
+{{- $props := . | default dict -}}
+{{- $attrs := $props.attrs | default dict -}}
+{{- if not (eq $props.href nil) -}}{{- $attrs = merge $attrs (dict "href" $props.href) -}}{{- end -}}
+{{- $link := not (eq $attrs.href nil) -}}
+{{- if not $link -}}{{- $attrs = merge (dict "type" "button") $attrs -}}{{- end -}}
+{{- $attributes := partial "fuchizel/internal/attributes.html" (dict "class" (slice "fz-button" (and $props.primary "is-primary")) "attrs" $attrs) -}}
+{{- if $link -}}
+	<a {{ $attributes }}>{{ templates.Inner $props }}</a>
+{{- else -}}
+	<button {{ $attributes }}>{{ templates.Inner $props }}</button>
+{{- end -}}

@@ -1,0 +1,18 @@
+{{- /*
+	`with partial`で中身を囲む。160×160の座標で、`fz-icon-object`と`fz-icon-line`を使って描く。
+	label：読み上げに使う名前
+	color："green"（アプリ。省いたとき）、"rose"（音楽）、"slate"（文書）
+	size：表示する大きさ（省いたとき160）
+	bleed：枠線を外して色面を端まで伸ばす。OSが角を丸める環境で使う
+*/ -}}
+{{- $props := . | default dict -}}
+{{- $color := $props.color | default "green" -}}
+{{- $size := $props.size | default 160 -}}
+<svg class="fz-app-icon" viewBox="0 0 160 160" width="{{ $size }}" height="{{ $size }}" role="img" aria-label="{{ $props.label }}">
+	{{- if $props.bleed -}}
+		<rect width="160" height="160" class="fz-{{ $color }}"></rect>
+	{{- else -}}
+		<rect x="1.5" y="1.5" width="157" height="157" class="fz-{{ $color }} fz-icon-frame"></rect>
+	{{- end -}}
+	{{- templates.Inner $props -}}
+</svg>

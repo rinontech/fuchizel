@@ -1,0 +1,26 @@
+{{- /*
+	label：入力の名前
+	value：はじめの値
+	error：直し方を書いた1文。渡すとエラーの表示になる。説明文と結び付けるので、`attrs`に`id`も渡す
+	attrs：HTMLの属性の辞書。`class`は外側に、ほかは`<input>`に付ける
+*/ -}}
+{{- $attrs := .attrs | default dict -}}
+{{- $error := .error -}}
+{{- if and $error (not $attrs.id) -}}
+	{{- errorf "%s" (partialCached "fuchizel/internal/core.html" "core").errors.text_input_id -}}
+{{- end -}}
+{{- $error_id := printf "%v-error" $attrs.id -}}
+{{- $ids := slice -}}
+{{- with index $attrs "aria-describedby" -}}{{- $ids = $ids | append . -}}{{- end -}}
+{{- if $error -}}{{- $ids = $ids | append $error_id -}}{{- end -}}
+{{- $own := dict "class" nil "value" .value "aria-invalid" nil "aria-describedby" nil -}}
+{{- if $error -}}{{- $own = merge $own (dict "aria-invalid" "true") -}}{{- end -}}
+{{- with $ids -}}{{- $own = merge $own (dict "aria-describedby" (delimit . " ")) -}}{{- end -}}
+{{- $input := merge (dict "type" "text") $attrs $own -}}
+<div {{ partial "fuchizel/internal/attributes.html" (dict "class" slice "attrs" (dict "class" $attrs.class)) }}>
+	<label class="fz-field">
+		{{- .label -}}
+		<input {{ partial "fuchizel/internal/attributes.html" (dict "class" (slice "fz-input") "attrs" $input) }}>
+	</label>
+	{{- if $error }}<p class="fz-field-error" id="{{ $error_id }}">{{ $error }}</p>{{ end -}}
+</div>
