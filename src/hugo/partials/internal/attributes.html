@@ -1,0 +1,24 @@
+{{- /*
+	要素に付ける属性をまとめて返す。部品の中だけで使う。
+	class：付けるクラスの並び（空の文字列は除く）。`attrs.class`は最後に足す
+	attrs：使う側が渡した属性の辞書
+*/ -}}
+{{- $classes := slice -}}
+{{- range .class -}}{{- with . -}}{{- $classes = $classes | append . -}}{{- end -}}{{- end -}}
+{{- $parts := slice -}}
+{{- range $name, $value := .attrs -}}
+	{{- if eq $name "class" -}}
+		{{- with $value -}}{{- $classes = $classes | append . -}}{{- end -}}
+	{{- else if eq $value nil -}}
+		{{- /* 値のない属性は付けない */ -}}
+	{{- else if and (eq (printf "%T" $value) "bool") (not (findRE `^(aria|data)-` $name)) -}}
+		{{- /* `disabled`のように、あるかないかで決まる属性 */ -}}
+		{{- if $value -}}{{- $parts = $parts | append (printf `%s=""` $name) -}}{{- end -}}
+	{{- else -}}
+		{{- $parts = $parts | append (printf `%s="%s"` $name (htmlEscape (printf "%v" $value))) -}}
+	{{- end -}}
+{{- end -}}
+{{- with $classes -}}
+	{{- $parts = $parts | append (printf `class="%s"` (htmlEscape (delimit . " "))) -}}
+{{- end -}}
+{{- return (delimit $parts " " | safeHTMLAttr) -}}

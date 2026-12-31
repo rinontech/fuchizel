@@ -1,0 +1,14 @@
+{{- /*
+	`with partial`で中身を囲む。囲みの中の`.`は、ここに渡した辞書になる。
+	titleBlock：右下の角に付ける表題欄の並び
+	padded：内側に余白を付ける
+	shadow：ほかの面に重なる面だけに使う
+	attrs：HTMLの属性の辞書
+*/ -}}
+{{- /* 引数を省くと、空の文字列が届く */ -}}
+{{- $props := . | default dict -}}
+{{- $attributes := partial "fuchizel/internal/attributes.html" (dict "class" (slice "fz-frame" (and $props.padded "is-padded") (and $props.shadow "fz-shadow")) "attrs" $props.attrs) -}}
+<div {{ $attributes }}>
+	{{- templates.Inner $props -}}
+	{{- with $props.titleBlock }}{{ partial "fuchizel/title_block.html" (dict "items" .) }}{{ end -}}
+</div>

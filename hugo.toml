@@ -1,0 +1,20 @@
+# Hugoモジュールの割り当て。サイトから`themes/`かモジュールとして読み込まれる（このリポジトリはサイトではない）
+# 隣の package.hugo.json は空にしておく。ないと、サイトの`hugo mod npm pack`に package.json の開発用の依存が混ざる
+[module.hugoVersion]
+min = "0.154.0"
+
+[[module.mounts]]
+source = "src/css"
+target = "assets/fuchizel"
+
+[[module.mounts]]
+source = "src/core/core.json"
+target = "assets/fuchizel/core.json"
+
+[[module.mounts]]
+source = "src/hugo/partials"
+target = "layouts/_partials/fuchizel"
+
+[[module.mounts]]
+source = "src/hugo/shortcodes"
+target = "layouts/_shortcodes/fuchizel"

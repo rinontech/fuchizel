@@ -1,0 +1,9 @@
+{{- /*
+	items：欄に入れる短い情報の並び。2〜4個
+	full：面の下端いっぱいに広げる
+	attrs：HTMLの属性の辞書
+*/ -}}
+{{- $attributes := partial "fuchizel/internal/attributes.html" (dict "class" (slice "fz-title-block" (and .full "is-full")) "attrs" .attrs) -}}
+<div {{ $attributes }}>
+	{{- range .items }}<span>{{ . }}</span>{{ end -}}
+</div>

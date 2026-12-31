@@ -216,14 +216,16 @@ Phaseの推奨: Sonnet・high以上
 
 ## Phase 9: Hugo
 Phaseの推奨: Sonnet・high以上
-引き継ぎ: 次はT9-2（Opus・high以上）。検査からは`scripts/hugo.ts`の`ensure_hugo(版)`で実行ファイルの場所を受け取る
+引き継ぎ: 次はT9-3（Sonnet・high以上）。属性とクラスは`internal/attributes.html`でまとめて付ける。中身を囲む部品は`frame.html`にならい、引数を省いたときの`. | default dict`を入れる
 - [x] T9-1 【エージェント】`scripts/hugo.ts`を作り、0.154.0と0.173.2を、ハッシュを確かめて取得し、動かせるようにする
   - 依存: T5-6
   - 実施: Sonnet・high
   - メモ: 実行はWindowsだけで確かめた。Linuxは配布物の中身の一覧まで、macOSは`.pkg`の中の実行ファイルの位置までを確かめた（LinuxはW9-5のCIで通る）
-- [ ] T9-2 【エージェント】直下に`go.mod`と`hugo.toml`を置き、CSS、部品、ショートコード、`core.json`を割り当てる。`Frame`と`TitleBlock`を作り、`themes/`とモジュールの両方で読み込めることを両方の版で確かめる
+- [x] T9-2 【エージェント】直下に`go.mod`と`hugo.toml`を置き、CSS、部品、ショートコード、`core.json`を割り当てる。`Frame`と`TitleBlock`を作り、`themes/`とモジュールの両方で読み込めることを両方の版で確かめる
   - 推奨: Opus・high以上
   - 依存: T9-1
+  - 実施: Opus・high
+  - メモ: 中身を囲む部品は、中身が空でも`with`で呼ぶ（ないとHugoのエラーで止まる）。囲みの中の`.`は渡した辞書なので、ページは`"page" .`のように渡す。空の`package.hugo.json`は、`hugo mod npm pack`に開発用の依存が混ざるのを防ぐ。どれも`docs/usage/hugo.md`と`CONTRIBUTING.md`に書く
 - [ ] T9-3 【エージェント】残りの部品（partial）を作る。`level`の間違いと、`id`のない`error`で、ビルドを止める
   - 依存: T9-2
   - 画面: S01
